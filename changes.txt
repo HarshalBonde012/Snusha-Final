@@ -238,3 +238,8 @@ CHANGE-LOG RULE
 - Keyed ResponsiveContainer instances to their datasets across Sales, Payment Status, Inward, Stock, Supplier, Product Catalogue, Forecast, and Two-Layer ML charts.
 - This remounts the responsive chart container when asynchronous data arrives or changes, allowing the existing Recharts entrance animation to run with the populated data instead of mounting against an empty initial dataset.
 - No backend, API, database, or calculation changes.
+
+34. First-load Overview chart animation replay (frontend)
+- Added dataset-driven remount keys to Overview monthly revenue/gross-profit and liquidation stock value chart containers and chart components.
+- This ensures the charts initialize after the dashboard API data is present and can run their entrance animation on the initial site load, not only after navigating away and back.
+- No backend, API, database, or business calculation changes.
