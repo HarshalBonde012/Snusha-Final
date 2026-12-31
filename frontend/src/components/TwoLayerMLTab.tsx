@@ -34,11 +34,13 @@ async function uploadTwoLayer(sourceSystem: 'TALLY' | 'ERP', file: File) {
   return res.json();
 }
 
-export function TwoLayerMLTab() {
+export function TwoLayerMLTab({ initialTab = 'models' }: { initialTab?: 'models' | 'uploads' }) {
   const [subTab, setSubTab] = useState<
     'models' | 'uploads' | 'identity' | 'runs' | 'forecast' | 'trending'
-  >('models');
+  >(initialTab);
   const [uploads, setUploads] = useState<any[]>([]);
+
+  useEffect(() => { setSubTab(initialTab); }, [initialTab]);
   const [runs, setRuns] = useState<any[]>([]);
   const [candidatesData, setCandidatesData] = useState<any>({ run_id: null, candidates: [] });
   const [activeModel, setActiveModel] = useState<any>(null);
