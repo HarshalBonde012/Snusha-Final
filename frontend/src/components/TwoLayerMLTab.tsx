@@ -229,16 +229,16 @@ export function TwoLayerMLTab({ initialTab = 'models' }: { initialTab?: 'models'
               </p>
             </div>
             <div style={{ display: 'flex', gap: 8 }}>
-              <select className="select" value={sourcePanel} onChange={(e) => setSourcePanel(e.target.value as 'TALLY' | 'ERP')}>
+              <PremiumSelect className="select" value={sourcePanel} onChange={(e) => setSourcePanel(e.target.value as 'TALLY' | 'ERP')}>
                 <option value="TALLY">Layer 1: TALLY (Historical ~2 yrs)</option>
                 <option value="ERP">Layer 2: ERP (Current ~4–5 mo)</option>
-              </select>
-              <select className="select" value={horizonFilter} onChange={(e) => setHorizonFilter(e.target.value)}>
+              </PremiumSelect>
+              <PremiumSelect className="select" value={horizonFilter} onChange={(e) => setHorizonFilter(e.target.value)}>
                 <option value="10d">10-Day Horizon</option>
                 <option value="30d">30-Day Horizon</option>
                 <option value="90d">90-Day Horizon</option>
                 <option value="365d">365-Day Horizon</option>
-              </select>
+              </PremiumSelect>
             </div>
           </div>
 
@@ -355,13 +355,13 @@ export function TwoLayerMLTab({ initialTab = 'models' }: { initialTab?: 'models'
                 Matched: <b>{identity.counts?.matched || 0}</b> · Cold-Start (new in category): <b>{identity.counts?.cold_start || 0}</b> · Needs Review: <b>{identity.counts?.needs_review || 0}</b>
               </p>
             </div>
-            <select className="select" value={idFilter} onChange={(e) => setIdFilter(e.target.value)}>
+            <PremiumSelect className="select" value={idFilter} onChange={(e) => setIdFilter(e.target.value)}>
               <option value="">All Statuses</option>
               <option value="matched">Matched</option>
               <option value="cold_start">Cold-Start</option>
               <option value="needs_review">Needs Review</option>
               <option value="blocked">Blocked</option>
-            </select>
+            </PremiumSelect>
           </div>
           <div className="table-wrap">
             <table>
@@ -422,13 +422,13 @@ export function TwoLayerMLTab({ initialTab = 'models' }: { initialTab?: 'models'
         <div>
           <div className="card" style={{ marginBottom: 16 }}>
             <div className="filter-bar" style={{ marginBottom: 0 }}>
-              <select className="select" value={horizonFilter} onChange={(e) => setHorizonFilter(e.target.value)}>
+              <PremiumSelect className="select" value={horizonFilter} onChange={(e) => setHorizonFilter(e.target.value)}>
                 <option value="10d">10 Days</option>
                 <option value="30d">30 Days</option>
                 <option value="90d">90 Days (Quarter)</option>
                 <option value="365d">365 Days (1 Year)</option>
-              </select>
-              <select className="select" value={fcGroup} onChange={(e) => setFcGroup(e.target.value)}>
+              </PremiumSelect>
+              <PremiumSelect className="select" value={fcGroup} onChange={(e) => setFcGroup(e.target.value)}>
                 <option value="CategoryID">By Category</option>
                 <option value="SubcategoryID">By Subcategory</option>
                 <option value="Color">By Colour</option>
@@ -436,7 +436,7 @@ export function TwoLayerMLTab({ initialTab = 'models' }: { initialTab?: 'models'
                 <option value="Design">By Design/Theme</option>
                 <option value="BranchID">By Branch</option>
                 <option value="ItemDesc">By Product</option>
-              </select>
+              </PremiumSelect>
               <span className="badge badge-indigo">
                 Total: {fmtNum(fcData.total_qty)} units · {fmtINR(fcData.total_value)}
               </span>
