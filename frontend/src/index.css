@@ -1894,3 +1894,16 @@ tbody tr:hover{background:#FAF5EE!important}
 .overview-forecast-meta>div+div{border-left-color:#E2D5C7!important}
 .overview-forecast-meta span{color:#897B6F!important}
 .overview-forecast-meta strong{color:#342A23!important}
+
+
+/* Remove leftover cool-color accents from Sales category chart labels and footers */
+.sales-chart-tag.purple,
+.sales-chart-tag.teal{
+  color:#805638!important;
+  border-color:#E5D4C2!important;
+  background:#F5EBDD!important;
+}
+.purple-dot,.teal-dot{
+  background:#A9754C!important;
+  box-shadow:0 0 0 3px rgba(169,117,76,.12)!important;
+}
