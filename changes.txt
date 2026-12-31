@@ -248,3 +248,8 @@ CHANGE-LOG RULE
 - Standardized all animated Bar, Pie, and Area series in Overview, Sales, Inward & Payments, Stock & Valuation, Suppliers, Product Catalogue, Forecast, and Two-Layer ML to start at 0ms and animate for 1.4 seconds with the existing ease-out motion.
 - Retained dataset-keyed chart/container remounting so animations can replay when each page receives its data.
 - No backend, API, database, or business calculation changes.
+
+36. Global visible chart transitions (frontend)
+- Added shared CSS entrance motion for Recharts across the dashboard: chart containers rise/fade in, vertical bars grow upward, horizontal product bars grow sideways, donut sectors scale into view, and line/area layers fade/transition in.
+- Motion runs on chart mount, including initial page load and page navigation remounts; reduced-motion accessibility preference is respected.
+- No backend, API, database, or business calculation changes.
