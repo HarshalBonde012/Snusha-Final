@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { UploadCloud, Play, CheckCircle2, RefreshCw, FileSpreadsheet } from 'lucide-react';
+import { UploadCloud, Play, CheckCircle2, RefreshCw } from 'lucide-react';
 import { apiGet, apiPost, apiUpload, fmtINR, fmtNum } from '../api';
 
 export function PipelineTab({ onPipelineComplete }: { onPipelineComplete: () => void }) {
@@ -73,21 +73,6 @@ export function PipelineTab({ onPipelineComplete }: { onPipelineComplete: () => 
             <div style={{ fontSize: 12, color: '#858680', marginTop: 2 }}>{s.detail}</div>
           </div>
         ))}
-      </div>
-
-      <div className="card" style={{ marginBottom: 16 }}>
-        <div className="card-header">
-          <div>
-            <h3 className="card-title">Tally &amp; ERP Uploads</h3>
-            <p className="card-sub">Bring data exported from Tally or another ERP into the existing SNUSHA upload pipeline.</p>
-          </div>
-          <FileSpreadsheet size={18} color="#9662b8" />
-        </div>
-        <div style={{ color: '#62635e', fontSize: 13, lineHeight: 1.7 }}>
-          Export the required report from Tally / your ERP as an Excel file, then use the dataset selector in the Upload Excel File panel below.
-          Choose the matching dataset (Sales, Inward, Stock, Product Master or Supplier Master) to upload it for schema mapping and pipeline processing.
-          <strong> Direct Tally / ERP API or live sync is not configured</strong>; this section uses the existing Excel upload endpoint.
-        </div>
       </div>
 
       <div className="grid-2">
