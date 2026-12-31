@@ -133,3 +133,50 @@ tr:last-child td{border-bottom:0}
 .liquidation-chart-area{width:100%;height:280px;min-width:0;min-height:280px}
 .liquidation-chart-area .recharts-responsive-container{width:100%!important;height:100%!important;min-height:280px}
 @media(max-width:900px){.liquidation-chart-area{height:260px;min-height:260px}}
+
+
+/* Brighter, clearer dashboard finish */
+:root{
+  --bg:#f8f9fc;
+  --surface:#ffffff;
+  --surface-alt:#ffffff;
+  --sidebar:#ffffff;
+  --text:#20212a;
+  --muted:#6f7280;
+  --border:#e7e9f0;
+}
+body,.app-shell,.main-area{background:#f8f9fc;color:#20212a}
+.sidebar{background:#fff;border-right-color:#e8eaf0;box-shadow:3px 0 16px rgba(40,45,65,.035)}
+.topbar{background:rgba(255,255,255,.97);border-bottom-color:#e8eaf0;box-shadow:0 3px 14px rgba(40,45,65,.035)}
+.content{background:#f8f9fc}
+.card,.kpi-card,.product-card{
+  background:#fff;
+  border-color:#e6e8ef;
+  box-shadow:0 5px 20px rgba(48,55,78,.055),0 1px 3px rgba(48,55,78,.035)
+}
+.card:hover{border-color:#dcd7e5;box-shadow:0 10px 26px rgba(48,55,78,.075)}
+.card-title,.topbar-title h2,.brand h1{color:#20212a}
+.card-sub,.topbar-title p{color:#777b89}
+.kpi-label{color:#707482}
+.kpi-value{color:#242432}
+.kpi-note{color:#707482}
+.nav-item{color:#555a68}
+.nav-item:hover{color:#292d3a;background:#f4f5f9}
+.nav-item.active{color:#292d3a;background:#f5f1f8;border-color:#e8dfef;box-shadow:0 2px 8px rgba(80,55,100,.05)}
+.nav-item svg{color:#858999}
+.nav-item.active svg{color:#8d70a6}
+.tabs{background:#f0f1f5;border-color:#e5e7ee}
+.tab-btn{color:#6e7280}
+.tab-btn.active{background:#6f5682;box-shadow:0 3px 9px rgba(111,86,130,.16)}
+.table-wrap{border-color:#e7e9ef}
+th{color:#666b79;background:#f7f8fb;border-bottom-color:#e8eaf0}
+td{color:#454957;border-bottom-color:#eff0f4}
+tbody tr:hover{background:#fafaff}
+.btn{border-color:#e3e5ec;color:#4f5361;background:#fff;box-shadow:0 2px 7px rgba(40,45,65,.045)}
+.btn:hover:not(:disabled){background:#f8f8fc;border-color:#d8dbe5}
+.recharts-cartesian-grid line{stroke:#e9eaf0;stroke-dasharray:3 6}
+.recharts-text,.recharts-legend-item-text{fill:#777b89!important;color:#777b89!important}
+.recharts-tooltip-wrapper .recharts-default-tooltip{background:#fff!important;border-color:#e6e8ef!important;box-shadow:0 10px 28px rgba(40,45,65,.11)}
+@media(prefers-reduced-motion:no-preference){
+  .card,.kpi-card,.product-card,.btn,.nav-item{transition:background .2s ease,border-color .2s ease,box-shadow .2s ease,transform .2s ease}
+}
