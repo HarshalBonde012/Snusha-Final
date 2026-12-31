@@ -57,3 +57,9 @@ CHANGE-LOG RULE
 - Record only the files/areas changed and a short factual description.
 - Do not record proposed work as completed.
 - Keep backend, API, ML/business-logic, and database changes clearly identified.
+
+
+7. Data-tab chart visual refinement
+   - Reduced the chart display height to make the visualizations more compact and balanced with the surrounding data tables.
+   - Added dedicated chart-panel styling with a subtle multi-colour top accent, softer layered surfaces, refined spacing, compact axis/legend typography and hover depth.
+   - Kept each chart's existing dataset, measures and chart type unchanged; no API, backend, ML or database changes were made.
