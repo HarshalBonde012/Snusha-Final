@@ -100,3 +100,11 @@ CHANGE-LOG RULE
 13. Removed visible white outlines and gaps from Product Catalogue donut segments; applied seamless segment rendering across Data-page pie charts.
 
 14. Removed padding gaps and stroke outlines from all Data-page donut charts, including Sales and Inward & Payments.
+
+
+15. Unified premium frontend visual polish
+   - Applied a consistent premium visual system across the application shell and existing page components.
+   - Refined sidebar branding and navigation, topbar hierarchy, page spacing, cards, KPI tiles, buttons, filters, tabs, tables, badges, upload pipeline steps, product cards, chat surfaces and chart tooltips.
+   - Added restrained indigo/lavender accents, layered white surfaces, subtle depth, hover feedback and responsive refinements for tablet and mobile layouts.
+   - Kept existing component structure, data bindings, calculations, API calls, upload flows and business actions unchanged.
+   - No backend, API, ML or database changes were made.
