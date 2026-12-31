@@ -88,13 +88,13 @@ export function OverviewTab({ data, onNavigate }: { data: any; onNavigate: (tab:
           <div style={{ width: '100%', height: 280 }}>
             <ResponsiveContainer>
               <LineChart data={data.monthly_trend || []}>
-                <CartesianGrid strokeDasharray="3 3" stroke="rgba(167,184,255,.12)" />
+                <CartesianGrid strokeDasharray="3 3" stroke="#eeece8" />
                 <XAxis dataKey="month" fontSize={11} />
                 <YAxis fontSize={11} tickFormatter={(v) => `₹${(v / 100000).toFixed(0)}L`} />
                 <Tooltip formatter={(v: any) => fmtINR(v)} />
                 <Legend />
                 <Line type="monotone" dataKey="revenue" name="Revenue" stroke="#9662b8" strokeWidth={2.5} dot={false} />
-                <Line type="monotone" dataKey="gross_profit" name="Gross Profit" stroke="#3e9b64" strokeWidth={2} dot={false} />
+                <Line type="monotone" dataKey="gross_profit" name="Gross Profit" stroke="#b9b7b1" strokeWidth={2} dot={false} />
               </LineChart>
             </ResponsiveContainer>
           </div>
@@ -167,8 +167,8 @@ export function OverviewTab({ data, onNavigate }: { data: any; onNavigate: (tab:
             <button className="btn btn-sm btn-primary" onClick={() => onNavigate('forecast')}>View Forecast</button>
           </div>
           <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 10 }}>
-            <div style={{ padding: 12, background: 'rgba(13,21,42,.72)', borderRadius: 8, border: '1px solid rgba(167,184,255,.14)' }}>
-              <div style={{ fontSize: 11, color: '#929dbb', fontWeight: 600 }}>TRANSFERS RECOMMENDED</div>
+            <div style={{ padding: 12, background: '#faf9f6', borderRadius: 8, border: '1px solid #eae8e3' }}>
+              <div style={{ fontSize: 11, color: '#858680', fontWeight: 600 }}>TRANSFERS RECOMMENDED</div>
               <div style={{ fontSize: 20, fontWeight: 800, marginTop: 4 }}>
                 <ArrowLeftRight size={16} color="#b78acb" style={{ marginRight: 6 }} />
                 {k.transfers_count || 0}
@@ -182,7 +182,7 @@ export function OverviewTab({ data, onNavigate }: { data: any; onNavigate: (tab:
               </div>
             </div>
           </div>
-          <div style={{ marginTop: 12, fontSize: 12.5, color: '#b7c2e1' }}>
+          <div style={{ marginTop: 12, fontSize: 12.5, color: '#62635e' }}>
             Anchor date: <strong>{m.forecast_anchor_date || '—'}</strong> · Store-product pairs:{' '}
             <strong>{m.store_product_pairs || 0}</strong> · Holdout MAE:{' '}
             <strong>{m.metrics_lightgbm?.mae ?? '—'}</strong>
