@@ -127,9 +127,9 @@ export function ReportsTab() {
           </div>
         </div>
         <div className="filter-bar">
-          <select className="select" value={selectedDataset} onChange={(e) => setSelectedDataset(e.target.value)}>
+          <PremiumSelect className="select" value={selectedDataset} onChange={(e) => setSelectedDataset(e.target.value)}>
             {datasets.map((d) => <option key={d.key} value={d.key}>{d.label} ({d.row_count} rows)</option>)}
-          </select>
+          </PremiumSelect>
           <input className="input" placeholder="Template name..." value={tplName} onChange={(e) => setTplName(e.target.value)} />
           <button className="btn btn-sm" onClick={saveTemplate}><Save size={13} /> Save Template</button>
         </div>
