@@ -870,3 +870,35 @@ select option:checked{background:#eeeafb;color:#5e50ad;font-weight:750}
 .premium-select:focus-within .premium-select-trigger{outline:none}
 @media(max-width:760px){.premium-select{min-width:0;flex:1}.premium-select-trigger{min-height:40px;padding-inline:11px}.premium-select-menu{max-width:88vw}.premium-select-options{max-height:220px}}
 @media(prefers-reduced-motion:reduce){.premium-select-trigger,.premium-select-chevron,.premium-select-option{transition:none}.premium-select-menu{animation:none}}
+
+
+/* Fix legacy native-select styles leaking onto custom dropdown wrappers */
+.premium-select.select,
+.filter-bar .premium-select.select,
+.sales-ledger-filters .premium-select.select{
+ appearance:initial!important;-webkit-appearance:initial!important;
+ min-height:0!important;height:auto!important;min-width:155px;
+ padding:0!important;margin:0!important;
+ border:0!important;border-radius:12px!important;
+ background:transparent!important;background-image:none!important;
+ box-shadow:none!important;color:inherit!important;
+}
+.premium-select.select:hover,
+.premium-select.select:focus,
+.filter-bar .premium-select.select:hover,
+.filter-bar .premium-select.select:focus,
+.sales-ledger-filters .premium-select.select:hover,
+.sales-ledger-filters .premium-select.select:focus{
+ border:0!important;background:transparent!important;background-image:none!important;
+ box-shadow:none!important;outline:0!important;
+}
+.premium-select.select .premium-select-trigger{
+ width:100%;min-height:42px;padding:0 13px 0 15px;
+ border:1px solid #e4e2ef;border-radius:12px;
+ background:linear-gradient(135deg,#fff 0%,#fbfaff 100%);
+ box-shadow:0 2px 6px rgba(47,43,82,.035),inset 0 1px 0 #fff;
+}
+.premium-select.select .premium-select-trigger:hover{border-color:#c9c1e9;box-shadow:0 5px 14px rgba(88,73,157,.09)}
+.premium-select.select.is-open .premium-select-trigger{border-color:#9182d0;box-shadow:0 0 0 3px rgba(117,99,194,.12),0 6px 16px rgba(88,73,157,.08)}
+.premium-select.select .premium-select-menu{z-index:100;right:auto;min-width:100%;width:max-content}
+@media(max-width:760px){.premium-select.select{min-width:0}.premium-select.select .premium-select-trigger{min-height:40px;padding-inline:11px}}
