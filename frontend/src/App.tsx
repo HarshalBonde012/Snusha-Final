@@ -25,7 +25,7 @@ import { TwoLayerMLTab } from './components/TwoLayerMLTab';
 
 const PAGE_DESCRIPTIONS: Record<string, string> = {
   overview: 'A complete view of sales, inventory value, forecast performance and business priorities.',
-  pipeline: 'Bring source files into SNUSHA, review field mappings and refresh the analytics pipeline.',
+  'upload-center': 'Manage Excel data uploads, Tally exports and ERP data through the existing SNUSHA pipeline.',
   sales: 'Explore transaction-level sales, store performance, product movement and realised margins.',
   inward: 'Review goods received, supplier inward records and payment-related information.',
   stock: 'Understand available inventory, stock valuation, ageing and store-level distribution.',
@@ -40,7 +40,6 @@ const PAGE_DESCRIPTIONS: Record<string, string> = {
 
 const NAV = [
   { id: 'overview', label: 'Overview', icon: LayoutDashboard, section: 'Core' },
-  { id: 'pipeline', label: 'Upload & Pipeline', icon: UploadCloud, section: 'Core' },
   { id: 'sales', label: 'Sales', icon: ReceiptText, section: 'Data' },
   { id: 'inward', label: 'Inward & Payments', icon: CreditCard, section: 'Data' },
   { id: 'stock', label: 'Stock & Valuation', icon: Boxes, section: 'Data' },
@@ -114,6 +113,9 @@ export default function App() {
               <span style={{ width: 6, height: 6, borderRadius: '50%', background: 'currentColor', display: 'inline-block', marginRight: 5 }} />
               {health?.pipeline_ready ? 'Analytics ready' : 'Checking data'}
             </span>
+            <button className={`btn btn-sm ${tab === 'upload-center' ? 'btn-primary' : ''}`} onClick={() => setTab('upload-center')}>
+              <UploadCloud size={14} /> Upload Center
+            </button>
             <a className="btn btn-sm" href="/api/v1/reports/export/excel" download>
               <FileSpreadsheet size={14} /> Excel
             </a>
@@ -128,7 +130,7 @@ export default function App() {
 
         <main className="content">
           {tab === 'overview' && <OverviewTab data={dashboard} onNavigate={setTab} />}
-          {tab === 'pipeline' && <PipelineTab onPipelineComplete={loadDashboard} />}
+          {tab === 'upload-center' && <PipelineTab onPipelineComplete={loadDashboard} />}
           {tab === 'sales' && <SalesTab />}
           {tab === 'inward' && <InwardPaymentsTab />}
           {tab === 'stock' && <StockTab />}
