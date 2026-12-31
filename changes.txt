@@ -225,3 +225,5 @@ CHANGE-LOG RULE
    - Applied a consistent 900ms ease-out animation so charts animate when their page mounts/opens, matching the Overview experience.
    - Existing chart data, calculations, API calls, and business logic are unchanged.
    - No database or backend changes.
+
+30. Added a reusable count-up animation for numeric dashboard metrics. Overview, Sales, Inward & Payments, Stock & Valuation, Suppliers, Forecast, and Two-Layer ML summary numbers now animate from 0 to their loaded values. Formatting (INR, thousands separators, and percentages) is retained. No backend, API, ML logic, or database changes.
