@@ -2038,3 +2038,9 @@ tbody tr:hover{background:#FAF5EE!important}
 - Added the missing Recharts Cell import used by the Forecast Breakdown bar chart.
 - This fixes the unresolved Cell reference that could prevent the Forecast component from rendering.
 - No forecast calculations, API calls, model behavior or database data changed.
+
+
+66. Unified Custom Report Builder column selection styling
+- Replaced inline legacy grey chip styles with reusable warm cream/copper selected and unselected states.
+- Checkbox accent, hover and keyboard focus now follow the dashboard palette.
+- Report dataset selection, preview, export and column-selection behavior unchanged.
