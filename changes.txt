@@ -324,3 +324,6 @@ CHANGE-LOG RULE
 
 
 53. Extended the UrbanBite 2.0 design system across the complete SNUSHA frontend at both macro and micro levels: typography, number treatments, KPI cards, panels, navigation, buttons, tabs, filters, native and custom dropdowns, inputs, tables, badges, chart frames/axes/grid/legends/tooltips/donut labels, product cards, pipeline, chat, alerts, scrollbars and responsive details. Preserved chart series/data semantics, calculations, navigation, APIs, ML workflows, backend and database behavior.
+
+
+54. Enforced a single permanent UrbanBite 2.0 theme across the SNUSHA frontend: fixed light color scheme, espresso sidebar, warm cream canvas, ivory surfaces, copper controls and chart series, warm tonal donut segments, matching KPI typography, inputs, dropdowns, tables and status treatments. No alternate dark/light theme is exposed. Dashboard behavior, data, calculations, APIs, ML workflows, backend and database remain unchanged.
