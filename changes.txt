@@ -2095,3 +2095,10 @@ tbody tr:hover{background:#FAF5EE!important}
 - Added responsive filter wrapping, horizontally scrollable data tables, and mobile layouts for pipeline, report/chat, product and overview sections.
 - Added tablet-specific sidebar, content, KPI and chart breakpoints. Desktop layout remains unchanged above 1100px.
 - Frontend CSS only; no API, backend, ML or database changes.
+
+
+71. Added page-level mobile and tablet responsive refinements
+- Added tablet-specific wrapping for topbar actions, two-column KPI/chart layouts, filters and horizontally scrollable tables.
+- Added phone-specific single-column chart/report/chat layouts, wrapping filters and tabs, responsive dropdown widths and contained chart canvases.
+- Added narrow-phone adjustments for KPI cards, table minimum widths and report column chips.
+- Kept data and application behavior unchanged; frontend CSS only.
