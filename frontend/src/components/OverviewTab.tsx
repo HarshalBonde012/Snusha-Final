@@ -110,16 +110,51 @@ export function OverviewTab({ data, onNavigate }: { data: any; onNavigate: (tab:
             </div>
             <button className="btn btn-sm" onClick={() => onNavigate('actions')}>Open Liquidation</button>
           </div>
-          <div style={{ width: '100%', height: 280 }}>
+          <div className="liquidation-chart-area">
             <ResponsiveContainer>
-              <BarChart data={data.liquidation_buckets || []}>
-                <CartesianGrid strokeDasharray="3 3" stroke="#eeece8" />
-                <XAxis dataKey="age_bucket" fontSize={10.5} />
-                <YAxis fontSize={11} tickFormatter={(v) => `₹${(v / 100000).toFixed(0)}L`} />
-                <Tooltip formatter={(v: any) => fmtINR(v)} />
-                <Bar dataKey="stock_value" name="Stock Value" radius={[6, 6, 0, 0]}>
+              <BarChart
+                data={data.liquidation_buckets || []}
+                layout="vertical"
+                margin={{ top: 8, right: 24, left: 4, bottom: 4 }}
+                barCategoryGap="28%"
+              >
+                <defs>
+                  <linearGradient id="snushaLiquidationGradient1" x1="0" y1="0" x2="1" y2="0">
+                    <stop offset="0%" stopColor="#c8b5d7" stopOpacity={0.95} />
+                    <stop offset="100%" stopColor="#e2d8eb" stopOpacity={0.9} />
+                  </linearGradient>
+                  <linearGradient id="snushaLiquidationGradient2" x1="0" y1="0" x2="1" y2="0">
+                    <stop offset="0%" stopColor="#b9cbd4" stopOpacity={0.95} />
+                    <stop offset="100%" stopColor="#dce7eb" stopOpacity={0.9} />
+                  </linearGradient>
+                  <linearGradient id="snushaLiquidationGradient3" x1="0" y1="0" x2="1" y2="0">
+                    <stop offset="0%" stopColor="#c3d5c9" stopOpacity={0.95} />
+                    <stop offset="100%" stopColor="#dce9e0" stopOpacity={0.9} />
+                  </linearGradient>
+                  <linearGradient id="snushaLiquidationGradient4" x1="0" y1="0" x2="1" y2="0">
+                    <stop offset="0%" stopColor="#dfcfb6" stopOpacity={0.95} />
+                    <stop offset="100%" stopColor="#eee5d7" stopOpacity={0.9} />
+                  </linearGradient>
+                </defs>
+                <CartesianGrid horizontal={false} strokeDasharray="3 6" stroke="#efedf0" />
+                <XAxis type="number" hide />
+                <YAxis
+                  type="category"
+                  dataKey="age_bucket"
+                  width={112}
+                  axisLine={false}
+                  tickLine={false}
+                  tick={{ fill: "#85818a", fontSize: 10.5 }}
+                />
+                <Tooltip
+                  formatter={(v: any) => [fmtINR(v), "Stock Value"]}
+                  contentStyle={{ borderRadius: 14, border: "1px solid #eee9f1", background: "rgba(255,255,255,.97)", boxShadow: "0 10px 28px rgba(66,52,74,.08)", fontSize: 12 }}
+                  labelStyle={{ color: "#77717c", fontWeight: 600, marginBottom: 4 }}
+                  cursor={{ fill: "rgba(190,177,202,.08)" }}
+                />
+                <Bar dataKey="stock_value" name="Stock Value" radius={[0, 9, 9, 0]} barSize={22} background={{ fill: "#f6f4f7", radius: 9 }}>
                   {(data.liquidation_buckets || []).map((_: any, i: number) => (
-                    <Cell key={i} fill={COLORS[i % COLORS.length]} />
+                    <Cell key={i} fill={["url(#snushaLiquidationGradient1)", "url(#snushaLiquidationGradient2)", "url(#snushaLiquidationGradient3)", "url(#snushaLiquidationGradient4)"][i % 4]} />
                   ))}
                 </Bar>
               </BarChart>
