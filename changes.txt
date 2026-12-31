@@ -68,3 +68,10 @@ CHANGE-LOG RULE
    - Removed the AI Assistant item from the left sidebar navigation.
    - Kept the existing topbar Ask AI shortcut and chat page functionality unchanged.
    - No backend, API, ML or database changes were made.
+
+
+9. Data chart sizing and visual consistency
+   - Reduced chart canvas heights across Sales, Inward & Payments, Stock & Valuation, Product Catalogue and Suppliers.
+   - Applied a consistent compact plum-toned chart card treatment, refined spacing and subtle hover depth.
+   - Standardized chart card styling across all five Data sections without changing chart datasets or calculations.
+   - No backend, API, ML or database changes were made.
