@@ -495,3 +495,34 @@ table, th, td, .badge, .btn,
 .brand-badge, .brand h1, .topbar-title h2, .card-title, .kpi-value {
   font-family: var(--font-ui) !important;
 }
+
+
+/* Premium overview KPI cards */
+.overview-kpi-grid{gap:17px;margin:0 0 22px}
+.overview-kpi{
+  min-height:174px;padding:19px 20px 14px;border:1px solid #e7e8f1;border-radius:19px;
+  background:linear-gradient(145deg,rgba(255,255,255,.98),rgba(249,249,255,.96));
+  box-shadow:0 8px 24px rgba(48,48,90,.045),inset 0 1px 0 rgba(255,255,255,.95);
+}
+.overview-kpi:before{content:"";position:absolute;left:0;top:18px;bottom:18px;width:3px;border-radius:0 5px 5px 0;background:var(--kpi-accent,#8176d9)}
+.overview-kpi:after{width:180px;height:180px;right:-80px;top:-105px;background:radial-gradient(circle,var(--kpi-glow,rgba(129,118,217,.15)),transparent 68%)}
+.overview-kpi-top{position:relative;z-index:1;width:100%;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.overview-kpi .kpi-label{font-size:10px;letter-spacing:1.05px;color:#737b91}
+.overview-kpi-icon{width:35px;height:35px;flex:none;display:grid;place-items:center;border:1px solid color-mix(in srgb,var(--kpi-accent) 20%,white);border-radius:12px;color:var(--kpi-accent);background:color-mix(in srgb,var(--kpi-accent) 9%,white)}
+.overview-kpi .kpi-value{position:relative;z-index:1;margin-top:12px;font-size:clamp(21px,2vw,29px);letter-spacing:-1.05px;color:#252b3b}
+.overview-kpi .kpi-note{position:relative;z-index:1;min-height:19px;margin-top:5px;font-size:11px;color:#858da0}
+.overview-kpi-foot{position:relative;z-index:1;display:flex;align-items:center;justify-content:space-between;margin-top:auto;padding-top:10px;border-top:1px solid #eef0f5;color:#8b91a1;font-size:9px;font-weight:700;letter-spacing:.25px}
+.overview-kpi-foot svg{color:var(--kpi-accent)}
+.revenue-kpi{--kpi-accent:#7669d5;--kpi-glow:rgba(118,105,213,.17)}
+.margin-kpi{--kpi-accent:#329b88;--kpi-glow:rgba(50,155,136,.15)}
+.stock-kpi{--kpi-accent:#4b91bd;--kpi-glow:rgba(75,145,189,.15)}
+.forecast-kpi{--kpi-accent:#b17acb;--kpi-glow:rgba(177,122,203,.16)}
+.aged-kpi{--kpi-accent:#d16d68;--kpi-glow:rgba(209,109,104,.16)}
+.suppliers-kpi{--kpi-accent:#c18b45;--kpi-glow:rgba(193,139,69,.16)}
+.supplier-breakdown{display:flex;flex-wrap:wrap;gap:5px;align-items:center}
+.supplier-breakdown span:nth-of-type(1){color:#32966b;font-weight:700}
+.supplier-breakdown span:nth-of-type(2){color:#b88338;font-weight:700}
+.supplier-breakdown span:nth-of-type(3){color:#c76c68;font-weight:700}
+.supplier-breakdown i{font-style:normal;color:#b5bac5}
+.overview-kpi:hover{transform:translateY(-4px);border-color:color-mix(in srgb,var(--kpi-accent) 28%,white);box-shadow:0 15px 30px rgba(48,48,90,.09)}
+@media(max-width:760px){.overview-kpi{min-height:158px;padding:15px 16px 12px}.overview-kpi .kpi-value{font-size:clamp(18px,3.4vw,24px)}}
