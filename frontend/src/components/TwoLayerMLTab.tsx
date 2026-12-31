@@ -168,7 +168,7 @@ export function TwoLayerMLTab() {
       {/* Active Production Model Banner */}
       <div className="summary-banner" style={{ alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap' }}>
         <div style={{ display: 'flex', gap: 12, alignItems: 'center' }}>
-          <Layers size={22} color="#4f46e5" />
+          <Layers size={22} color="#9662b8" />
           <div>
             <strong>Two-Layer ML Production Model (Tally Historical + ERP Current)</strong>
             <p style={{ margin: '2px 0 0' }}>
@@ -254,8 +254,8 @@ export function TwoLayerMLTab() {
                     <td><span className={`badge ${c.source_layer === 'TALLY' ? 'badge-indigo' : 'badge-amber'}`}>{c.source_layer}</span></td>
                     <td>{c.horizon}</td>
                     {c.is_insufficient_data ? (
-                      <td colSpan={6} style={{ color: '#64748b', fontStyle: 'italic' }}>
-                        <ShieldAlert size={13} style={{ verticalAlign: 'middle', marginRight: 5, color: '#d97706' }} />
+                      <td colSpan={6} style={{ color: '#858680', fontStyle: 'italic' }}>
+                        <ShieldAlert size={13} style={{ verticalAlign: 'middle', marginRight: 5, color: '#c58a2b' }} />
                         Insufficient validation data ({c.validation_window})
                       </td>
                     ) : (
@@ -279,7 +279,7 @@ export function TwoLayerMLTab() {
                           <CheckCircle2 size={12} /> Choose This Model
                         </button>
                       )}
-                      {c.status === 'production' && <span style={{ fontSize: 12, color: '#059669', fontWeight: 600 }}>Active</span>}
+                      {c.status === 'production' && <span style={{ fontSize: 12, color: '#3e9b64', fontWeight: 600 }}>Active</span>}
                     </td>
                   </tr>
                 ))}
@@ -396,17 +396,17 @@ export function TwoLayerMLTab() {
         <div className="card">
           <h3 className="card-title" style={{ marginBottom: 12 }}>Background Pipeline Runs</h3>
           {runs.map((r) => (
-            <div key={r.pipeline_run_id} style={{ padding: 14, borderRadius: 10, border: '1px solid #e2e8f0', marginBottom: 12, background: '#f8fafc' }}>
+            <div key={r.pipeline_run_id} style={{ padding: 14, borderRadius: 10, border: '1px solid #eae8e3', marginBottom: 12, background: '#f7f6f3' }}>
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                 <div>
                   <strong><code>{r.pipeline_run_id}</code></strong> — {r.stage} ({r.progress_pct}%)
                 </div>
                 <span className={`badge ${r.status === 'completed' ? 'badge-green' : r.status === 'failed' ? 'badge-red' : 'badge-indigo'}`}>{r.status}</span>
               </div>
-              <div style={{ height: 6, borderRadius: 99, background: '#e2e8f0', margin: '8px 0', overflow: 'hidden' }}>
-                <div style={{ width: `${r.progress_pct}%`, height: '100%', background: r.status === 'failed' ? '#dc2626' : '#4f46e5', transition: 'width 0.3s ease' }} />
+              <div style={{ height: 6, borderRadius: 99, background: '#eae8e3', margin: '8px 0', overflow: 'hidden' }}>
+                <div style={{ width: `${r.progress_pct}%`, height: '100%', background: r.status === 'failed' ? '#c95e59' : '#9662b8', transition: 'width 0.3s ease' }} />
               </div>
-              <div style={{ fontSize: 11.5, color: '#475569', fontFamily: 'monospace', maxHeight: 110, overflowY: 'auto' }}>
+              <div style={{ fontSize: 11.5, color: '#62635e', fontFamily: 'monospace', maxHeight: 110, overflowY: 'auto' }}>
                 {(r.logs || []).map((l: string, i: number) => <div key={i}>{l}</div>)}
               </div>
             </div>
@@ -446,14 +446,14 @@ export function TwoLayerMLTab() {
             <div style={{ width: '100%', height: 290 }}>
               <ResponsiveContainer>
                 <BarChart data={(fcData.rows || []).slice(0, 10)}>
-                  <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />
+                  <CartesianGrid strokeDasharray="3 3" stroke="#eae8e3" />
                   <XAxis dataKey={fcGroup} fontSize={10.5} />
                   <YAxis fontSize={11} />
                   <Tooltip />
                   <Legend />
-                  <Bar dataKey="lower_qty" name="Lower Bound (Units)" fill="#cbd5e1" />
-                  <Bar dataKey="forecast_qty" name="Forecast (Units)" fill="#4f46e5" />
-                  <Bar dataKey="upper_qty" name="Upper Bound (Units)" fill="#a5b4fc" />
+                  <Bar dataKey="lower_qty" name="Lower Bound (Units)" fill="#d8d6d0" />
+                  <Bar dataKey="forecast_qty" name="Forecast (Units)" fill="#9662b8" />
+                  <Bar dataKey="upper_qty" name="Upper Bound (Units)" fill="#b78acb" />
                 </BarChart>
               </ResponsiveContainer>
             </div>
@@ -510,7 +510,7 @@ export function TwoLayerMLTab() {
                     <td><strong>{trendLevel === 'product' ? r.ItemDesc : trendLevel === 'subcategory' ? `${r.CategoryID} / ${r.SubcategoryID}` : r.CategoryID}</strong></td>
                     <td><span className="badge badge-indigo">{r.trend_score}</span></td>
                     <td>{fmtNum(r.forecast_qty)} units ({fmtINR(r.forecast_value)})</td>
-                    <td style={{ color: r.momentum_pct >= 0 ? '#059669' : '#dc2626', fontWeight: 600 }}>{r.momentum_pct > 0 ? '+' : ''}{r.momentum_pct}%</td>
+                    <td style={{ color: r.momentum_pct >= 0 ? '#3e9b64' : '#c95e59', fontWeight: 600 }}>{r.momentum_pct > 0 ? '+' : ''}{r.momentum_pct}%</td>
                     <td><span className={`badge ${r.confidence === 'High' ? 'badge-green' : r.confidence === 'Medium' ? 'badge-amber' : 'badge-red'}`}>{r.confidence}</span></td>
                     <td style={{ whiteSpace: 'normal', maxWidth: 320, fontSize: 12 }}>{r.why_trending}</td>
                   </tr>
