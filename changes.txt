@@ -253,3 +253,9 @@ CHANGE-LOG RULE
 - Added shared CSS entrance motion for Recharts across the dashboard: chart containers rise/fade in, vertical bars grow upward, horizontal product bars grow sideways, donut sectors scale into view, and line/area layers fade/transition in.
 - Motion runs on chart mount, including initial page load and page navigation remounts; reduced-motion accessibility preference is respected.
 - No backend, API, database, or business calculation changes.
+
+
+37. Refined donut chart motion (frontend)
+- Replaced the one-step donut pop with a staggered segment reveal: each colored slice fades and scales into place in sequence for a smoother, more deliberate ring-build effect.
+- Applied a stagger across up to eight visible segments; existing category values, colors, legends, and chart data remain unchanged.
+- No backend, API, database, ML, or business calculation changes.
