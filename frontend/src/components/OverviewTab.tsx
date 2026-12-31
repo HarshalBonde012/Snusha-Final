@@ -1,5 +1,6 @@
 import React from 'react';
 import {
+  Area,
   Bar,
   BarChart,
   CartesianGrid,
@@ -16,7 +17,7 @@ import {
 import { Sparkles, TrendingUp, AlertTriangle, ArrowLeftRight, PackageCheck } from 'lucide-react';
 import { fmtINR, fmtNum } from '../api';
 
-const COLORS = ['#9662b8', '#b78acb', '#4c91b8', '#3e9b64', '#c58a2b', '#c95e59'];
+const COLORS = ['#c9b6d8', '#b9cbd8', '#c7d8ce', '#e1d1b8', '#d9c2c0', '#c9c8d8'];
 
 export function OverviewTab({ data, onNavigate }: { data: any; onNavigate: (tab: string) => void }) {
   if (!data) return <div className="empty-state">Loading dashboard analytics...</div>;
@@ -78,15 +79,24 @@ export function OverviewTab({ data, onNavigate }: { data: any; onNavigate: (tab:
           </div>
           <div className="overview-chart-area">
             <ResponsiveContainer>
-              <ComposedChart data={data.monthly_trend || []} margin={{ top: 10, right: 8, left: 0, bottom: 0 }}>
-                <CartesianGrid vertical strokeDasharray="3 5" stroke="#eceae6" />
-                <XAxis dataKey="month" fontSize={10.5} tickLine={false} axisLine={{ stroke: "#deddd8" }} />
-                <YAxis width={54} fontSize={10.5} tickLine={false} axisLine={false} tickFormatter={(v) => `₹${(v / 100000).toFixed(0)}L`} />
-                <Tooltip formatter={(v: any) => fmtINR(v)} contentStyle={{ borderRadius: 12, border: "1px solid #e9e5eb", boxShadow: "0 8px 24px rgba(35,28,40,.10)" }} />
-                <Legend iconType="plainline" wrapperStyle={{ paddingTop: 10 }} formatter={(value) => value === "Revenue volume" ? "" : value} />
-                <Bar dataKey="revenue" name="Revenue volume" fill="#d7d6d2" fillOpacity={0.72} barSize={9} radius={[2, 2, 0, 0]} legendType="none" />
-                <Line type="monotone" dataKey="revenue" name="Revenue" stroke="#9662b8" strokeWidth={3} dot={false} activeDot={{ r: 5, strokeWidth: 2, fill: "#fff" }} />
-                <Line type="monotone" dataKey="gross_profit" name="Gross Profit" stroke="#b9b7b1" strokeWidth={2.2} dot={false} activeDot={{ r: 4 }} />
+              <ComposedChart data={data.monthly_trend || []} margin={{ top: 12, right: 10, left: 0, bottom: 0 }}>
+                <defs>
+                  <linearGradient id="snushaRevenueSoftGradient" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stopColor="#bca5d0" stopOpacity={0.48} />
+                    <stop offset="68%" stopColor="#d9cce4" stopOpacity={0.18} />
+                    <stop offset="100%" stopColor="#eee8f2" stopOpacity={0.03} />
+                  </linearGradient>
+                </defs>
+                <CartesianGrid vertical={false} strokeDasharray="3 6" stroke="#efedf0" />
+                <XAxis dataKey="month" fontSize={10.5} tickLine={false} axisLine={false} tick={{ fill: "#99949d" }} />
+                <YAxis width={54} fontSize={10.5} tickLine={false} axisLine={false} tick={{ fill: "#99949d" }} tickFormatter={(v) => `₹${(v / 100000).toFixed(0)}L`} />
+                <Tooltip
+                  formatter={(v: any, name: any) => [fmtINR(v), name]}
+                  contentStyle={{ borderRadius: 14, border: "1px solid #eee9f1", background: "rgba(255,255,255,.96)", boxShadow: "0 10px 28px rgba(66,52,74,.08)", fontSize: 12 }}
+                  labelStyle={{ color: "#77717c", fontWeight: 600, marginBottom: 4 }}
+                />
+                <Area type="monotone" dataKey="revenue" name="Revenue" stroke="#aa8cbe" strokeWidth={2.6} fill="url(#snushaRevenueSoftGradient)" activeDot={{ r: 5, stroke: "#aa8cbe", strokeWidth: 2, fill: "#fff" }} />
+                <Line type="monotone" dataKey="gross_profit" name="Gross Profit" stroke="#b8b5ae" strokeWidth={2} dot={false} activeDot={{ r: 4, stroke: "#b8b5ae", strokeWidth: 2, fill: "#fff" }} />
               </ComposedChart>
             </ResponsiveContainer>
           </div>
