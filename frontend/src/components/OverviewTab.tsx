@@ -3,6 +3,7 @@ import {
   Bar,
   BarChart,
   CartesianGrid,
+  ComposedChart,
   Cell,
   Legend,
   Line,
@@ -66,7 +67,7 @@ export function OverviewTab({ data, onNavigate }: { data: any; onNavigate: (tab:
         </div>
       </div>
 
-      <div className="grid-2">
+      <div className="grid-2 overview-chart-split">
         <div className="card">
           <div className="card-header">
             <div>
@@ -75,17 +76,18 @@ export function OverviewTab({ data, onNavigate }: { data: any; onNavigate: (tab:
             </div>
             <TrendingUp size={18} color="#b78acb" />
           </div>
-          <div style={{ width: '100%', height: 280 }}>
+          <div className="overview-chart-area">
             <ResponsiveContainer>
-              <LineChart data={data.monthly_trend || []}>
-                <CartesianGrid strokeDasharray="3 3" stroke="#eeece8" />
-                <XAxis dataKey="month" fontSize={11} />
-                <YAxis fontSize={11} tickFormatter={(v) => `₹${(v / 100000).toFixed(0)}L`} />
-                <Tooltip formatter={(v: any) => fmtINR(v)} />
-                <Legend />
-                <Line type="monotone" dataKey="revenue" name="Revenue" stroke="#9662b8" strokeWidth={2.5} dot={false} />
-                <Line type="monotone" dataKey="gross_profit" name="Gross Profit" stroke="#b9b7b1" strokeWidth={2} dot={false} />
-              </LineChart>
+              <ComposedChart data={data.monthly_trend || []} margin={{ top: 10, right: 8, left: 0, bottom: 0 }}>
+                <CartesianGrid vertical strokeDasharray="3 5" stroke="#eceae6" />
+                <XAxis dataKey="month" fontSize={10.5} tickLine={false} axisLine={{ stroke: "#deddd8" }} />
+                <YAxis width={54} fontSize={10.5} tickLine={false} axisLine={false} tickFormatter={(v) => `₹${(v / 100000).toFixed(0)}L`} />
+                <Tooltip formatter={(v: any) => fmtINR(v)} contentStyle={{ borderRadius: 12, border: "1px solid #e9e5eb", boxShadow: "0 8px 24px rgba(35,28,40,.10)" }} />
+                <Legend iconType="plainline" wrapperStyle={{ paddingTop: 10 }} />
+                <Bar dataKey="revenue" name="Revenue volume" fill="#9b70b4" fillOpacity={0.13} barSize={9} radius={[3, 3, 0, 0]} legendType="none" />
+                <Line type="monotone" dataKey="revenue" name="Revenue" stroke="#9662b8" strokeWidth={3} dot={false} activeDot={{ r: 5, strokeWidth: 2, fill: "#fff" }} />
+                <Line type="monotone" dataKey="gross_profit" name="Gross Profit" stroke="#b9b7b1" strokeWidth={2.2} dot={false} activeDot={{ r: 4 }} />
+              </ComposedChart>
             </ResponsiveContainer>
           </div>
         </div>
