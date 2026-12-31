@@ -242,7 +242,7 @@ export function SalesTab() {
   );
 }
 
-export function InwardPaymentsTab {
+export function InwardPaymentsTab() {
   const [subTab, setSubTab] = useState<'payments' | 'inward'>('payments');
   const [payData, setPayData] = useState<any>({ rows: [], summary: {} });
   const [iwData, setIwData] = useState<any>({ rows: [] });
