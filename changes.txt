@@ -2087,3 +2087,11 @@ tbody tr:hover{background:#FAF5EE!important}
 69. Prevented mobile sidebar footer from overlapping Report Builder
 - Hid the non-essential pipeline/version footer on narrow screens so it cannot cover the final Output navigation item.
 - Kept the Report Builder item in the navigation and all desktop footer information unchanged.
+
+
+70. Implemented full responsive shell and page layouts for mobile and tablet
+- Rebuilt the narrow-screen sidebar to match the approved mobile layout: full-width espresso panel, grouped vertical navigation, visible Output / Report Builder and status footer anchored at the bottom.
+- Stacked the topbar and actions cleanly, constrained page width, and made KPI/chart layouts collapse for phone screens.
+- Added responsive filter wrapping, horizontally scrollable data tables, and mobile layouts for pipeline, report/chat, product and overview sections.
+- Added tablet-specific sidebar, content, KPI and chart breakpoints. Desktop layout remains unchanged above 1100px.
+- Frontend CSS only; no API, backend, ML or database changes.
