@@ -1071,7 +1071,7 @@ select option:checked{background:#eeeafb;color:#5e50ad;font-weight:750}
   .sidebar .nav-item{flex-basis:21px!important;height:21px!important;min-height:21px!important;font-size:8.5px!important}
 }
 
-/* Overview charts grow horizontally; Data section charts rise vertically */
+/* Overview horizontal growth; Data section vertical rise */
 @keyframes snusha-chart-grow-x-only {
   from { transform: scaleX(.02); }
   to { transform: scaleX(1); }
@@ -1080,16 +1080,24 @@ select option:checked{background:#eeeafb;color:#5e50ad;font-weight:750}
   from { transform: scaleY(.02); }
   to { transform: scaleY(1); }
 }
+/* Default charts, including Overview liquidation bars: left to right */
 .recharts-bar-rectangle {
   transform-box: fill-box;
   transform-origin: left center;
   animation: snusha-chart-grow-x-only 1.4s cubic-bezier(.2,.75,.25,1) both;
 }
-/* All Data tabs: vertical bottom-to-top bar growth, excluding Overview */
+/* Every Data tab: bottom to top */
 .data-page .recharts-bar-rectangle {
   transform-origin: center bottom;
   animation-name: snusha-data-chart-rise;
 }
+/* Overview monthly revenue and gross-profit Area series draw horizontally */
+.overview-chart-split .recharts-area-area {
+  transform-box: fill-box;
+  transform-origin: left center;
+  animation: snusha-chart-grow-x-only 1.4s cubic-bezier(.2,.75,.25,1) both;
+}
 @media (prefers-reduced-motion: reduce) {
-  .recharts-bar-rectangle { animation: none !important; }
+  .recharts-bar-rectangle,
+  .overview-chart-split .recharts-area-area { animation: none !important; }
 }
