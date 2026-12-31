@@ -259,3 +259,9 @@ CHANGE-LOG RULE
 - Replaced the one-step donut pop with a staggered segment reveal: each colored slice fades and scales into place in sequence for a smoother, more deliberate ring-build effect.
 - Applied a stagger across up to eight visible segments; existing category values, colors, legends, and chart data remain unchanged.
 - No backend, API, database, ML, or business calculation changes.
+
+38. Donut arc-sweep animation (frontend)
+- Removed the CSS fade/scale animation from donut sectors; it was masking the intended chart motion.
+- Kept the existing Recharts Pie animation settings so each donut segment grows through its start/end angles in a circular sweep when the chart mounts or its data changes.
+- Preserved donut values, colors, labels, legends, and existing chart layout.
+- No backend, API, database, ML, or business calculation changes.
