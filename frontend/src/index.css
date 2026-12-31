@@ -221,3 +221,132 @@ tr:last-child td { border-bottom: 0; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; }
 }
+
+
+/* SNUSHA retail-inspired visual refresh — presentation only.
+   Existing component structure, data, charts and interactions remain unchanged. */
+:root {
+  color-scheme: light;
+  --bg: #f4f3f0;
+  --surface: #ffffff;
+  --surface-alt: #faf9f7;
+  --sidebar: #f0efec;
+  --sidebar-hover: #e9e7e2;
+  --text: #20211f;
+  --text-muted: #777873;
+  --border: #e9e8e4;
+  --accent: #8b55b5;
+  --accent-hover: #75429d;
+  --accent-soft: #f1eaf6;
+  --emerald: #3e9b64;
+  --emerald-soft: #e9f5ed;
+  --amber: #c58a2b;
+  --amber-soft: #fbf2df;
+  --rose: #c95e59;
+  --rose-soft: #f9e9e7;
+  --violet: #9662b8;
+  --cyan: #4c91b8;
+  --radius: 15px;
+  --shadow: 0 5px 18px rgba(32, 33, 31, .055);
+}
+html, body { background: var(--bg); color: var(--text); }
+body { background: #f4f3f0; }
+.app-shell { background: #f4f3f0; }
+.sidebar {
+  width: 218px; min-width: 218px; padding: 18px 12px 14px;
+  color: #454641; background: #f0efec; border-right: 1px solid #e7e5e0;
+  box-shadow: 4px 0 18px rgba(30,30,25,.025); backdrop-filter: none;
+}
+.brand { gap: 10px; padding: 4px 9px 19px; border-bottom-color: #e2e0db; }
+.brand-badge { width: 36px; height: 36px; border-radius: 11px; color: #fff; background: #242522; box-shadow: none; }
+.brand h1 { color: #252622; font-size: 16px; letter-spacing: 1.2px; }
+.brand span { color: #898a84; }
+.nav-section { color: #999a94; padding: 14px 11px 6px; font-size: 9px; letter-spacing: 1.1px; }
+.nav-item { color: #62635e; border-radius: 9px; padding: 9px 11px; font-size: 12px; }
+.nav-item svg { color: #858680; }
+.nav-item:hover { color: #252622; background: #e7e5e0; border-color: transparent; transform: none; }
+.nav-item:hover svg { color: #252622; }
+.nav-item.active { color: #252622; border-color: #e8e6e1; background: #fff; box-shadow: 0 2px 8px rgba(25,25,20,.045); }
+.nav-item.active svg { color: #262723; }
+.sidebar-footer { border-top-color: #e2e0db; color: #777873; }
+.sidebar-footer > div:last-child { color: #999a94 !important; }
+.main-area { background: #f7f6f3; }
+.topbar {
+  min-height: 76px; padding: 14px 27px; background: rgba(247,246,243,.94);
+  border-bottom: 1px solid #eae8e3; backdrop-filter: blur(16px);
+}
+.topbar-title h2 { color: #242521; font-size: 19px; }
+.topbar-title p { color: #858680; }
+.content { max-width: 1700px; padding: 23px 27px 42px; }
+.btn { color: #555650; border-color: #e6e4df; background: #fff; box-shadow: 0 1px 3px rgba(20,20,15,.025); }
+.btn:hover:not(:disabled) { color: #242521; background: #f8f7f4; border-color: #d8d5ce; }
+.btn-primary { color: #fff; background: #242522; border-color: #242522; box-shadow: 0 3px 9px rgba(25,25,20,.12); }
+.btn-primary:hover:not(:disabled) { color: #fff; background: #3a3b36; }
+.btn-emerald { color: #fff; background: #429b66; }
+.card, .kpi-card, .product-card {
+  border-color: #eae8e3; border-radius: 15px; background: #fff;
+  box-shadow: 0 3px 14px rgba(30,30,25,.045); backdrop-filter: none;
+}
+.card { padding: 17px 18px; }
+.card-title { color: #292a26; font-size: 13.5px; }
+.card-sub { color: #92938d; }
+.kpi-card { padding: 16px 17px; }
+.kpi-card::after { background: rgba(150,98,184,.07); }
+.kpi-card:hover { border-color: #d9d2df; box-shadow: 0 8px 22px rgba(30,30,25,.075); transform: translateY(-2px); }
+.kpi-label { color: #858680; letter-spacing: .55px; }
+.kpi-value { color: #22231f; }
+.kpi-note { color: #858680; }
+.grid-2 { gap: 14px; }
+.summary-banner { border-color: #eadfc9; background: linear-gradient(105deg,#fff8e9,#fffdf8); box-shadow: 0 3px 12px rgba(30,30,25,.035); }
+.summary-banner strong { color: #9b7132; }
+.summary-banner p { color: #5c5548; }
+.input, .select, input.input, select.select, textarea.input {
+  color: #373833; border-color: #e5e3de; background: #fff;
+}
+.input::placeholder { color: #a1a29c; }
+.input:focus, .select:focus { border-color: #b28bc9; box-shadow: 0 0 0 3px rgba(150,98,184,.1); }
+.select option { color: #373833; background: #fff; }
+.tabs { border-color: #e9e7e2; background: #eeede9; }
+.tab-btn { color: #777873; }
+.tab-btn:hover { color: #292a26; background: rgba(255,255,255,.7); }
+.tab-btn.active { color: #fff; background: #292a26; box-shadow: 0 2px 7px rgba(25,25,20,.12); }
+.table-wrap { border-color: #eae8e3; background: #fff; }
+th { color: #858680; border-bottom-color: #eae8e3; background: #f7f6f3; }
+td { color: #4c4d47; border-bottom-color: #f0efeb; }
+tbody tr:hover { background: #faf9f6; }
+.badge-green { color: #328453; background: #eaf5ed; border-color: #dceee1; }
+.badge-amber { color: #a87827; background: #fbf3e2; border-color: #f1e5c9; }
+.badge-red { color: #b94e49; background: #faecea; border-color: #f1ddda; }
+.badge-indigo { color: #76509a; background: #f2edf7; border-color: #e8dff0; }
+.badge-slate { color: #666760; background: #f0f0ed; border-color: #e7e7e2; }
+.product-card:hover { border-color: #d9d2df; }
+.product-img { color: #777873; background: linear-gradient(135deg,#f0efec,#faf9f7); }
+.step-card { border-color: #e9e7e2; background: #fff; }
+.step-card.done { border-color: #d8eadc; background: #f2f8f3; }
+.step-tag { color: #80599c; }
+.step-card.done .step-tag { color: #328453; }
+.chat-messages { border-color: #e9e7e2; background: #f8f7f4; }
+.msg-user { color: #fff; background: #292a26; }
+.msg-bot { color: #4c4d47; border-color: #e9e7e2; background: #fff; }
+.chip { color: #76509a; border-color: #e6dced; background: #f5f0f8; }
+.chip:hover { background: #ece3f2; }
+.empty-state { color: #858680; }
+.alert-toast { color: #328453; border-color: #dceee1; background: #eaf5ed; }
+.alert-error { color: #b94e49; border-color: #f1ddda; background: #faecea; }
+.recharts-text, .recharts-legend-item-text { fill: #858680 !important; color: #858680 !important; }
+.recharts-cartesian-grid line { stroke: #eeede9; }
+.recharts-tooltip-wrapper .recharts-default-tooltip { border: 1px solid #e7e4df !important; border-radius: 10px; background: #fff !important; box-shadow: 0 8px 24px rgba(30,30,25,.1); }
+.recharts-tooltip-label, .recharts-tooltip-item { color: #30312c !important; }
+@media (max-width: 1120px) {
+  .sidebar { width: 205px; min-width: 205px; }
+  .content { padding: 20px 19px 36px; }
+  .topbar { padding-inline: 19px; }
+}
+@media (max-width: 820px) {
+  .sidebar { background: #f0efec; border-bottom-color: #e7e5e0; }
+  .brand { border-bottom-color: #e2e0db; }
+  .topbar { background: #f7f6f3; }
+}
+@media (max-width: 560px) {
+  .content { padding: 16px 13px 30px; }
+}
