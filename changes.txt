@@ -75,3 +75,10 @@ CHANGE-LOG RULE
    - Applied a consistent compact plum-toned chart card treatment, refined spacing and subtle hover depth.
    - Standardized chart card styling across all five Data sections without changing chart datasets or calculations.
    - No backend, API, ML or database changes were made.
+
+
+10. Data chart redesign — stronger colour and information hierarchy
+   - Replaced muted chart colours with a coordinated high-contrast palette (indigo, teal, emerald, amber, coral and violet).
+   - Restored chart canvas height to a balanced 205px and improved card spacing, axis readability, tooltip contrast and hover depth.
+   - Applied distinct status colours to supplier score bands and consistent category colours to product charts.
+   - Kept source datasets and business calculations unchanged; no backend, API, ML or database changes were made.
