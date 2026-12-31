@@ -1,4 +1,5 @@
 import React from 'react';
+import AnimatedNumber from './AnimatedNumber';
 import {
   Area,
   Bar,
@@ -30,37 +31,37 @@ export function OverviewTab({ data, onNavigate }: { data: any; onNavigate: (tab:
       <div className="kpi-grid overview-kpi-grid">
         <div className="kpi-card overview-kpi revenue-kpi">
           <div className="overview-kpi-top"><span className="kpi-label">Total Sales Revenue</span><span className="overview-kpi-icon"><IndianRupee size={17} /></span></div>
-          <div className="kpi-value">{fmtINR(k.total_revenue)}</div>
-          <div className="kpi-note">{fmtNum(k.total_units_sold)} units sold</div>
+          <div className="kpi-value"><AnimatedNumber value={k.total_revenue} format={fmtINR} /></div>
+          <div className="kpi-note"><AnimatedNumber value={k.total_units_sold} format={fmtNum} /> units sold</div>
           <div className="overview-kpi-foot"><span>Sales performance</span><ArrowUpRight size={14} /></div>
         </div>
         <div className="kpi-card overview-kpi margin-kpi">
           <div className="overview-kpi-top"><span className="kpi-label">Avg Gross Margin</span><span className="overview-kpi-icon"><Percent size={17} /></span></div>
-          <div className="kpi-value">{Number(k.avg_margin_pct || 0).toFixed(1)}%</div>
+          <div className="kpi-value"><AnimatedNumber value={k.avg_margin_pct} decimals={1} suffix="%" /></div>
           <div className="kpi-note">Baseline target: 80% (0–3m)</div>
           <div className="overview-kpi-foot"><span>Margin overview</span><ArrowUpRight size={14} /></div>
         </div>
         <div className="kpi-card overview-kpi stock-kpi">
           <div className="overview-kpi-top"><span className="kpi-label">Stock Value Held</span><span className="overview-kpi-icon"><Boxes size={17} /></span></div>
-          <div className="kpi-value">{fmtINR(k.stock_value)}</div>
-          <div className="kpi-note">{fmtNum(k.stock_units)} estimated units</div>
+          <div className="kpi-value"><AnimatedNumber value={k.stock_value} format={fmtINR} /></div>
+          <div className="kpi-note"><AnimatedNumber value={k.stock_units} format={fmtNum} /> estimated units</div>
           <div className="overview-kpi-foot"><span>Inventory valuation</span><ArrowUpRight size={14} /></div>
         </div>
         <div className="kpi-card overview-kpi forecast-kpi">
           <div className="overview-kpi-top"><span className="kpi-label">30-Day Forecast</span><span className="overview-kpi-icon"><CalendarClock size={17} /></span></div>
-          <div className="kpi-value">{fmtINR(k.forecast_30d_revenue)}</div>
-          <div className="kpi-note">{fmtNum(k.forecast_30d_units)} projected units</div>
+          <div className="kpi-value"><AnimatedNumber value={k.forecast_30d_revenue} format={fmtINR} /></div>
+          <div className="kpi-note"><AnimatedNumber value={k.forecast_30d_units} format={fmtNum} /> projected units</div>
           <div className="overview-kpi-foot"><span>Projected outlook</span><ArrowUpRight size={14} /></div>
         </div>
         <div className="kpi-card overview-kpi aged-kpi" style={{ cursor: 'pointer' }} onClick={() => onNavigate('actions')}>
           <div className="overview-kpi-top"><span className="kpi-label">Aged &gt;12m · Approval Req.</span><span className="overview-kpi-icon"><ShieldAlert size={17} /></span></div>
-          <div className="kpi-value" style={{ color: k.aged_over_12m > 0 ? '#c95e59' : '#3e9b64' }}>{k.aged_over_12m || 0}</div>
+          <div className="kpi-value" style={{ color: k.aged_over_12m > 0 ? '#c95e59' : '#3e9b64' }}><AnimatedNumber value={k.aged_over_12m || 0} /></div>
           <div className="kpi-note"><AlertTriangle size={12} style={{ verticalAlign: 'middle', marginRight: 4 }} />Cost-to-cost / loss clearance</div>
           <div className="overview-kpi-foot"><span>Review aged inventory</span><ArrowUpRight size={14} /></div>
         </div>
         <div className="kpi-card overview-kpi suppliers-kpi" style={{ cursor: 'pointer' }} onClick={() => onNavigate('suppliers')}>
           <div className="overview-kpi-top"><span className="kpi-label">Suppliers Rated</span><span className="overview-kpi-icon"><UsersRound size={17} /></span></div>
-          <div className="kpi-value">{(k.suppliers_continue || 0) + (k.suppliers_review || 0) + (k.suppliers_stop || 0)}</div>
+          <div className="kpi-value"><AnimatedNumber value={(k.suppliers_continue || 0) + (k.suppliers_review || 0) + (k.suppliers_stop || 0)} /></div>
           <div className="kpi-note supplier-breakdown">
             <span>{k.suppliers_continue || 0} Continue</span><i>·</i><span>{k.suppliers_review || 0} Review</span><i>·</i><span>{k.suppliers_stop || 0} Stop</span>
           </div>
@@ -214,16 +215,16 @@ export function OverviewTab({ data, onNavigate }: { data: any; onNavigate: (tab:
           <div className="overview-forecast-metrics">
             <div className="overview-forecast-metric transfers">
               <span className="overview-forecast-metric-icon"><ArrowLeftRight size={17} /></span>
-              <div><span className="overview-forecast-label">Transfers recommended</span><strong>{k.transfers_count || 0}</strong><small>Inventory movement</small></div>
+              <div><span className="overview-forecast-label">Transfers recommended</span><strong><AnimatedNumber value={k.transfers_count || 0} /></strong><small>Inventory movement</small></div>
             </div>
             <div className="overview-forecast-metric orders">
               <span className="overview-forecast-metric-icon"><PackageCheck size={17} /></span>
-              <div><span className="overview-forecast-label">Supplier orders</span><strong>{k.orders_count || 0}</strong><small>Suggested replenishment</small></div>
+              <div><span className="overview-forecast-label">Supplier orders</span><strong><AnimatedNumber value={k.orders_count || 0} /></strong><small>Suggested replenishment</small></div>
             </div>
           </div>
           <div className="overview-forecast-meta">
             <div><span>Anchor date</span><strong>{m.forecast_anchor_date || '—'}</strong></div>
-            <div><span>Store-product pairs</span><strong>{m.store_product_pairs || 0}</strong></div>
+            <div><span>Store-product pairs</span><strong><AnimatedNumber value={m.store_product_pairs || 0} /></strong></div>
             <div><span>Holdout MAE</span><strong>{m.metrics_lightgbm?.mae ?? '—'}</strong></div>
           </div>
         </div>
