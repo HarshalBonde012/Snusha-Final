@@ -345,3 +345,8 @@ CHANGE-LOG RULE
 - Reworked transfer and supplier-order KPI icon tiles, metric cards, metadata strip, text colors and hover states to the warm cream/espresso/copper palette.
 - Updated forecast revenue area series from purple to warm copper/beige.
 - Frontend styling only; no data, calculation, API, ML or database changes.
+
+
+58. Removed remaining cool-color accents from Sales category chart UI
+- Recolored Revenue and Units chart tags and footer indicator dots to the shared warm copper/beige palette.
+- Kept category-specific bar and donut slice shades distinct. Frontend styling only; no data or backend changes.
