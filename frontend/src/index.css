@@ -180,3 +180,72 @@ tbody tr:hover{background:#fafaff}
 @media(prefers-reduced-motion:no-preference){
   .card,.kpi-card,.product-card,.btn,.nav-item{transition:background .2s ease,border-color .2s ease,box-shadow .2s ease,transform .2s ease}
 }
+
+
+/* Brighter full-dashboard palette: crisp whites with soft, lively accents */
+:root{
+  --bg:#f4f7ff;
+  --surface:#ffffff;
+  --surface-alt:#f8faff;
+  --sidebar:#ffffff;
+  --text:#20243a;
+  --muted:#626b80;
+  --border:#dfe5f2;
+  --accent:#8054b8;
+  --accent-soft:#f0e9fb;
+}
+body,.app-shell,.main-area,.content{background:#f4f7ff;color:#20243a}
+.sidebar{background:linear-gradient(180deg,#ffffff 0%,#f8f9ff 100%);border-right-color:#e0e6f2;box-shadow:4px 0 18px rgba(62,75,120,.055)}
+.brand-badge{background:linear-gradient(145deg,#343746,#171a28)}
+.nav-section{color:#858da2}
+.nav-item{color:#505a72}
+.nav-item svg{color:#8490aa}
+.nav-item:hover{color:#45305f;background:#f0eaff}
+.nav-item.active{color:#593b83;background:linear-gradient(100deg,#f0e8ff 0%,#f7f2ff 100%);border-color:#dfd0f3;box-shadow:0 3px 12px rgba(115,77,157,.1)}
+.nav-item.active svg{color:#8054b8}
+.sidebar-footer{color:#68738a;border-top-color:#e2e7f1}
+.topbar{background:rgba(255,255,255,.98);border-bottom-color:#e1e6f1;box-shadow:0 4px 16px rgba(62,75,120,.055)}
+.topbar-title h2{color:#20243a}
+.topbar-title p{color:#68728a}
+.card,.kpi-card,.product-card{background:linear-gradient(145deg,#ffffff 0%,#fcfdff 100%);border-color:#e0e6f2;box-shadow:0 6px 22px rgba(61,76,125,.075),0 1px 3px rgba(61,76,125,.035)}
+.card:hover{border-color:#d3c5e8;box-shadow:0 12px 30px rgba(91,69,133,.11)}
+.card-title{color:#252941}
+.card-sub{color:#737d93}
+.kpi-label,.kpi-note{color:#68738a}
+.kpi-value{color:#252941}
+.kpi-card:after{background:radial-gradient(circle,rgba(145,103,207,.19),rgba(145,103,207,.045) 68%,transparent 70%)}
+.summary-banner{border-color:#f0dfbd;background:linear-gradient(110deg,#fffefb 0%,#fff5df 100%);box-shadow:0 5px 16px rgba(164,127,63,.07)}
+.summary-banner strong{color:#9a6b27}
+.summary-banner p{color:#625b50}
+.tabs{background:#e9edf8;border-color:#dce3f1}
+.tab-btn{color:#59647c}
+.tab-btn:hover{color:#51346f;background:#fff}
+.tab-btn.active{color:#fff;background:linear-gradient(135deg,#8b5fbd,#68448f);box-shadow:0 4px 12px rgba(112,76,151,.24)}
+.btn{color:#46516a;border-color:#dce3ef;background:linear-gradient(180deg,#fff,#f9fbff);box-shadow:0 3px 8px rgba(62,75,120,.065)}
+.btn:hover:not(:disabled){color:#4d3470;background:#f4effb;border-color:#d5c5e8}
+.btn-primary{color:#fff;border-color:#7950a8;background:linear-gradient(135deg,#946bc4,#704b9b);box-shadow:0 5px 14px rgba(112,76,151,.22)}
+.btn-primary:hover:not(:disabled){color:#fff;background:linear-gradient(135deg,#a078ce,#8057aa)}
+.btn-emerald{color:#fff;background:linear-gradient(135deg,#43ad82,#258b68);box-shadow:0 4px 12px rgba(44,145,109,.18)}
+.input,.select,input.input,select.select,textarea.input{border-color:#dce3ef;color:#303951;background:#fff}
+.input::placeholder{color:#9aa3b5}
+.input:focus,.select:focus{border-color:#a982cf;box-shadow:0 0 0 3px rgba(142,98,190,.15)}
+.table-wrap{border-color:#e0e6f1;background:#fff}
+th{color:#59647b;background:#f0f3fa;border-bottom-color:#e0e6f1}
+td{color:#3f4961;border-bottom-color:#edf0f6}
+tbody tr:hover{background:#f5f7ff}
+.step-card{border-color:#e0e6f1;background:linear-gradient(145deg,#fff,#f9fbff)}
+.step-card.done{border-color:#cce9d8;background:linear-gradient(145deg,#f4fff8,#eaf8f0)}
+.step-tag{color:#8054b8}
+.chat-messages{border-color:#e0e6f1;background:#f1f4fb}
+.msg-bot{color:#3f4961;border-color:#e0e6f1;background:#fff}
+.chip{color:#704b9b;border-color:#e1d2f1;background:#f4edfc}
+.chip:hover{background:#eae0f7}
+.empty-state{color:#78839a}
+.recharts-cartesian-grid line{stroke:#e1e6f0}
+.recharts-text,.recharts-legend-item-text{fill:#68738a!important;color:#68738a!important}
+.recharts-tooltip-wrapper .recharts-default-tooltip{border-color:#dfe5f0!important;background:#fff!important;box-shadow:0 12px 30px rgba(55,68,110,.15)}
+.badge-indigo{color:#704b9b;background:#f0e8fa;border-color:#e3d5f1}
+.badge-green{color:#247b58;background:#e5f7ed;border-color:#ccebd9}
+.badge-amber{color:#96651c;background:#fff4dc;border-color:#f4e3bc}
+.badge-red{color:#b34d4b;background:#fff0ee;border-color:#f2d8d4}
+@media(prefers-reduced-motion:no-preference){.card,.kpi-card,.product-card,.btn,.nav-item,.tab-btn{transition:background .2s ease,border-color .2s ease,box-shadow .2s ease,transform .2s ease}}
