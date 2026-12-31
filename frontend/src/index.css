@@ -1858,18 +1858,7 @@ tbody tr:hover{background:#FAF5EE!important}
 .recharts-text,.recharts-cartesian-axis-tick-value,.recharts-legend-item-text{
   fill:#897B6F!important;color:#897B6F!important;
 }
-.recharts-bar-rectangle path,.recharts-bar-rectangle rect{
-  fill:#C88F5B!important;stroke:#C88F5B!important;
-}
 .recharts-sector{stroke:#FFFEFC!important;stroke-width:1px!important}
-.recharts-pie .recharts-sector:nth-of-type(6n+1){fill:#C88F5B!important}
-.recharts-pie .recharts-sector:nth-of-type(6n+2){fill:#A9754C!important}
-.recharts-pie .recharts-sector:nth-of-type(6n+3){fill:#D9AD83!important}
-.recharts-pie .recharts-sector:nth-of-type(6n+4){fill:#8D6244!important}
-.recharts-pie .recharts-sector:nth-of-type(6n+5){fill:#E5C6A8!important}
-.recharts-pie .recharts-sector:nth-of-type(6n){fill:#6F4C37!important}
-.recharts-area-area{fill:rgba(200,143,91,.20)!important}
-.recharts-area-curve,.recharts-line-curve{stroke:#A9754C!important}
 .recharts-tooltip-wrapper .recharts-default-tooltip{
   background:#FFFEFC!important;border-color:#E5D8CA!important;color:#342A23!important;
 }
