@@ -128,3 +128,10 @@ CHANGE-LOG RULE
    - Redesigned Revenue by Store with clearer store identity, stronger revenue and units hierarchy, and semantic positive/negative margin badges.
    - Redesigned Forecast Model & Quick Actions with premium metric tiles and a structured model metadata strip.
    - Preserved existing store data, forecast values, model metadata, and navigation behavior; no backend/API/database/business-logic changes.
+
+
+17. Executive page header refinement
+   - Added a compact SNUSHA / Business Intelligence eyebrow above page titles.
+   - Improved title scale, description readability, health-status pill, export action grouping, and Ask AI emphasis.
+   - Added responsive spacing and refined hover states without changing navigation, exports, health checks, or AI actions.
+   - No backend, API, ML, database, or business-logic changes.
