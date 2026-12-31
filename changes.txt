@@ -350,3 +350,8 @@ CHANGE-LOG RULE
 58. Removed remaining cool-color accents from Sales category chart UI
 - Recolored Revenue and Units chart tags and footer indicator dots to the shared warm copper/beige palette.
 - Kept category-specific bar and donut slice shades distinct. Frontend styling only; no data or backend changes.
+
+
+59. Finished Sales Ledger search and filter control theme cleanup
+- Updated filter container, search input, store/category dropdown borders, focus/hover states, chevrons and helper text to the permanent espresso/cream/copper palette.
+- No backend, API, ML, database or filtering logic changes.
