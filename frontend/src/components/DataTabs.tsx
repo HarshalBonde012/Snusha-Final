@@ -182,7 +182,7 @@ export function SalesTab() {
   const salesChartData = Object.values((data.rows || []).reduce((acc: any, row: any) => { const key = row.category || 'Uncategorised'; acc[key] = acc[key] || { category: key, revenue: 0, units: 0 }; acc[key].revenue += Number(row.revenue || 0); acc[key].units += Number(row.qty || 0); return acc; }, {})).sort((a: any, b: any) => b.revenue - a.revenue).slice(0, 6);
 
   return (
-    <div>
+    <div className="data-page data-page-sales">
       <div className="grid-2 data-viz-grid" style={{ marginBottom: 16 }}>
         <div className="card data-viz-card"><div className="card-header"><div><h3 className="card-title">Revenue by Category</h3><p className="card-sub">Sales data only · top categories by revenue</p></div></div><div style={{ height:205 }}><ResponsiveContainer><BarChart data={salesChartData} margin={{ top: 8, right: 12, left: 0, bottom: 28 }}><CartesianGrid vertical={false} strokeDasharray="3 6"/><XAxis dataKey="category" angle={-18} textAnchor="end" interval={0} height={55} tick={{ fontSize: 10 }}/><YAxis tick={{ fontSize: 10 }}/><Tooltip formatter={(v: any) => fmtINR(v)}/><Bar dataKey="revenue" name="Revenue" radius={[7,7,0,0]}>{salesChartData.map((_: any,i: number)=><Cell key={i} fill={['#5B5CE2','#16A6B6','#279B79','#E8A838','#F06B62','#9B62C8'][i%6]}/>)}</Bar></BarChart></ResponsiveContainer></div></div>
         <div className="card data-viz-card"><div className="card-header"><div><h3 className="card-title">Units Sold by Category</h3><p className="card-sub">Quantity mix from sales records</p></div></div><div style={{ height:205 }}><ResponsiveContainer><PieChart><Pie data={salesChartData} dataKey="units" nameKey="category" cx="50%" cy="48%" outerRadius={82} innerRadius={48} paddingAngle={3}>{salesChartData.map((_: any,i: number)=><Cell key={i} fill={['#5B5CE2','#16A6B6','#279B79','#E8A838','#F06B62','#9B62C8'][i%6]}/>)}</Pie><Tooltip/><Legend/></PieChart></ResponsiveContainer></div></div>
@@ -278,7 +278,7 @@ export function InwardPaymentsTab() {
   };
 
   return (
-    <div>
+    <div className="data-page data-page-inward">
       <div className="tabs">
         <button className={`tab-btn ${subTab === 'payments' ? 'active' : ''}`} onClick={() => setSubTab('payments')}>
           Payment Schedules (Est. Due Dates)
@@ -421,7 +421,7 @@ export function StockTab() {
   }, [storeFilter, search]);
 
   return (
-    <div>
+    <div className="data-page data-page-stock">
       <div className="grid-2 data-viz-grid" style={{marginBottom:16}}><div className="card"><div className="card-header"><div><h3 className="card-title">Stock Value by Store</h3><p className="card-sub">Valuation from stock data only</p></div></div><div style={{height:205}}><ResponsiveContainer><BarChart data={data.by_store||[]}><CartesianGrid vertical={false} strokeDasharray="3 6"/><XAxis dataKey="store"/><YAxis hide/><Tooltip formatter={(v:any)=>fmtINR(v)}/><Bar dataKey="stock_value" name="Stock value" radius={[8,8,0,0]} fill="#5B5CE2"/></BarChart></ResponsiveContainer></div></div><div className="card data-viz-card"><div className="card-header"><div><h3 className="card-title">Stock Age Profile</h3><p className="card-sub">Units grouped by ageing bands</p></div></div><div style={{height:205}}><ResponsiveContainer><PieChart><Pie data={Object.values((data.rows||[]).reduce((a:any,r:any)=>{const n=Number(r.stock_age_months||0);const k=n<=3?'0–3 months':n<=6?'4–6 months':n<=12?'7–12 months':'>12 months';a[k]=a[k]||{age:k,units:0};a[k].units+=Number(r.stock_on_hand||0);return a;},{}))} dataKey="units" nameKey="age" innerRadius={48} outerRadius={82} paddingAngle={3}><Cell fill="#279B79"/><Cell fill="#16A6B6"/><Cell fill="#E8A838"/><Cell fill="#F06B62"/></Pie><Tooltip/><Legend/></PieChart></ResponsiveContainer></div></div></div>
 
       <div className="kpi-grid">
