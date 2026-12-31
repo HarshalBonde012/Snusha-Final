@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { UploadCloud, Play, CheckCircle2, RefreshCw } from 'lucide-react';
+import { UploadCloud, Play, CheckCircle2, RefreshCw, FileSpreadsheet } from 'lucide-react';
 import { apiGet, apiPost, apiUpload, fmtINR, fmtNum } from '../api';
 
 export function PipelineTab({ onPipelineComplete }: { onPipelineComplete: () => void }) {
