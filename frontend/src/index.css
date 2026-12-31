@@ -2189,3 +2189,151 @@ tbody tr:hover{background:#FAF5EE!important}
     margin-bottom:0!important;
   }
 }
+
+
+/* RESPONSIVE APPLICATION SHELL — mobile sidebar matches the approved compact layout */
+@media (max-width:760px){
+  html,body,#root{width:100%;min-width:320px;overflow-x:hidden}
+  .app-shell{
+    display:flex!important;
+    flex-direction:column!important;
+    width:100%!important;
+    min-height:100svh!important;
+    overflow-x:clip!important;
+  }
+  .app-shell>.sidebar{
+    position:relative!important;
+    inset:auto!important;
+    box-sizing:border-box!important;
+    display:flex!important;
+    flex:0 0 auto!important;
+    flex-direction:column!important;
+    width:100%!important;
+    min-width:0!important;
+    height:100svh!important;
+    min-height:620px!important;
+    max-height:960px!important;
+    overflow:hidden!important;
+    padding:14px 16px 12px!important;
+    border-right:0!important;
+    border-bottom:1px solid rgba(255,255,255,.1)!important;
+  }
+  .app-shell>.sidebar .brand{
+    flex:0 0 auto!important;
+    padding:4px 8px 14px!important;
+    margin:0 0 12px!important;
+    gap:12px!important;
+  }
+  .app-shell>.sidebar .brand-badge{
+    width:42px!important;height:42px!important;
+    border-radius:2px!important;font-size:22px!important;
+  }
+  .app-shell>.sidebar .brand h1{font-size:17px!important;line-height:1.1!important}
+  .app-shell>.sidebar .brand span{font-size:8px!important;letter-spacing:1.5px!important}
+  .app-shell>.sidebar .sidebar-nav{
+    display:flex!important;
+    flex:1 1 auto!important;
+    flex-direction:column!important;
+    flex-wrap:nowrap!important;
+    justify-content:flex-start!important;
+    gap:2px!important;
+    width:100%!important;
+    min-height:0!important;
+    overflow:visible!important;
+    padding:0!important;
+  }
+  .app-shell>.sidebar .nav-section{
+    display:block!important;
+    flex:0 0 auto!important;
+    padding:14px 11px 6px!important;
+    margin:0!important;
+    font-size:8px!important;
+    line-height:1.2!important;
+    letter-spacing:1.8px!important;
+  }
+  .app-shell>.sidebar .sidebar-nav .nav-item{
+    display:flex!important;
+    flex:0 0 40px!important;
+    align-items:center!important;
+    width:100%!important;
+    height:40px!important;
+    min-height:40px!important;
+    margin:1px 0!important;
+    padding:8px 11px!important;
+    gap:12px!important;
+    border-radius:2px!important;
+    font-size:12px!important;
+    line-height:1.2!important;
+  }
+  .app-shell>.sidebar .sidebar-nav .nav-item svg{
+    width:17px!important;height:17px!important;flex:0 0 17px!important;
+  }
+  .app-shell>.sidebar .nav-active-mark{display:block!important;width:5px!important;height:5px!important}
+  .app-shell>.sidebar .sidebar-footer{
+    display:flex!important;
+    flex:0 0 auto!important;
+    flex-direction:column!important;
+    margin-top:auto!important;
+    padding:13px 10px 3px!important;
+    border-top:1px solid rgba(255,255,255,.13)!important;
+    font-size:10px!important;
+  }
+  .app-shell>.sidebar .sidebar-footer>div:last-child{
+    margin-top:5px!important;font-size:9px!important;
+  }
+  .app-shell>.main-area{display:flex!important;flex:1 1 auto!important;width:100%!important;min-width:0!important}
+  .topbar{
+    position:relative!important;
+    display:flex!important;
+    flex-direction:column!important;
+    align-items:stretch!important;
+    gap:12px!important;
+    width:100%!important;
+    min-height:0!important;
+    padding:14px 16px!important;
+  }
+  .topbar-title{width:100%!important}
+  .topbar-title h2{font-size:21px!important;overflow-wrap:anywhere}
+  .topbar-title p{font-size:10px!important;line-height:1.5}
+  .topbar-actions{display:flex!important;justify-content:flex-start!important;align-items:center!important;flex-wrap:wrap!important;max-width:none!important;width:100%!important;gap:7px!important}
+  .topbar-export-group{display:flex!important;gap:6px!important;flex-wrap:wrap!important}
+  .content{box-sizing:border-box!important;width:100%!important;min-width:0!important;padding:16px 12px 30px!important}
+  .kpi-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:9px!important}
+  .grid-2,.overview-chart-split,.data-viz-grid,.product-analytics-grid{grid-template-columns:minmax(0,1fr)!important}
+  .card,.kpi-card,.data-viz-card{min-width:0!important;max-width:100%!important}
+  .card{padding:14px!important}
+  .card-header{align-items:flex-start!important;flex-wrap:wrap!important;gap:8px!important}
+  .card-header>*{min-width:0;max-width:100%}
+  .filter-bar{display:flex!important;flex-wrap:wrap!important;gap:8px!important;max-width:100%!important}
+  .filter-bar>*{min-width:0!important;max-width:100%!important;flex:1 1 135px!important}
+  .filter-bar .btn{flex:0 0 auto!important}
+  .premium-select{min-width:0!important;max-width:100%!important}
+  .table-wrap,.sales-ledger-table-wrap,.overview-store-table-wrap{width:100%!important;max-width:100%!important;overflow-x:auto!important;overscroll-behavior-x:contain}
+  .table-wrap table,.sales-ledger-table-wrap table,.overview-store-table-wrap table{min-width:680px}
+  .pipeline-steps{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+  .overview-forecast-meta{grid-template-columns:1fr!important}
+  .overview-forecast-metrics{grid-template-columns:1fr!important}
+  .recharts-responsive-container{max-width:100%!important}
+  .chat-layout,.report-layout{grid-template-columns:minmax(0,1fr)!important}
+}
+@media (max-width:420px){
+  .app-shell>.sidebar{padding-inline:15px!important}
+  .app-shell>.sidebar .nav-section{padding-top:12px!important}
+  .app-shell>.sidebar .sidebar-nav .nav-item{height:37px!important;min-height:37px!important;flex-basis:37px!important}
+  .app-shell>.sidebar .brand{margin-bottom:7px!important;padding-bottom:10px!important}
+  .app-shell>.sidebar .sidebar-footer{padding-top:10px!important}
+  .topbar-actions .btn{min-height:34px;padding:7px 9px!important;font-size:10px!important}
+  .kpi-grid{grid-template-columns:1fr!important}
+  .pipeline-steps{grid-template-columns:1fr!important}
+  .data-page .product-grid,.data-page-products .product-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+  .product-img{height:105px!important}
+}
+@media (min-width:761px) and (max-width:1100px){
+  .app-shell>.sidebar{width:205px!important;min-width:205px!important}
+  .content{padding:20px 18px 34px!important}
+  .topbar{padding-inline:20px!important}
+  .topbar-actions{max-width:55%}
+  .grid-2,.overview-chart-split,.data-viz-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .overview-chart-split{grid-template-columns:minmax(0,1fr)!important}
+  .kpi-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
