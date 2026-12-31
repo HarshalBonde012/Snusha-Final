@@ -96,3 +96,5 @@ CHANGE-LOG RULE
    - Improved top-products chart labels, scale, tooltip formatting and category-coordinated bar colours.
    - Improved product image placeholders and catalogue card spacing and sizing.
    - Existing catalogue data, API calls and product values remain unchanged.
+
+13. Removed visible white outlines and gaps from Product Catalogue donut segments; applied seamless segment rendering across Data-page pie charts.
