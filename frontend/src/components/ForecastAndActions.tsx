@@ -94,7 +94,7 @@ export function ForecastTab() {
             </div>
           </div>
           <div style={{ width: '100%', height: 280 }}>
-            <ResponsiveContainer>
+            <ResponsiveContainer key={JSON.stringify(data?.series || [])}>
               <AreaChart key={JSON.stringify(data?.series || [])} data={data?.series || []}>
                 <CartesianGrid strokeDasharray="3 3" stroke="#eae8e3" />
                 <XAxis dataKey="period" fontSize={10.5} />
@@ -114,7 +114,7 @@ export function ForecastTab() {
             </div>
           </div>
           <div style={{ width: '100%', height: 280 }}>
-            <ResponsiveContainer>
+            <ResponsiveContainer key={JSON.stringify(data?.breakdown || [])}>
               <BarChart key={JSON.stringify(data?.breakdown || [])} data={(data?.breakdown || []).slice(0, 8)} layout="vertical">
                 <CartesianGrid strokeDasharray="3 3" stroke="#eae8e3" />
                 <XAxis type="number" fontSize={10.5} tickFormatter={(v) => `₹${(v / 1000).toFixed(0)}k`} />
