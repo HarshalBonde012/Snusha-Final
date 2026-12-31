@@ -17,7 +17,7 @@ import {
 import { Sparkles, TrendingUp, AlertTriangle, ArrowLeftRight, PackageCheck } from 'lucide-react';
 import { fmtINR, fmtNum } from '../api';
 
-const COLORS = ['#c9b6d8', '#b9cbd8', '#c7d8ce', '#e1d1b8', '#d9c2c0', '#c9c8d8'];
+const COLORS = ['#9b6acb', '#4f9fc4', '#49ad83', '#e2a84b', '#df7c86', '#7185c8'];
 
 export function OverviewTab({ data, onNavigate }: { data: any; onNavigate: (tab: string) => void }) {
   if (!data) return <div className="empty-state">Loading dashboard analytics...</div>;
@@ -82,9 +82,9 @@ export function OverviewTab({ data, onNavigate }: { data: any; onNavigate: (tab:
               <ComposedChart data={data.monthly_trend || []} margin={{ top: 14, right: 12, left: 0, bottom: 2 }}>
                 <defs>
                   <linearGradient id="snushaRevenueSoftGradient" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0%" stopColor="#bca5d0" stopOpacity={0.38} />
-                    <stop offset="72%" stopColor="#d9cce4" stopOpacity={0.13} />
-                    <stop offset="100%" stopColor="#eee8f2" stopOpacity={0.015} />
+                    <stop offset="0%" stopColor="#a978d1" stopOpacity={0.38} />
+                    <stop offset="72%" stopColor="#c7a9e5" stopOpacity={0.13} />
+                    <stop offset="100%" stopColor="#f2eafa" stopOpacity={0.015} />
                   </linearGradient>
                   <linearGradient id="snushaProfitSoftGradient" x1="0" y1="0" x2="0" y2="1">
                     <stop offset="0%" stopColor="#c8c7c1" stopOpacity={0.23} />
@@ -100,8 +100,8 @@ export function OverviewTab({ data, onNavigate }: { data: any; onNavigate: (tab:
                   labelStyle={{ color: "#77717c", fontWeight: 600, marginBottom: 5 }}
                   cursor={{ stroke: "#d8d0df", strokeDasharray: "3 5" }}
                 />
-                <Area type="monotone" dataKey="revenue" name="Revenue" stroke="#aa8cbe" strokeWidth={2.8} fill="url(#snushaRevenueSoftGradient)" activeDot={{ r: 5, stroke: "#aa8cbe", strokeWidth: 2, fill: "#fff" }} />
-                <Area type="monotone" dataKey="gross_profit" name="Gross Profit" stroke="#b8b5ae" strokeWidth={2.1} fill="url(#snushaProfitSoftGradient)" activeDot={{ r: 4, stroke: "#b8b5ae", strokeWidth: 2, fill: "#fff" }} />
+                <Area type="monotone" dataKey="revenue" name="Revenue" stroke="#9459c4" strokeWidth={2.8} fill="url(#snushaRevenueSoftGradient)" activeDot={{ r: 5, stroke: "#9459c4", strokeWidth: 2, fill: "#fff" }} />
+                <Area type="monotone" dataKey="gross_profit" name="Gross Profit" stroke="#7c9cae" strokeWidth={2.1} fill="url(#snushaProfitSoftGradient)" activeDot={{ r: 4, stroke: "#7c9cae", strokeWidth: 2, fill: "#fff" }} />
                 <Legend iconType="circle" iconSize={7} wrapperStyle={{ paddingTop: 12, fontSize: 11, color: "#85818a" }} />
               </ComposedChart>
             </ResponsiveContainer>
@@ -126,20 +126,20 @@ export function OverviewTab({ data, onNavigate }: { data: any; onNavigate: (tab:
               >
                 <defs>
                   <linearGradient id="snushaLiquidationGradient1" x1="0" y1="0" x2="1" y2="0">
-                    <stop offset="0%" stopColor="#c8b5d7" stopOpacity={0.95} />
-                    <stop offset="100%" stopColor="#e2d8eb" stopOpacity={0.9} />
+                    <stop offset="0%" stopColor="#a878d2" stopOpacity={0.95} />
+                    <stop offset="100%" stopColor="#d7c1ee" stopOpacity={0.9} />
                   </linearGradient>
                   <linearGradient id="snushaLiquidationGradient2" x1="0" y1="0" x2="1" y2="0">
-                    <stop offset="0%" stopColor="#b9cbd4" stopOpacity={0.95} />
-                    <stop offset="100%" stopColor="#dce7eb" stopOpacity={0.9} />
+                    <stop offset="0%" stopColor="#5ca9c8" stopOpacity={0.95} />
+                    <stop offset="100%" stopColor="#b8dce9" stopOpacity={0.9} />
                   </linearGradient>
                   <linearGradient id="snushaLiquidationGradient3" x1="0" y1="0" x2="1" y2="0">
-                    <stop offset="0%" stopColor="#c3d5c9" stopOpacity={0.95} />
-                    <stop offset="100%" stopColor="#dce9e0" stopOpacity={0.9} />
+                    <stop offset="0%" stopColor="#55b78b" stopOpacity={0.95} />
+                    <stop offset="100%" stopColor="#bce7d0" stopOpacity={0.9} />
                   </linearGradient>
                   <linearGradient id="snushaLiquidationGradient4" x1="0" y1="0" x2="1" y2="0">
-                    <stop offset="0%" stopColor="#dfcfb6" stopOpacity={0.95} />
-                    <stop offset="100%" stopColor="#eee5d7" stopOpacity={0.9} />
+                    <stop offset="0%" stopColor="#e4ad58" stopOpacity={0.95} />
+                    <stop offset="100%" stopColor="#f5d9a8" stopOpacity={0.9} />
                   </linearGradient>
                 </defs>
                 <CartesianGrid horizontal={false} strokeDasharray="3 6" stroke="#efedf0" />
