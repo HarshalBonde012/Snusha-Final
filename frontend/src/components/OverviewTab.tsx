@@ -100,8 +100,8 @@ export function OverviewTab({ data, onNavigate }: { data: any; onNavigate: (tab:
                   labelStyle={{ color: "#77717c", fontWeight: 600, marginBottom: 5 }}
                   cursor={{ stroke: "#d8d0df", strokeDasharray: "3 5" }}
                 />
-                <Area type="monotone" dataKey="revenue" name="Revenue" stroke="#8956c7" strokeWidth={3.2} strokeLinecap="round" fill="url(#snushaRevenueSoftGradient)" dot={false} activeDot={{ r: 6, stroke: "#8956c7", strokeWidth: 3, fill: "#fff" }} />
-                <Area type="monotone" dataKey="gross_profit" name="Gross Profit" stroke="#4e9a9b" strokeWidth={2.4} strokeLinecap="round" fill="url(#snushaProfitSoftGradient)" dot={false} activeDot={{ r: 5, stroke: "#4e9a9b", strokeWidth: 2.5, fill: "#fff" }} />
+                <Area type="monotone" dataKey="revenue" name="Revenue" stroke="#8956c7" strokeWidth={3.2} strokeLinecap="round" fill="url(#snushaRevenueSoftGradient)" dot={false} activeDot={{ r: 6, stroke: "#8956c7", strokeWidth: 3, fill: "#fff" }} / isAnimationActive={true} animationDuration={900} animationEasing="ease-out">
+                <Area type="monotone" dataKey="gross_profit" name="Gross Profit" stroke="#4e9a9b" strokeWidth={2.4} strokeLinecap="round" fill="url(#snushaProfitSoftGradient)" dot={false} activeDot={{ r: 5, stroke: "#4e9a9b", strokeWidth: 2.5, fill: "#fff" }} / isAnimationActive={true} animationDuration={900} animationEasing="ease-out">
                 <Legend iconType="circle" iconSize={7} wrapperStyle={{ paddingTop: 12, fontSize: 11, color: "#85818a" }} />
               </ComposedChart>
             </ResponsiveContainer>
@@ -158,7 +158,7 @@ export function OverviewTab({ data, onNavigate }: { data: any; onNavigate: (tab:
                   labelStyle={{ color: "#77717c", fontWeight: 600, marginBottom: 4 }}
                   cursor={{ fill: "rgba(190,177,202,.08)" }}
                 />
-                <Bar dataKey="stock_value" name="Stock Value" radius={[0, 10, 10, 0]} barSize={25} background={{ fill: "#f1f1f6", radius: 10 }} isAnimationActive animationDuration={850}>
+                <Bar dataKey="stock_value" name="Stock Value" radius={[0, 10, 10, 0]} barSize={25} background={{ fill: "#f1f1f6", radius: 10 }} isAnimationActive animationDuration={850} isAnimationActive={true} animationEasing="ease-out">
                   {(data.liquidation_buckets || []).map((_: any, i: number) => (
                     <Cell key={i} fill={["url(#snushaLiquidationGradient1)", "url(#snushaLiquidationGradient2)", "url(#snushaLiquidationGradient3)", "url(#snushaLiquidationGradient4)"][i % 4]} />
                   ))}
