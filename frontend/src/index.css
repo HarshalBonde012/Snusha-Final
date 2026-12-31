@@ -1796,3 +1796,89 @@ td:first-child{color:#332920}
   .premium-select-menu{max-width:calc(100vw - 36px)}
   .table-wrap{overflow-x:auto}
 }
+
+
+
+/* FINAL ENFORCEMENT: one permanent UrbanBite palette, no alternate theme */
+:root{
+  color-scheme:light;
+  --bg:#FBF8F3;
+  --surface:#FFFEFC;
+  --surface-alt:#F4EEE6;
+  --sidebar:#211C19;
+  --text:#2B241F;
+  --muted:#897B6F;
+  --border:rgba(55,43,33,.13);
+  --accent:#C88F5B;
+  --accent-soft:#F4EEE6;
+}
+html,body,#root,.app-shell,.main-area,.content,
+.sidebar,.topbar,.card,.kpi-card,.product-card,.data-viz-card,
+.table-wrap,.chat-messages,.premium-select-menu{
+  color-scheme:light!important;
+}
+body,.app-shell,.main-area,.content{background:#FBF8F3!important;color:#2B241F!important}
+.sidebar{background:linear-gradient(180deg,#211C19 0%,#28211C 100%)!important;color:#F8F1E8!important}
+.topbar{background:rgba(251,248,243,.97)!important;color:#2B241F!important}
+.card,.kpi-card,.product-card,.data-viz-card,.step-card,
+.data-page>.card,.data-page>.grid-2>.card,.data-page>.data-viz-grid>.card{
+  background:#FFFEFC!important;
+  border-color:rgba(55,43,33,.13)!important;
+}
+.card-title,.topbar-title h2,.brand h1,.kpi-value,.product-title,
+.overview-store-revenue,.sales-donut-center strong,.product-mix-center strong{
+  color:#211C19!important;
+}
+.card-sub,.topbar-title p,.kpi-note{color:#897B6F!important}
+.kpi-label,.topbar-eyebrow{color:#9A704D!important}
+.kpi-value{font-family:'Playfair Display',serif!important;font-variant-numeric:tabular-nums!important}
+.btn-primary,.btn.btn-primary,.tab-btn.active{
+  background:#211C19!important;border-color:#211C19!important;color:#FBF8F3!important;
+}
+.btn-primary:hover:not(:disabled),.btn.btn-primary:hover:not(:disabled){
+  background:#C88F5B!important;border-color:#C88F5B!important;color:#211C19!important;
+}
+.tabs,.filter-bar{background:#F4EEE6!important;border-color:rgba(55,43,33,.13)!important}
+.input,.select,input,select,textarea,.premium-select-trigger{
+  background:#FFFEFC!important;color:#342A23!important;border-color:rgba(55,43,33,.18)!important;
+}
+.premium-select-menu{background:#FFFEFC!important;border-color:#E5D8CA!important}
+.premium-select-option{color:#55483D!important}
+.premium-select-option:hover,.premium-select-option.selected{background:#F4EEE6!important;color:#704A2D!important}
+.table-wrap{background:#FFFEFC!important;border-color:rgba(55,43,33,.13)!important}
+th{background:#F4EEE6!important;color:#86694F!important}
+td{color:#51463C!important}
+tbody tr:hover{background:#FAF5EE!important}
+.badge-indigo{background:#F5EDE4!important;color:#805B3D!important;border-color:#E8D8C7!important}
+.badge-slate{background:#F2EFEB!important;color:#766C62!important;border-color:#E4DED7!important}
+
+/* Chart series stay inside the same copper/espresso family.
+   Donut slices use related tonal variations for category distinction. */
+.recharts-cartesian-grid line{stroke:#E9E1D7!important}
+.recharts-cartesian-axis-line,.recharts-cartesian-axis-tick-line{stroke:#D9CEC1!important}
+.recharts-text,.recharts-cartesian-axis-tick-value,.recharts-legend-item-text{
+  fill:#897B6F!important;color:#897B6F!important;
+}
+.recharts-bar-rectangle path,.recharts-bar-rectangle rect{
+  fill:#C88F5B!important;stroke:#C88F5B!important;
+}
+.recharts-sector{stroke:#FFFEFC!important;stroke-width:1px!important}
+.recharts-pie .recharts-sector:nth-of-type(6n+1){fill:#C88F5B!important}
+.recharts-pie .recharts-sector:nth-of-type(6n+2){fill:#A9754C!important}
+.recharts-pie .recharts-sector:nth-of-type(6n+3){fill:#D9AD83!important}
+.recharts-pie .recharts-sector:nth-of-type(6n+4){fill:#8D6244!important}
+.recharts-pie .recharts-sector:nth-of-type(6n+5){fill:#E5C6A8!important}
+.recharts-pie .recharts-sector:nth-of-type(6n){fill:#6F4C37!important}
+.recharts-area-area{fill:rgba(200,143,91,.20)!important}
+.recharts-area-curve,.recharts-line-curve{stroke:#A9754C!important}
+.recharts-tooltip-wrapper .recharts-default-tooltip{
+  background:#FFFEFC!important;border-color:#E5D8CA!important;color:#342A23!important;
+}
+
+/* Semantic states remain readable but use muted, warm variants */
+.badge-green,.badge-amber,.badge-red{
+  border-radius:3px!important;
+}
+.badge-green{background:#EEF2E9!important;color:#667B59!important;border-color:#DCE5D4!important}
+.badge-amber{background:#F8F0E3!important;color:#956B3D!important;border-color:#EBDDCA!important}
+.badge-red{background:#F6ECE7!important;color:#98634F!important;border-color:#EAD8CF!important}
