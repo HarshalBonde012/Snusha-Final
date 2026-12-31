@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import AnimatedNumber from './AnimatedNumber';
 import PremiumSelect from './PremiumSelect';
 import { Image as ImageIcon, MapPin, Building2, Edit3, Check, X } from 'lucide-react';
 import { apiGet, apiPatch, fmtINR, fmtNum } from '../api';
@@ -38,22 +39,22 @@ export function SuppliersTab() {
       <div className="kpi-grid">
         <div className="kpi-card">
           <div className="kpi-label">Total Suppliers</div>
-          <div className="kpi-value">{data.summary?.total || 0}</div>
+          <div className="kpi-value"><AnimatedNumber value={data.summary?.total || 0} /></div>
           <div className="kpi-note">Avg score: {data.summary?.avg_score || 0}</div>
         </div>
         <div className="kpi-card">
           <div className="kpi-label">Continue</div>
-          <div className="kpi-value" style={{ color: '#3e9b64' }}>{data.summary?.continue_count || 0}</div>
+          <div className="kpi-value" style={{ color: '#3e9b64' }}><AnimatedNumber value={data.summary?.continue_count || 0} /></div>
           <div className="kpi-note">Score ≥ 70</div>
         </div>
         <div className="kpi-card">
           <div className="kpi-label">Review</div>
-          <div className="kpi-value" style={{ color: '#c58a2b' }}>{data.summary?.review_count || 0}</div>
+          <div className="kpi-value" style={{ color: '#c58a2b' }}><AnimatedNumber value={data.summary?.review_count || 0} /></div>
           <div className="kpi-note">Score 50–69.9</div>
         </div>
         <div className="kpi-card">
           <div className="kpi-label">Stop</div>
-          <div className="kpi-value" style={{ color: '#c95e59' }}>{data.summary?.stop_count || 0}</div>
+          <div className="kpi-value" style={{ color: '#c95e59' }}><AnimatedNumber value={data.summary?.stop_count || 0} /></div>
           <div className="kpi-note">Score &lt; 50</div>
         </div>
       </div>
