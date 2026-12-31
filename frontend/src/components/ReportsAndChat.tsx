@@ -100,7 +100,7 @@ export function ReportsTab() {
                     style={{ border: 'none', background: 'transparent', fontWeight: 600 }}
                     onClick={() => { setSelectedDataset(t.dataset); setSelectedCols(t.columns); }}
                   >
-                    {t.name} <span className="badge badge-indigo" style={{ marginLeft: 6 }}>{t.dataset}</span>
+                    {t.name} <span className="badge badge-copper" style={{ marginLeft: 6 }}>{t.dataset}</span>
                   </button>
                   <button className="btn btn-sm" onClick={() => deleteTemplate(t.id)}><Trash2 size={12} /></button>
                 </div>
@@ -274,7 +274,7 @@ export function ChatTab() {
             <tbody>
               {logs.map((l) => (
                 <tr key={l.id}>
-                  <td><span className={`badge ${l.mode === 'shopper' ? 'badge-amber' : 'badge-indigo'}`}>{l.mode}</span></td>
+                  <td><span className={`badge ${l.mode === 'shopper' ? 'badge-amber' : 'badge-copper'}`}>{l.mode}</span></td>
                   <td title={l.question}>{l.question}</td>
                   <td><span className={`badge ${l.answered ? 'badge-green' : 'badge-red'}`}>{l.answered ? 'Answered' : 'Unanswered'}</span></td>
                 </tr>
