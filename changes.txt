@@ -1,0 +1,37 @@
+SNUSHA DASHBOARD — CHANGE LOG
+================================
+Last updated: 2026-12-31
+
+This file records changes actually made to the project. Planned or proposed changes are not listed until implemented.
+
+FRONTEND CHANGES
+----------------
+1. Overview revenue and gross-profit visualization
+   - Updated the monthly revenue chart to use a soft lavender gradient area.
+   - Styled the gross-profit series with a subtle warm-grey area/line.
+   - Refined chart grid, axis labels, tooltip, and legend presentation.
+   - Improved the rupee axis formatting so values at or above ₹1 crore can display in crore units.
+   - Data sources and calculations were not intentionally changed.
+
+2. Overview liquidation visualization
+   - Reworked the liquidation stock value chart into horizontal rounded bars.
+   - Applied soft pastel gradient fills, subtle chart background tracks, and a refined tooltip.
+   - Added chart container sizing styles to address the blank chart rendering issue.
+   - Existing chart data and calculations were retained.
+
+3. Dashboard visual styling
+   - Brightened dashboard backgrounds and surfaces.
+   - Increased visual clarity of cards, headings, KPI values, navigation, borders, and chart labels.
+   - Kept the light pastel visual direction.
+
+BACKEND / DATABASE
+------------------
+- No backend changes recorded in the work above.
+- No database schema or database data changes recorded in the work above.
+
+CHANGE-LOG RULE
+---------------
+- Add an entry only after a change has actually been implemented.
+- Record only the files/areas changed and a short factual description.
+- Do not record proposed work as completed.
+- Keep backend, API, ML/business-logic, and database changes clearly identified.
