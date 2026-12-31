@@ -2076,3 +2076,9 @@ tbody tr:hover{background:#FAF5EE!important}
 - Scoped the dataset/template/save controls with dedicated classes and removed the generic filter-bar background, border and excess padding only in this section.
 - Kept each control individually styled with warm white surfaces and copper interaction states.
 - No report builder behavior changed.
+
+
+68. Fixed mobile sidebar navigation layout and Output section visibility
+- Corrected mobile CSS selectors to target the real nested .sidebar-nav and its .nav-item buttons (the previous direct-child selectors did not match the rendered DOM).
+- Restored a compact vertical navigation with visible section labels, consistent row sizing and a footer below navigation; the Output / Report Builder item is no longer obscured by the footer.
+- Mobile shell stacks the sidebar above the main content. No navigation actions or application data changed.
