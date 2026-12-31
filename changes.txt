@@ -265,3 +265,9 @@ CHANGE-LOG RULE
 - Kept the existing Recharts Pie animation settings so each donut segment grows through its start/end angles in a circular sweep when the chart mounts or its data changes.
 - Preserved donut values, colors, labels, legends, and existing chart layout.
 - No backend, API, database, ML, or business calculation changes.
+
+39. Removed chart fade-in effects (frontend)
+- Removed the global CSS entrance animation rules that faded or translated chart layers, axes, legends, and bars into view.
+- Removed opacity-based bar reveal effects; chart styling no longer applies CSS fade-in to Recharts elements.
+- Donut sectors remain free of CSS fade/scale effects; existing chart data and calculations are unchanged.
+- No backend, API, database, ML, or business-logic changes.
