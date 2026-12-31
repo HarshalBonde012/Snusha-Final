@@ -327,3 +327,9 @@ CHANGE-LOG RULE
 
 
 54. Enforced a single permanent warm editorial theme across the SNUSHA frontend: fixed light color scheme, espresso sidebar, warm cream canvas, ivory surfaces, copper controls and chart series, warm tonal donut segments, matching KPI typography, inputs, dropdowns, tables and status treatments. No alternate dark/light theme is exposed. Dashboard behavior, data, calculations, APIs, ML workflows, backend and database remain unchanged.
+
+
+55. Improved donut chart color separation (frontend)
+- Replaced repeated or visually similar donut colors in Sales category mix, Stock Age Profile and Product Mix with clearly distinguishable warm espresso, copper and beige shades.
+- Kept chart labels, data, calculations, legends and animation behavior unchanged.
+- No backend, API, ML or database changes.
