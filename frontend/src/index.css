@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap');
 
 :root {
   color-scheme: light;
@@ -1284,7 +1284,6 @@ tbody tr:hover{background:#fcf9fc}
 
 
 /* URBANBITE 2.0 INSPIRED — complete editorial royal dashboard language */
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap');
 :root{
   --snusha-ink:#211c19;
   --snusha-paper:#fbf8f3;
