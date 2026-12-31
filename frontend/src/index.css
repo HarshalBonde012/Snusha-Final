@@ -1283,7 +1283,7 @@ tbody tr:hover{background:#fcf9fc}
 }
 
 
-/* URBANBITE 2.0 INSPIRED — complete editorial royal dashboard language */
+/* warm editorial INSPIRED — complete editorial royal dashboard language */
 :root{
   --snusha-ink:#211c19;
   --snusha-paper:#fbf8f3;
@@ -1469,7 +1469,7 @@ tbody tr:hover{background:#fbf7f1}
 
 
 /* =========================================================
-   SNUSHA — UrbanBite 2.0 design system, complete UI pass
+   SNUSHA — warm editorial design system, complete UI pass
    Shared tokens and detail-level styling across every page.
    ========================================================= */
 :root{
@@ -1798,7 +1798,7 @@ td:first-child{color:#332920}
 
 
 
-/* FINAL ENFORCEMENT: one permanent UrbanBite palette, no alternate theme */
+/* FINAL ENFORCEMENT: one permanent warm editorial palette, no alternate theme */
 :root{
   color-scheme:light;
   --bg:#FBF8F3;
