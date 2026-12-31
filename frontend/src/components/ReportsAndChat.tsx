@@ -89,11 +89,11 @@ export function ReportsTab() {
             </div>
           </div>
           {templates.length === 0 ? (
-            <div style={{ fontSize: 12.5, color: '#64748b' }}>No templates saved yet. Select columns below and click Save Template.</div>
+            <div style={{ fontSize: 12.5, color: '#858680' }}>No templates saved yet. Select columns below and click Save Template.</div>
           ) : (
             <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
               {templates.map((t) => (
-                <div key={t.id} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '7px 10px', borderRadius: 8, background: '#f8fafc', border: '1px solid #e2e8f0' }}>
+                <div key={t.id} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '7px 10px', borderRadius: 8, background: '#f7f6f3', border: '1px solid #eae8e3' }}>
                   <button
                     className="btn btn-sm"
                     style={{ border: 'none', background: 'transparent', fontWeight: 600 }}
@@ -135,7 +135,7 @@ export function ReportsTab() {
         </div>
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
           {(activeDs?.columns || []).map((c: string) => (
-            <label key={c} style={{ fontSize: 12, padding: '4px 10px', borderRadius: 999, border: '1px solid #cbd5e1', background: selectedCols.includes(c) ? '#eef2ff' : '#fff', cursor: 'pointer', display: 'inline-flex', alignItems: 'center', gap: 5 }}>
+            <label key={c} style={{ fontSize: 12, padding: '4px 10px', borderRadius: 999, border: '1px solid #d8d6d0', background: selectedCols.includes(c) ? '#f7f6f3' : '#ffffff', cursor: 'pointer', display: 'inline-flex', alignItems: 'center', gap: 5 }}>
               <input type="checkbox" checked={selectedCols.includes(c)} onChange={() => toggleCol(c)} />
               {c}
             </label>
@@ -235,7 +235,7 @@ export function ChatTab() {
             <div key={i} className={`msg ${m.role === 'user' ? 'msg-user' : 'msg-bot'}`}>
               <div>{m.text}</div>
               {m.sources && m.sources.length > 0 && (
-                <div style={{ fontSize: 10.5, color: '#64748b', marginTop: 6 }}>
+                <div style={{ fontSize: 10.5, color: '#858680', marginTop: 6 }}>
                   Source: {m.sources.join(' · ')}
                 </div>
               )}
