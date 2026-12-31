@@ -1907,3 +1907,38 @@ tbody tr:hover{background:#FAF5EE!important}
   background:#A9754C!important;
   box-shadow:0 0 0 3px rgba(169,117,76,.12)!important;
 }
+
+
+/* Sales ledger search and filter controls: final espresso/cream/copper finish */
+.sales-ledger-filters{
+  border-color:#E8DCCF!important;
+  background:linear-gradient(110deg,#F7F1E9 0%,#FFFEFC 100%)!important;
+}
+.sales-ledger-filters .input,
+.sales-ledger-filters .select,
+.sales-ledger-filters .premium-select-trigger{
+  border-color:#E3D5C6!important;
+  background:#FFFEFC!important;
+  color:#342A23!important;
+  box-shadow:0 2px 5px rgba(33,28,25,.035)!important;
+}
+.sales-ledger-filters .input:focus,
+.sales-ledger-filters .select:focus,
+.sales-ledger-filters .premium-select.is-open .premium-select-trigger,
+.sales-ledger-filters .premium-select:focus-within .premium-select-trigger{
+  border-color:#C88F5B!important;
+  box-shadow:0 0 0 3px rgba(200,143,91,.14)!important;
+}
+.sales-ledger-filters .premium-select-trigger:hover{
+  border-color:#C88F5B!important;
+  box-shadow:0 4px 12px rgba(100,65,39,.08)!important;
+}
+.sales-ledger-filters .premium-select-chevron{color:#9A704D!important}
+.sales-ledger-filters .premium-select-menu{
+  background:#FFFEFC!important;border-color:#E5D8CA!important;
+}
+.sales-ledger-filters .premium-select-option:hover,
+.sales-ledger-filters .premium-select-option.selected{
+  background:#F4EEE6!important;color:#704A2D!important;
+}
+.sales-ledger-filter-note{color:#897B6F!important}
