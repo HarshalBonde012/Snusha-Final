@@ -137,6 +137,21 @@ export function SuppliersTab() {
   );
 }
 
+function ProductNameTick({ x, y, payload }: any) {
+  const words = String(payload?.value ?? '').trim().split(/\\s+/);
+  const lines: string[] = [];
+  let line = '';
+  words.forEach((word: string) => {
+    const next = line ? line + ' ' + word : word;
+    if (next.length > 19 && line) { lines.push(line); line = word; }
+    else line = next;
+  });
+  if (line) lines.push(line);
+  const shown = lines.slice(0, 2);
+  if (lines.length > 2) shown[1] = shown[1].slice(0, 16) + '…';
+  return <g transform={`translate(${x},${y})`}><text textAnchor="end" fill="#5e667a" fontSize={9.5} fontWeight={550}>{shown.map((part, index) => <tspan key={index} x={-10} dy={index === 0 ? (shown.length > 1 ? -5 : 3) : 12}>{part}</tspan>)}</text></g>;
+}
+
 export function ProductsTab() {
   const [data, setData] = useState<any>({ rows: [], categories: [] });
   const [category, setCategory] = useState('');
@@ -160,7 +175,7 @@ export function ProductsTab() {
   }, {})) as any[];
   const topProducts = [...(data.rows || [])]
     .sort((a: any, b: any) => Number(b.total_sold_qty || 0) - Number(a.total_sold_qty || 0))
-    .slice(0, 6);
+    .slice(0, 10);
   const categoryColors = ["#6258D9", "#16A6B6", "#279B79", "#E5A52F", "#E66B63", "#9560BD", "#7184C7"];
 
   const saveEdit = async () => {
@@ -185,8 +200,8 @@ export function ProductsTab() {
           </div>
         </div>
         <div className="card data-viz-card product-top-card">
-          <div className="card-header"><div><h3 className="card-title">Top Products by Units Sold</h3><p className="card-sub">Best-selling products in the catalogue</p></div><span className="analytics-chip">TOP 6</span></div>
-          <div className="product-top-chart"><ResponsiveContainer><BarChart data={topProducts} layout="vertical" margin={{left:5,right:18,top:2,bottom:2}}><CartesianGrid horizontal={false} stroke="#e9edf5" strokeDasharray="3 5"/><XAxis type="number" tick={{fontSize:10,fill:"#788196"}} axisLine={false} tickLine={false}/><YAxis type="category" dataKey="product" width={142} tick={{fontSize:10,fill:"#4e586d"}} axisLine={false} tickLine={false} tickFormatter={(v:any)=>String(v).length>21?`${String(v).slice(0,19)}…`:v}/><Tooltip formatter={(value:any)=>[`${Number(value||0).toLocaleString("en-IN")} units`,"Sold"]} contentStyle={{borderRadius:10,border:"1px solid #e2e7f0",boxShadow:"0 8px 22px rgba(35,46,75,.12)"}}/><Bar dataKey="total_sold_qty" name="Units sold" radius={[0,7,7,0]}>{topProducts.map((p:any,i:number)=><Cell key={p.product} fill={categoryColors[i % categoryColors.length]}/>)}</Bar></BarChart></ResponsiveContainer></div>
+          <div className="card-header"><div><h3 className="card-title">Top Products by Units Sold</h3><p className="card-sub">Best-selling products in the catalogue</p></div><span className="analytics-chip">TOP 10</span></div>
+          <div className="product-top-chart"><ResponsiveContainer><BarChart data={topProducts} layout="vertical" margin={{left:4,right:22,top:8,bottom:8}} barCategoryGap="19%"><CartesianGrid horizontal={false} stroke="#e9edf5" strokeDasharray="3 5"/><XAxis type="number" tick={{fontSize:10,fill:"#788196"}} axisLine={false} tickLine={false} tickMargin={9} allowDecimals={false}/><YAxis type="category" dataKey="product" width={176} interval={0} tick={<ProductNameTick/>} axisLine={false} tickLine={false} tickMargin={10}/><Tooltip formatter={(value:any)=>[`${Number(value||0).toLocaleString("en-IN")} units`,"Units sold"]} contentStyle={{borderRadius:12,border:"1px solid #e2e7f0",boxShadow:"0 10px 26px rgba(35,46,75,.14)",fontSize:11}} cursor={{fill:"rgba(98,88,217,.055)"}}/><Bar dataKey="total_sold_qty" name="Units sold" radius={[0,8,8,0]} maxBarSize={23} background={{fill:"#f1f2f7",radius:8}}>{topProducts.map((p:any,i:number)=><Cell key={p.product} fill={categoryColors[i % categoryColors.length]}/>)}</Bar></BarChart></ResponsiveContainer></div>
         </div>
       </div>
 
