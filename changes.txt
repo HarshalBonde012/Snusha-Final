@@ -227,3 +227,4 @@ CHANGE-LOG RULE
    - No database or backend changes.
 
 30. Added a reusable count-up animation for numeric dashboard metrics. Overview, Sales, Inward & Payments, Stock & Valuation, Suppliers, Forecast, and Two-Layer ML summary numbers now animate from 0 to their loaded values. Formatting (INR, thousands separators, and percentages) is retained. No backend, API, ML logic, or database changes.
+31. Improved chart replay on data load by remounting animated Bar/Pie/Area series when their underlying page data changes and explicitly starting the animation at 0ms. Covers Sales, Payments, Inward, Stock, Suppliers, Product Catalogue, Forecast, and Two-Layer forecast charts. No backend/API/database/ML changes.
