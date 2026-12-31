@@ -176,3 +176,10 @@ CHANGE-LOG RULE
    - Removed legacy native-select border, background chevron, padding and shadow styles from custom dropdown wrapper classes.
    - Ensured only the custom trigger renders the visible border and chevron, preventing nested/doubled controls across the dashboard.
    - Kept dropdown menu behavior and filtering unchanged.
+
+
+24. Top 10 products chart refinement
+   - Expanded the best-selling products chart from six to ten products using the existing sales quantity ranking.
+   - Increased chart height and category-axis width to prevent label collisions.
+   - Added two-line product labels with consistent alignment, fixed row spacing, clearer numeric axis ticks, subtle bar tracks and improved tooltip styling.
+   - Preserved existing product data and ranking calculation; no backend/API/database changes.
