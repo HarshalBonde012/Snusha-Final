@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap');
 
 :root {
   color-scheme: light;
@@ -478,9 +478,9 @@ tbody tr:hover{background:#f7f8ff}
 }
 
 
-/* Typography refresh: Plus Jakarta Sans */
+/* Premium typography: Outfit */
 :root {
-  --font-ui: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-ui: 'Outfit', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
 }
 html, body, #root,
 button, input, select, textarea,
