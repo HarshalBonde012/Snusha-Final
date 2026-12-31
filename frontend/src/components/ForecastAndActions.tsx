@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import AnimatedNumber from './AnimatedNumber';
 import PremiumSelect from './PremiumSelect';
 import {
   Area,
@@ -64,12 +65,12 @@ export function ForecastTab() {
       <div className="kpi-grid">
         <div className="kpi-card">
           <div className="kpi-label">Projected Units ({horizon})</div>
-          <div className="kpi-value">{fmtNum(data?.total_units)}</div>
+          <div className="kpi-value"><AnimatedNumber value={data?.total_units} format={fmtNum} /></div>
           <div className="kpi-note">{data?.horizon_meta?.use || 'Demand planning'}</div>
         </div>
         <div className="kpi-card">
           <div className="kpi-label">Projected Revenue ({horizon})</div>
-          <div className="kpi-value">{fmtINR(data?.total_revenue)}</div>
+          <div className="kpi-value"><AnimatedNumber value={data?.total_revenue} format={fmtINR} /></div>
           <div className="kpi-note">Bottom-up product × store sum</div>
         </div>
         <div className="kpi-card">
