@@ -39,17 +39,17 @@ export function SuppliersTab() {
         </div>
         <div className="kpi-card">
           <div className="kpi-label">Continue</div>
-          <div className="kpi-value" style={{ color: '#059669' }}>{data.summary?.continue_count || 0}</div>
+          <div className="kpi-value" style={{ color: '#3e9b64' }}>{data.summary?.continue_count || 0}</div>
           <div className="kpi-note">Score ≥ 70</div>
         </div>
         <div className="kpi-card">
           <div className="kpi-label">Review</div>
-          <div className="kpi-value" style={{ color: '#d97706' }}>{data.summary?.review_count || 0}</div>
+          <div className="kpi-value" style={{ color: '#c58a2b' }}>{data.summary?.review_count || 0}</div>
           <div className="kpi-note">Score 50–69.9</div>
         </div>
         <div className="kpi-card">
           <div className="kpi-label">Stop</div>
-          <div className="kpi-value" style={{ color: '#dc2626' }}>{data.summary?.stop_count || 0}</div>
+          <div className="kpi-value" style={{ color: '#c95e59' }}>{data.summary?.stop_count || 0}</div>
           <div className="kpi-note">Score &lt; 50</div>
         </div>
       </div>
@@ -168,7 +168,7 @@ export function ProductsTab() {
             <option value="">All Categories</option>
             {(data.categories || []).map((c: string) => <option key={c} value={c}>{c}</option>)}
           </select>
-          <span style={{ fontSize: 12.5, color: '#64748b', marginLeft: 'auto' }}>
+          <span style={{ fontSize: 12.5, color: '#858680', marginLeft: 'auto' }}>
             {data.total_rows || 0} products tagged with supplier name, city &amp; picture link
           </span>
         </div>
@@ -182,8 +182,8 @@ export function ProductsTab() {
                 <img src={p.picture_link} alt={p.product} onError={(e) => { (e.currentTarget as HTMLImageElement).style.display = 'none'; }} />
               ) : (
                 <div style={{ textAlign: 'center', padding: 12 }}>
-                  <ImageIcon size={28} color="#94a3b8" />
-                  <div style={{ fontSize: 11, color: '#94a3b8', marginTop: 4 }}>No picture URL yet</div>
+                  <ImageIcon size={28} color="#999a94" />
+                  <div style={{ fontSize: 11, color: '#999a94', marginTop: 4 }}>No picture URL yet</div>
                 </div>
               )}
             </div>
@@ -193,13 +193,13 @@ export function ProductsTab() {
                 <span className="badge badge-indigo">{p.category}</span>
                 <span className="badge badge-slate">{p.color}</span>
               </div>
-              <div style={{ fontSize: 12, color: '#475569', display: 'flex', alignItems: 'center', gap: 5, marginTop: 4 }}>
-                <Building2 size={13} color="#64748b" /> <span title={p.supplier}>{p.supplier}</span>
+              <div style={{ fontSize: 12, color: '#62635e', display: 'flex', alignItems: 'center', gap: 5, marginTop: 4 }}>
+                <Building2 size={13} color="#858680" /> <span title={p.supplier}>{p.supplier}</span>
               </div>
-              <div style={{ fontSize: 12, color: '#475569', display: 'flex', alignItems: 'center', gap: 5 }}>
-                <MapPin size={13} color="#64748b" /> {p.supplier_city || 'Unknown'}
+              <div style={{ fontSize: 12, color: '#62635e', display: 'flex', alignItems: 'center', gap: 5 }}>
+                <MapPin size={13} color="#858680" /> {p.supplier_city || 'Unknown'}
               </div>
-              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginTop: 'auto', paddingTop: 8, borderTop: '1px solid #f1f5f9', fontSize: 12.5 }}>
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginTop: 'auto', paddingTop: 8, borderTop: '1px solid #f7f6f3', fontSize: 12.5 }}>
                 <span><strong>{fmtINR(p.selling_price)}</strong> · {fmtNum(p.total_sold_qty)} sold</span>
                 <button className="btn btn-sm" onClick={() => setEditing({ ...p })}><Edit3 size={12} /></button>
               </div>
@@ -212,7 +212,7 @@ export function ProductsTab() {
         <div style={{ position: 'fixed', inset: 0, background: 'rgba(15,23,42,0.45)', display: 'grid', placeItems: 'center', zIndex: 50 }}>
           <div className="card" style={{ width: 440, maxWidth: '92vw' }}>
             <h3 className="card-title" style={{ marginBottom: 14 }}>Edit Product Card</h3>
-            <div style={{ fontSize: 12.5, color: '#64748b', marginBottom: 10 }}>{editing.product}</div>
+            <div style={{ fontSize: 12.5, color: '#858680', marginBottom: 10 }}>{editing.product}</div>
             <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
               <label style={{ fontSize: 12 }}>Picture URL
                 <input className="input" style={{ width: '100%', marginTop: 4 }} placeholder="https://..." value={editing.picture_link || ''} onChange={(e) => setEditing({ ...editing, picture_link: e.target.value })} />
