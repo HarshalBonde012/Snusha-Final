@@ -205,3 +205,9 @@ CHANGE-LOG RULE
    - Set the mobile sidebar to viewport height with internal scrolling disabled.
    - Added a shorter-screen fallback for compact devices.
    - Desktop navigation and page content behavior remain unchanged.
+
+
+28. Further compact mobile sidebar
+   - Reduced mobile logo, brand typography, navigation labels, icons, section labels, and footer sizing.
+   - Tightened vertical spacing and navigation row heights further to fit the complete menu on shorter screens without scrolling.
+   - Desktop layout unchanged.
