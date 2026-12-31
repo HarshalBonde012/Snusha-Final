@@ -24,6 +24,13 @@ FRONTEND CHANGES
    - Increased visual clarity of cards, headings, KPI values, navigation, borders, and chart labels.
    - Kept the light pastel visual direction.
 
+4. Upload Center navigation and layout
+   - Added an Upload Center action to the topbar.
+   - Removed the separate Upload & Pipeline item from the sidebar.
+   - Moved the existing upload and pipeline screen behind Upload Center.
+   - Added a Tally & ERP exports guidance section that routes exported Excel files through the existing dataset upload flow.
+   - No direct Tally / ERP API integration was added.
+
 BACKEND / DATABASE
 ------------------
 - No backend changes recorded in the work above.
