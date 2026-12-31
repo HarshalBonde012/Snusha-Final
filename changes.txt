@@ -135,3 +135,11 @@ CHANGE-LOG RULE
    - Improved title scale, description readability, health-status pill, export action grouping, and Ask AI emphasis.
    - Added responsive spacing and refined hover states without changing navigation, exports, health checks, or AI actions.
    - No backend, API, ML, database, or business-logic changes.
+
+
+18. Sidebar brand and navigation refinement
+   - Refined SNUSHA brand lockup with a larger gradient monogram, clearer wordmark, and retail-intelligence descriptor.
+   - Improved navigation spacing, section labels, icon sizing, active-page treatment, and hover feedback.
+   - Enhanced pipeline status footer and responsive mobile sidebar sizing.
+   - Preserved all navigation items, route/tab IDs, health status values, and application behavior.
+   - No backend, API, ML, database, or business-logic changes.
