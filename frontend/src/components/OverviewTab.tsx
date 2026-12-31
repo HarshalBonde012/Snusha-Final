@@ -7,6 +7,7 @@ import {
   ComposedChart,
   Cell,
   Legend,
+  LabelList,
   Line,
   LineChart,
   ResponsiveContainer,
@@ -74,11 +75,11 @@ export function OverviewTab({ data, onNavigate }: { data: any; onNavigate: (tab:
               <h3 className="card-title">Monthly Revenue &amp; Gross Profit</h3>
               <p className="card-sub">Merchandise sales excluding freight &amp; charges</p>
             </div>
-            <TrendingUp size={18} color="#b78acb" />
+            <div className="overview-chart-head-meta"><span className="overview-chart-status"><span /> LIVE DATA</span><span className="overview-chart-head-icon"><TrendingUp size={17} /></span></div>
           </div>
           <div className="overview-chart-area">
             <ResponsiveContainer>
-              <ComposedChart data={data.monthly_trend || []} margin={{ top: 14, right: 12, left: 0, bottom: 2 }}>
+              <ComposedChart data={data.monthly_trend || []} margin={{ top: 18, right: 14, left: 2, bottom: 2 }}>
                 <defs>
                   <linearGradient id="snushaRevenueSoftGradient" x1="0" y1="0" x2="0" y2="1">
                     <stop offset="0%" stopColor="#a978d1" stopOpacity={0.38} />
@@ -90,7 +91,7 @@ export function OverviewTab({ data, onNavigate }: { data: any; onNavigate: (tab:
                     <stop offset="100%" stopColor="#eeede9" stopOpacity={0.015} />
                   </linearGradient>
                 </defs>
-                <CartesianGrid vertical={false} strokeDasharray="2 7" stroke="#efedf0" />
+                <CartesianGrid vertical={false} strokeDasharray="3 7" stroke="#e9eaf1" />
                 <XAxis dataKey="month" fontSize={10.5} tickLine={false} axisLine={false} tick={{ fill: "#99949d" }} tickMargin={10} />
                 <YAxis width={62} fontSize={10.5} tickLine={false} axisLine={false} tick={{ fill: "#99949d" }} tickMargin={8} tickFormatter={(v) => v >= 10000000 ? `₹${(v / 10000000).toFixed(v % 10000000 === 0 ? 0 : 1)}Cr` : `₹${(v / 100000).toFixed(0)}L`} />
                 <Tooltip
@@ -99,8 +100,8 @@ export function OverviewTab({ data, onNavigate }: { data: any; onNavigate: (tab:
                   labelStyle={{ color: "#77717c", fontWeight: 600, marginBottom: 5 }}
                   cursor={{ stroke: "#d8d0df", strokeDasharray: "3 5" }}
                 />
-                <Area type="monotone" dataKey="revenue" name="Revenue" stroke="#9459c4" strokeWidth={2.8} fill="url(#snushaRevenueSoftGradient)" activeDot={{ r: 5, stroke: "#9459c4", strokeWidth: 2, fill: "#fff" }} />
-                <Area type="monotone" dataKey="gross_profit" name="Gross Profit" stroke="#7c9cae" strokeWidth={2.1} fill="url(#snushaProfitSoftGradient)" activeDot={{ r: 4, stroke: "#7c9cae", strokeWidth: 2, fill: "#fff" }} />
+                <Area type="monotone" dataKey="revenue" name="Revenue" stroke="#8956c7" strokeWidth={3.2} strokeLinecap="round" fill="url(#snushaRevenueSoftGradient)" dot={false} activeDot={{ r: 6, stroke: "#8956c7", strokeWidth: 3, fill: "#fff" }} />
+                <Area type="monotone" dataKey="gross_profit" name="Gross Profit" stroke="#4e9a9b" strokeWidth={2.4} strokeLinecap="round" fill="url(#snushaProfitSoftGradient)" dot={false} activeDot={{ r: 5, stroke: "#4e9a9b", strokeWidth: 2.5, fill: "#fff" }} />
                 <Legend iconType="circle" iconSize={7} wrapperStyle={{ paddingTop: 12, fontSize: 11, color: "#85818a" }} />
               </ComposedChart>
             </ResponsiveContainer>
@@ -111,16 +112,16 @@ export function OverviewTab({ data, onNavigate }: { data: any; onNavigate: (tab:
           <div className="card-header">
             <div>
               <h3 className="card-title">Liquidation Stock Value by Age Tier</h3>
-              <p className="card-sub">80% base down to ≤0% after 12 months</p>
+              <p className="card-sub">Age-based recovery value · 80% base down to ≤0% after 12 months</p>
             </div>
-            <button className="btn btn-sm" onClick={() => onNavigate('actions')}>Open Liquidation</button>
+            <div className="overview-liquidation-head-actions"><span className="overview-chart-status risk"><span /> AGE ANALYSIS</span><button className="btn btn-sm" onClick={() => onNavigate('actions')}>Open Liquidation <ArrowUpRight size={13} /></button></div>
           </div>
           <div className="liquidation-chart-area">
             <ResponsiveContainer>
               <BarChart
                 data={data.liquidation_buckets || []}
                 layout="vertical"
-                margin={{ top: 8, right: 24, left: 4, bottom: 4 }}
+                margin={{ top: 10, right: 54, left: 4, bottom: 8 }}
                 barCategoryGap="28%"
               >
                 <defs>
@@ -141,7 +142,7 @@ export function OverviewTab({ data, onNavigate }: { data: any; onNavigate: (tab:
                     <stop offset="100%" stopColor="#f5d9a8" stopOpacity={0.9} />
                   </linearGradient>
                 </defs>
-                <CartesianGrid horizontal={false} strokeDasharray="3 6" stroke="#efedf0" />
+                <CartesianGrid horizontal={false} strokeDasharray="3 7" stroke="#e9eaf1" />
                 <XAxis type="number" hide />
                 <YAxis
                   type="category"
@@ -149,7 +150,7 @@ export function OverviewTab({ data, onNavigate }: { data: any; onNavigate: (tab:
                   width={112}
                   axisLine={false}
                   tickLine={false}
-                  tick={{ fill: "#85818a", fontSize: 10.5 }}
+                  tick={{ fill: "#74798a", fontSize: 10.5, fontWeight: 600 }}
                 />
                 <Tooltip
                   formatter={(v: any) => [fmtINR(v), "Stock Value"]}
@@ -157,10 +158,11 @@ export function OverviewTab({ data, onNavigate }: { data: any; onNavigate: (tab:
                   labelStyle={{ color: "#77717c", fontWeight: 600, marginBottom: 4 }}
                   cursor={{ fill: "rgba(190,177,202,.08)" }}
                 />
-                <Bar dataKey="stock_value" name="Stock Value" radius={[0, 9, 9, 0]} barSize={22} background={{ fill: "#f6f4f7", radius: 9 }}>
+                <Bar dataKey="stock_value" name="Stock Value" radius={[0, 10, 10, 0]} barSize={25} background={{ fill: "#f1f1f6", radius: 10 }} isAnimationActive animationDuration={850}>
                   {(data.liquidation_buckets || []).map((_: any, i: number) => (
                     <Cell key={i} fill={["url(#snushaLiquidationGradient1)", "url(#snushaLiquidationGradient2)", "url(#snushaLiquidationGradient3)", "url(#snushaLiquidationGradient4)"][i % 4]} />
                   ))}
+                  <LabelList dataKey="stock_value" position="right" formatter={(value: any) => fmtINR(value)} style={{ fill: "#555b70", fontSize: 10, fontWeight: 700 }} />
                 </Bar>
               </BarChart>
             </ResponsiveContainer>
