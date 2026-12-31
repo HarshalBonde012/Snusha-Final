@@ -233,3 +233,8 @@ CHANGE-LOG RULE
 - Added data-driven keys to chart containers across Sales, Inward & Payments, Stock & Valuation, Suppliers, Product Catalogue, and Forecast breakdown charts.
 - When a page's dataset loads or changes, the chart container remounts so its existing Recharts bar/donut animation can replay from the start.
 - Existing chart values, calculations, APIs, backend, and database were not changed.
+
+33. Chart animation lifecycle fix (frontend)
+- Keyed ResponsiveContainer instances to their datasets across Sales, Payment Status, Inward, Stock, Supplier, Product Catalogue, Forecast, and Two-Layer ML charts.
+- This remounts the responsive chart container when asynchronous data arrives or changes, allowing the existing Recharts entrance animation to run with the populated data instead of mounting against an empty initial dataset.
+- No backend, API, database, or calculation changes.
