@@ -2032,3 +2032,9 @@ tbody tr:hover{background:#FAF5EE!important}
 64. Removed oversized beige background from Inward search row
 - Made the filter row transparent and removed its container border/shadow/padding; retained a clean warm-white search input with copper focus state.
 - Search behavior unchanged.
+
+
+65. Fixed Forecast page render failure
+- Added the missing Recharts Cell import used by the Forecast Breakdown bar chart.
+- This fixes the unresolved Cell reference that could prevent the Forecast component from rendering.
+- No forecast calculations, API calls, model behavior or database data changed.
