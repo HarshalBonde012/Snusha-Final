@@ -448,7 +448,7 @@ export function TwoLayerMLTab({ initialTab = 'models' }: { initialTab?: 'models'
           <div className="card" style={{ marginBottom: 16 }}>
             <h3 className="card-title" style={{ marginBottom: 10 }}>Forecast with Uncertainty Bounds ({horizonFilter})</h3>
             <div style={{ width: '100%', height: 290 }}>
-              <ResponsiveContainer>
+              <ResponsiveContainer key={JSON.stringify(fcData.rows || [])}>
                 <BarChart key={JSON.stringify(fcData.rows || [])} data={(fcData.rows || []).slice(0, 10)}>
                   <CartesianGrid strokeDasharray="3 3" stroke="#eae8e3" />
                   <XAxis dataKey={fcGroup} fontSize={10.5} />
