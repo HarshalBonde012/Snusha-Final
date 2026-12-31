@@ -2027,3 +2027,22 @@ tbody tr:hover{background:#FAF5EE!important}
 .data-page input{background:#FFFEFC!important;border-color:#E3D5C6!important;color:#342A23!important}
 .data-page .input:focus,
 .data-page input:focus{border-color:#C88F5B!important;box-shadow:0 0 0 3px rgba(200,143,91,.14)!important}
+
+
+/* Inward payment search row: keep the row transparent, style only the input */
+.data-page .filter-bar{
+  background:transparent!important;
+  border:0!important;
+  box-shadow:none!important;
+  padding:0!important;
+}
+.data-page .filter-bar .input{
+  background:#FFFEFC!important;
+  border:1px solid #E3D5C6!important;
+  color:#342A23!important;
+}
+.data-page .filter-bar .input::placeholder{color:#9A8B7D!important}
+.data-page .filter-bar .input:focus{
+  border-color:#C88F5B!important;
+  box-shadow:0 0 0 3px rgba(200,143,91,.14)!important;
+}
