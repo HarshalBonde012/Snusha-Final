@@ -183,3 +183,11 @@ CHANGE-LOG RULE
    - Increased chart height and category-axis width to prevent label collisions.
    - Added two-line product labels with consistent alignment, fixed row spacing, clearer numeric axis ticks, subtle bar tracks and improved tooltip styling.
    - Preserved existing product data and ranking calculation; no backend/API/database changes.
+
+
+25. Product Mix by Category refinement
+   - Sorted category distribution by product count, highest first.
+   - Increased donut size and balanced the chart/legend layout to use card space more effectively.
+   - Added percentage values and proportional mini-bars to each category legend row for faster comparison.
+   - Improved typography, spacing, and responsive behavior; calculations use the existing catalogue rows only.
+   - No backend/API/database changes.
