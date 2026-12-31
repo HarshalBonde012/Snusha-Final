@@ -277,7 +277,7 @@ export function ActionsTab() {
               <h3 className="card-title">Recommended Supplier Orders</h3>
               <p className="card-sub">Formula: forecast demand (lead time + review) + safety stock − stock on hand − already ordered</p>
             </div>
-            <span className="badge badge-indigo">Est. Total: {fmtINR(orders.total_estimated_cost)}</span>
+            <span className="badge badge-copper">Est. Total: {fmtINR(orders.total_estimated_cost)}</span>
           </div>
           {(orders.rows || []).length === 0 ? (
             <div className="empty-state">Current estimated stock covers projected lead-time demand.</div>
@@ -301,7 +301,7 @@ export function ActionsTab() {
                       <td>{r.forecast_demand}</td>
                       <td><strong>{r.recommended_order_qty}</strong></td>
                       <td>{fmtINR(r.estimated_order_cost)}</td>
-                      <td><span className={`badge ${r.priority === 'Urgent' ? 'badge-red' : 'badge-indigo'}`}>{r.priority}</span></td>
+                      <td><span className={`badge ${r.priority === 'Urgent' ? 'badge-red' : 'badge-copper'}`}>{r.priority}</span></td>
                     </tr>
                   ))}
                 </tbody>
@@ -339,7 +339,7 @@ export function ActionsTab() {
                       <td>{fmtINR(r.unit_margin)}</td>
                       <td>{fmtINR(r.transfer_cost_per_unit)}</td>
                       <td style={{ color: '#8A7658', fontWeight: 700 }}>{fmtINR(r.expected_net_gain)}</td>
-                      <td><span className={`badge ${r.priority === 'Urgent' ? 'badge-red' : 'badge-indigo'}`}>{r.priority}</span></td>
+                      <td><span className={`badge ${r.priority === 'Urgent' ? 'badge-red' : 'badge-copper'}`}>{r.priority}</span></td>
                     </tr>
                   ))}
                 </tbody>
