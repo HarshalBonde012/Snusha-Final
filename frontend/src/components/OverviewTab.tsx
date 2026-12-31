@@ -19,7 +19,7 @@ import {
 import { Sparkles, TrendingUp, AlertTriangle, ArrowLeftRight, PackageCheck, IndianRupee, Percent, Boxes, CalendarClock, ShieldAlert, UsersRound, ArrowUpRight } from 'lucide-react';
 import { fmtINR, fmtNum } from '../api';
 
-const COLORS = ['#9b6acb', '#4f9fc4', '#49ad83', '#e2a84b', '#df7c86', '#7185c8'];
+const COLORS = ['#75452F', '#A65F3B', '#C77B4A', '#D99A62', '#E8B982', '#B87955'];
 
 export function OverviewTab({ data, onNavigate }: { data: any; onNavigate: (tab: string) => void }) {
   if (!data) return <div className="empty-state">Loading dashboard analytics...</div>;
@@ -55,7 +55,7 @@ export function OverviewTab({ data, onNavigate }: { data: any; onNavigate: (tab:
         </div>
         <div className="kpi-card overview-kpi aged-kpi" style={{ cursor: 'pointer' }} onClick={() => onNavigate('actions')}>
           <div className="overview-kpi-top"><span className="kpi-label">Aged &gt;12m · Approval Req.</span><span className="overview-kpi-icon"><ShieldAlert size={17} /></span></div>
-          <div className="kpi-value" style={{ color: k.aged_over_12m > 0 ? '#c95e59' : '#3e9b64' }}><AnimatedNumber value={k.aged_over_12m || 0} /></div>
+          <div className="kpi-value" style={{ color: k.aged_over_12m > 0 ? '#c95e59' : '#8A7658' }}><AnimatedNumber value={k.aged_over_12m || 0} /></div>
           <div className="kpi-note"><AlertTriangle size={12} style={{ verticalAlign: 'middle', marginRight: 4 }} />Cost-to-cost / loss clearance</div>
           <div className="overview-kpi-foot"><span>Review aged inventory</span><ArrowUpRight size={14} /></div>
         </div>
@@ -83,27 +83,27 @@ export function OverviewTab({ data, onNavigate }: { data: any; onNavigate: (tab:
               <ComposedChart key={JSON.stringify(data.monthly_trend || [])} data={data.monthly_trend || []} margin={{ top: 18, right: 14, left: 2, bottom: 2 }}>
                 <defs>
                   <linearGradient id="snushaRevenueSoftGradient" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0%" stopColor="#a978d1" stopOpacity={0.38} />
-                    <stop offset="72%" stopColor="#c7a9e5" stopOpacity={0.13} />
-                    <stop offset="100%" stopColor="#f2eafa" stopOpacity={0.015} />
+                    <stop offset="0%" stopColor="#A9754C" stopOpacity={0.38} />
+                    <stop offset="72%" stopColor="#D9AD83" stopOpacity={0.13} />
+                    <stop offset="100%" stopColor="#F4EEE6" stopOpacity={0.015} />
                   </linearGradient>
                   <linearGradient id="snushaProfitSoftGradient" x1="0" y1="0" x2="0" y2="1">
                     <stop offset="0%" stopColor="#c8c7c1" stopOpacity={0.23} />
                     <stop offset="100%" stopColor="#eeede9" stopOpacity={0.015} />
                   </linearGradient>
                 </defs>
-                <CartesianGrid vertical={false} strokeDasharray="3 7" stroke="#e9eaf1" />
-                <XAxis dataKey="month" fontSize={10.5} tickLine={false} axisLine={false} tick={{ fill: "#99949d" }} tickMargin={10} />
-                <YAxis width={62} fontSize={10.5} tickLine={false} axisLine={false} tick={{ fill: "#99949d" }} tickMargin={8} tickFormatter={(v) => v >= 10000000 ? `₹${(v / 10000000).toFixed(v % 10000000 === 0 ? 0 : 1)}Cr` : `₹${(v / 100000).toFixed(0)}L`} />
+                <CartesianGrid vertical={false} strokeDasharray="3 7" stroke="#E9E1D7" />
+                <XAxis dataKey="month" fontSize={10.5} tickLine={false} axisLine={false} tick={{ fill: "#897B6F" }} tickMargin={10} />
+                <YAxis width={62} fontSize={10.5} tickLine={false} axisLine={false} tick={{ fill: "#897B6F" }} tickMargin={8} tickFormatter={(v) => v >= 10000000 ? `₹${(v / 10000000).toFixed(v % 10000000 === 0 ? 0 : 1)}Cr` : `₹${(v / 100000).toFixed(0)}L`} />
                 <Tooltip
                   formatter={(v: any, name: any) => [fmtINR(v), name]}
-                  contentStyle={{ borderRadius: 14, border: "1px solid #eee9f1", background: "rgba(255,255,255,.97)", boxShadow: "0 10px 28px rgba(66,52,74,.08)", fontSize: 12, padding: "10px 13px" }}
-                  labelStyle={{ color: "#77717c", fontWeight: 600, marginBottom: 5 }}
-                  cursor={{ stroke: "#d8d0df", strokeDasharray: "3 5" }}
+                  contentStyle={{ borderRadius: 14, border: "1px solid #E5D8CA", background: "rgba(255,255,255,.97)", boxShadow: "0 10px 28px rgba(33,28,25,.08)", fontSize: 12, padding: "10px 13px" }}
+                  labelStyle={{ color: "#897B6F", fontWeight: 600, marginBottom: 5 }}
+                  cursor={{ stroke: "#D9CEC1", strokeDasharray: "3 5" }}
                 />
-                <Area type="monotone" dataKey="revenue" name="Revenue" stroke="#8956c7" strokeWidth={3.2} strokeLinecap="round" fill="url(#snushaRevenueSoftGradient)" dot={false} activeDot={{ r: 6, stroke: "#8956c7", strokeWidth: 3, fill: "#fff" }} isAnimationActive={true} animationBegin={0} animationDuration={1400} animationEasing="ease-out" />
-                <Area type="monotone" dataKey="gross_profit" name="Gross Profit" stroke="#4e9a9b" strokeWidth={2.4} strokeLinecap="round" fill="url(#snushaProfitSoftGradient)" dot={false} activeDot={{ r: 5, stroke: "#4e9a9b", strokeWidth: 2.5, fill: "#fff" }} isAnimationActive={true} animationBegin={0} animationDuration={1400} animationEasing="ease-out" />
-                <Legend iconType="circle" iconSize={7} wrapperStyle={{ paddingTop: 12, fontSize: 11, color: "#85818a" }} />
+                <Area type="monotone" dataKey="revenue" name="Revenue" stroke="#A9754C" strokeWidth={3.2} strokeLinecap="round" fill="url(#snushaRevenueSoftGradient)" dot={false} activeDot={{ r: 6, stroke: "#A9754C", strokeWidth: 3, fill: "#fff" }} isAnimationActive={true} animationBegin={0} animationDuration={1400} animationEasing="ease-out" />
+                <Area type="monotone" dataKey="gross_profit" name="Gross Profit" stroke="#8D6244" strokeWidth={2.4} strokeLinecap="round" fill="url(#snushaProfitSoftGradient)" dot={false} activeDot={{ r: 5, stroke: "#8D6244", strokeWidth: 2.5, fill: "#fff" }} isAnimationActive={true} animationBegin={0} animationDuration={1400} animationEasing="ease-out" />
+                <Legend iconType="circle" iconSize={7} wrapperStyle={{ paddingTop: 12, fontSize: 11, color: "#897B6F" }} />
               </ComposedChart>
             </ResponsiveContainer>
           </div>
@@ -128,23 +128,23 @@ export function OverviewTab({ data, onNavigate }: { data: any; onNavigate: (tab:
               >
                 <defs>
                   <linearGradient id="snushaLiquidationGradient1" x1="0" y1="0" x2="1" y2="0">
-                    <stop offset="0%" stopColor="#a878d2" stopOpacity={0.95} />
-                    <stop offset="100%" stopColor="#d7c1ee" stopOpacity={0.9} />
+                    <stop offset="0%" stopColor="#75452F" stopOpacity={0.95} />
+                    <stop offset="100%" stopColor="#E8B982" stopOpacity={0.9} />
                   </linearGradient>
                   <linearGradient id="snushaLiquidationGradient2" x1="0" y1="0" x2="1" y2="0">
-                    <stop offset="0%" stopColor="#5ca9c8" stopOpacity={0.95} />
-                    <stop offset="100%" stopColor="#b8dce9" stopOpacity={0.9} />
+                    <stop offset="0%" stopColor="#A65F3B" stopOpacity={0.95} />
+                    <stop offset="100%" stopColor="#D99A62" stopOpacity={0.9} />
                   </linearGradient>
                   <linearGradient id="snushaLiquidationGradient3" x1="0" y1="0" x2="1" y2="0">
-                    <stop offset="0%" stopColor="#55b78b" stopOpacity={0.95} />
-                    <stop offset="100%" stopColor="#bce7d0" stopOpacity={0.9} />
+                    <stop offset="0%" stopColor="#8D6244" stopOpacity={0.95} />
+                    <stop offset="100%" stopColor="#E8CDAA" stopOpacity={0.9} />
                   </linearGradient>
                   <linearGradient id="snushaLiquidationGradient4" x1="0" y1="0" x2="1" y2="0">
-                    <stop offset="0%" stopColor="#e4ad58" stopOpacity={0.95} />
-                    <stop offset="100%" stopColor="#f5d9a8" stopOpacity={0.9} />
+                    <stop offset="0%" stopColor="#C77B4A" stopOpacity={0.95} />
+                    <stop offset="100%" stopColor="#F0D6B8" stopOpacity={0.9} />
                   </linearGradient>
                 </defs>
-                <CartesianGrid horizontal={false} strokeDasharray="3 7" stroke="#e9eaf1" />
+                <CartesianGrid horizontal={false} strokeDasharray="3 7" stroke="#E9E1D7" />
                 <XAxis type="number" hide />
                 <YAxis
                   type="category"
@@ -152,19 +152,19 @@ export function OverviewTab({ data, onNavigate }: { data: any; onNavigate: (tab:
                   width={112}
                   axisLine={false}
                   tickLine={false}
-                  tick={{ fill: "#74798a", fontSize: 10.5, fontWeight: 600 }}
+                  tick={{ fill: "#897B6F", fontSize: 10.5, fontWeight: 600 }}
                 />
                 <Tooltip
                   formatter={(v: any) => [fmtINR(v), "Stock Value"]}
-                  contentStyle={{ borderRadius: 14, border: "1px solid #eee9f1", background: "rgba(255,255,255,.97)", boxShadow: "0 10px 28px rgba(66,52,74,.08)", fontSize: 12 }}
-                  labelStyle={{ color: "#77717c", fontWeight: 600, marginBottom: 4 }}
-                  cursor={{ fill: "rgba(190,177,202,.08)" }}
+                  contentStyle={{ borderRadius: 14, border: "1px solid #E5D8CA", background: "rgba(255,255,255,.97)", boxShadow: "0 10px 28px rgba(33,28,25,.08)", fontSize: 12 }}
+                  labelStyle={{ color: "#897B6F", fontWeight: 600, marginBottom: 4 }}
+                  cursor={{ fill: "rgba(169,117,76,.08)" }}
                 />
-                <Bar dataKey="stock_value" name="Stock Value" radius={[0, 10, 10, 0]} barSize={25} background={{ fill: "#f1f1f6", radius: 10 }} animationDuration={1400} isAnimationActive={true} animationBegin={0} animationEasing="ease-out">
+                <Bar dataKey="stock_value" name="Stock Value" radius={[0, 10, 10, 0]} barSize={25} background={{ fill: "#F4EEE6", radius: 10 }} animationDuration={1400} isAnimationActive={true} animationBegin={0} animationEasing="ease-out">
                   {(data.liquidation_buckets || []).map((_: any, i: number) => (
                     <Cell key={i} fill={["url(#snushaLiquidationGradient1)", "url(#snushaLiquidationGradient2)", "url(#snushaLiquidationGradient3)", "url(#snushaLiquidationGradient4)"][i % 4]} />
                   ))}
-                  <LabelList dataKey="stock_value" position="right" formatter={(value: any) => fmtINR(value)} style={{ fill: "#555b70", fontSize: 10, fontWeight: 700 }} />
+                  <LabelList dataKey="stock_value" position="right" formatter={(value: any) => fmtINR(value)} style={{ fill: "#5F5044", fontSize: 10, fontWeight: 700 }} />
                 </Bar>
               </BarChart>
             </ResponsiveContainer>
