@@ -157,3 +157,9 @@ CHANGE-LOG RULE
    - Grouped search and store/category filters in a dedicated filter surface with consistent focus states.
    - Improved table header, row spacing, zebra striping, hover feedback, sticky header, and horizontal overflow handling.
    - Preserved existing search/filter state, row data, formatting, and margin calculations; no backend/API/database changes.
+
+
+21. Global premium dropdown styling
+   - Unified native select/dropdown styling across dashboard filters and forms with custom chevron, refined surfaces, rounded borders, typography, hover and focus states.
+   - Improved selected-option treatment where supported by the browser and added responsive sizing.
+   - Preserved all option values, selection state, filtering behavior, and existing handlers; no backend/API/database changes.
