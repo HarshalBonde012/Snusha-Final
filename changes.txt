@@ -321,3 +321,6 @@ CHANGE-LOG RULE
 
 
 52. Restored the exact UrbanBite 2.0-inspired SNUSHA visual styling from commit 62f8c51f: Deep Espresso (#211C19), Warm Cream (#FBF8F3), Copper Gold (#C88F5B), Soft Beige (#F4EEE6), Playfair Display headings and DM Sans body. This restores the visual CSS only; SNUSHA dashboard structure and functionality remain unchanged.
+
+
+53. Extended the UrbanBite 2.0 design system across the complete SNUSHA frontend at both macro and micro levels: typography, number treatments, KPI cards, panels, navigation, buttons, tabs, filters, native and custom dropdowns, inputs, tables, badges, chart frames/axes/grid/legends/tooltips/donut labels, product cards, pipeline, chat, alerts, scrollbars and responsive details. Preserved chart series/data semantics, calculations, navigation, APIs, ML workflows, backend and database behavior.
