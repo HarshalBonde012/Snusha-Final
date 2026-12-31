@@ -1466,3 +1466,104 @@ tbody tr:hover{background:#fbf7f1}
   .content{padding:19px 14px 36px}
   .card{padding:16px}
 }
+
+/* RESTORED: original SNUSHA Royal Minimal visual theme */
+/* SNUSHA Royal Minimal — warm ivory, deep plum and restrained champagne */
+:root{
+  --snusha-royal:#34263d;
+  --snusha-royal-deep:#261c2e;
+  --snusha-champagne:#c5a675;
+  --snusha-ivory:#f7f5f1;
+  --snusha-paper:#fffefd;
+  --snusha-royal-line:#e9e3e9;
+  --snusha-royal-muted:#817987;
+}
+html,body,#root,.app-shell,.main-area,.content{background:var(--snusha-ivory)}
+body{color:#302a34}
+.sidebar{
+  color:#f5f0f5;
+  background:linear-gradient(180deg,#34263d 0%,#2b2033 58%,#261c2e 100%);
+  border-right:1px solid rgba(255,255,255,.07);
+  box-shadow:8px 0 30px rgba(38,28,46,.12);
+}
+.brand{border-bottom-color:rgba(255,255,255,.11)}
+.brand-badge{
+  color:#302337;
+  background:linear-gradient(145deg,#e1c99f,#b9945d);
+  box-shadow:0 7px 18px rgba(12,8,16,.22),inset 0 1px 0 rgba(255,255,255,.5);
+}
+.brand h1{color:#fffaf4}
+.brand span{color:#c4b7c8}
+.nav-section{color:#a99bac}
+.nav-item{color:#d0c6d3;background:transparent;border-color:transparent}
+.nav-item svg{color:#b7a9bc}
+.nav-item:hover{color:#fff;background:rgba(255,255,255,.075)}
+.nav-item.active{
+  color:#fffaf3;
+  border-color:rgba(218,190,145,.2);
+  background:linear-gradient(100deg,rgba(197,166,117,.2),rgba(255,255,255,.065));
+  box-shadow:inset 3px 0 0 var(--snusha-champagne),0 5px 14px rgba(15,10,18,.12);
+}
+.nav-item.active svg{color:#e0c18f}
+.nav-active-mark{background:#d8b980;box-shadow:0 0 0 3px rgba(216,185,128,.14)}
+.sidebar-footer{border-top-color:rgba(255,255,255,.12);color:#d0c4d2}
+.sidebar-footer>div:last-child{color:#a99bac!important}
+.topbar{
+  background:rgba(255,254,252,.96);
+  border-bottom:1px solid #ebe6e2;
+  box-shadow:0 5px 22px rgba(54,43,55,.035);
+}
+.topbar-eyebrow{color:#958b98}
+.topbar-eyebrow-mark{background:var(--snusha-champagne);box-shadow:0 0 0 4px rgba(197,166,117,.13)}
+.topbar-title h2{color:var(--snusha-royal);font-weight:750}
+.topbar-title p{color:#817987}
+.topbar-health{border-color:#e8e1e9}
+.content{background:transparent}
+.card,.kpi-card,.product-card,.data-viz-grid>.data-viz-card,.data-page>.card,.data-page>.grid-2>.card,.data-page>.data-viz-grid>.card{
+  border:1px solid var(--snusha-royal-line);
+  border-radius:16px;
+  background:var(--snusha-paper);
+  box-shadow:0 5px 18px rgba(49,37,53,.035),0 1px 2px rgba(49,37,53,.025);
+}
+.card{padding:20px 21px}
+.card:hover,.data-page>.card:hover,.data-page>.grid-2>.card:hover,.data-page>.data-viz-grid>.card:hover{
+  border-color:#d9cbdc;
+  box-shadow:0 10px 26px rgba(49,37,53,.065);
+  transform:translateY(-1px);
+}
+.card-title,.data-page .card-title{color:#382c40;font-weight:750}
+.card-sub,.data-page .card-sub{color:#8b8290}
+.kpi-card{min-height:124px;background:linear-gradient(145deg,#fffefd 0%,#fbf9fc 100%)}
+.kpi-card:after{background:radial-gradient(circle,rgba(197,166,117,.16),rgba(197,166,117,.025) 68%,transparent 70%)}
+.kpi-label,.data-page .kpi-label{color:#817786}
+.kpi-value,.data-page .kpi-value{color:#34263d}
+.kpi-note,.data-page .kpi-note{color:#8a8190}
+.btn{border-color:#e7e0e8;color:#594d5d;background:#fffefd;box-shadow:0 2px 7px rgba(49,37,53,.04)}
+.btn:hover:not(:disabled){color:#34263d;border-color:#d8cbdc;background:#faf7fb}
+.btn-primary{
+  color:#fffaf4;border-color:#34263d;
+  background:linear-gradient(135deg,#49364f 0%,#2d2135 100%);
+  box-shadow:0 5px 13px rgba(52,38,61,.17);
+}
+.btn-primary:hover:not(:disabled){color:#fff;background:#49364f}
+.tabs{background:#f0ecef;border-color:#e8e1e8}
+.tab-btn{color:#766b7b}
+.tab-btn.active{color:#fff;background:#49364f;box-shadow:0 3px 9px rgba(52,38,61,.16)}
+.table-wrap{border-color:#ebe5eb;background:#fffefd}
+th{color:#827786;background:#f8f5f7;border-bottom-color:#ebe5eb}
+td{color:#514755;border-bottom-color:#f1edf1}
+tbody tr:hover{background:#fcf9fc}
+.input,.select,input.input,select.select,textarea.input{border-color:#e7e0e8;background:#fffefd;color:#44394a}
+.input:focus,.select:focus{border-color:#b69cbd;box-shadow:0 0 0 3px rgba(139,112,151,.11)}
+.badge-indigo{color:#654b70;background:#f3edf5;border-color:#e8deeb}
+.summary-banner{border-color:#e9e0e8;background:linear-gradient(110deg,#fffefd 0%,#faf5f9 100%)}
+.data-viz-grid>.data-viz-card .card-title{color:#382c40}
+.data-viz-grid>.data-viz-card .card-sub{color:#8b8290}
+.product-card:hover{border-color:#d9cbdc}
+@media(max-width:760px){
+  .sidebar{background:linear-gradient(180deg,#34263d 0%,#2b2033 100%);border-bottom-color:rgba(255,255,255,.08)}
+  .brand{border-bottom-color:rgba(255,255,255,.11)}
+  .nav-item{color:#d0c6d3}
+  .nav-item.active{color:#fffaf3}
+  .nav-item:hover{color:#fff;background:rgba(255,255,255,.075)}
+}
