@@ -350,3 +350,11 @@ tbody tr:hover { background: #faf9f6; }
 @media (max-width: 560px) {
   .content { padding: 16px 13px 30px; }
 }
+
+
+/* Final legacy-colour cleanup and screenshot-aligned polish */
+.sidebar { scrollbar-color: #d4d1ca transparent !important; }
+.summary-banner { color: #4b4b46 !important; border: 1px solid #eee9df !important; background: linear-gradient(110deg, #fffdf9 0%, #fff8eb 100%) !important; box-shadow: 0 4px 14px rgba(38,35,28,.045) !important; }
+.summary-banner strong { color: #98713c !important; }
+.summary-banner p { color: #68675f !important; }
+.summary-banner svg { color: #9662b8 !important; }
