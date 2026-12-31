@@ -189,7 +189,7 @@ export function SalesTab() {
         <div className="card data-viz-card sales-category-card">
           <div className="card-header">
             <div><span className="sales-chart-eyebrow">SALES PERFORMANCE</span><h3 className="card-title">Revenue by Category</h3><p className="card-sub">Top merchandise categories ranked by sales revenue</p></div>
-            <span className="sales-chart-tag purple">₹ REVENUE</span>
+            <span className="sales-chart-tag copper">₹ REVENUE</span>
           </div>
           <div className="sales-category-chart"><ResponsiveContainer key={JSON.stringify(salesChartData)}><BarChart key={JSON.stringify(salesChartData)} data={salesChartData} margin={{ top: 14, right: 16, left: 8, bottom: 24 }} barCategoryGap="24%">
             <CartesianGrid vertical={false} stroke="#E9E1D7" strokeDasharray="3 6"/>
@@ -198,12 +198,12 @@ export function SalesTab() {
             <Tooltip cursor={{ fill:"rgba(169,117,76,.055)",radius:8 }} formatter={(v:any)=>fmtINR(v)} contentStyle={{border:"1px solid #E5D8CA",borderRadius:13,boxShadow:"0 10px 26px rgba(33,28,25,.10)",fontSize:11}}/>
             <Bar key={JSON.stringify(salesChartData)} dataKey="revenue" name="Revenue" radius={[9,9,3,3]} maxBarSize={64} animationDuration={1400} isAnimationActive={true} animationBegin={0} animationEasing="ease-out">{salesChartData.map((_:any,i:number)=><Cell key={i} fill={['#75452F','#A65F3B','#C77B4A','#D99A62','#E8B982','#B87955','#F0D6B8','#8D6244','#C18B68','#6F4C37'][i%6]}/>)}</Bar>
           </BarChart></ResponsiveContainer></div>
-          <div className="sales-chart-foot"><span><i className="sales-foot-dot purple-dot"/> Revenue contribution by category</span><strong>{salesChartData.length} categories</strong></div>
+          <div className="sales-chart-foot"><span><i className="sales-foot-dot copper-dot"/> Revenue contribution by category</span><strong>{salesChartData.length} categories</strong></div>
         </div>
         <div className="card data-viz-card sales-category-card">
           <div className="card-header">
             <div><span className="sales-chart-eyebrow">PRODUCT MIX</span><h3 className="card-title">Units Sold by Category</h3><p className="card-sub">Share of quantity across sales records</p></div>
-            <span className="sales-chart-tag teal">▦ UNITS</span>
+            <span className="sales-chart-tag copper">▦ UNITS</span>
           </div>
           <div className="sales-units-chart">
             <ResponsiveContainer key={JSON.stringify(salesChartData)}><PieChart key={JSON.stringify(salesChartData)}>
@@ -213,7 +213,7 @@ export function SalesTab() {
             </PieChart></ResponsiveContainer>
             <div className="sales-donut-center"><strong>{fmtNum(salesChartData.reduce((n:any,row:any)=>n+Number(row.units||0),0))}</strong><span>TOTAL UNITS</span></div>
           </div>
-          <div className="sales-chart-foot"><span><i className="sales-foot-dot teal-dot"/> Quantity distribution</span><strong>{salesChartData.length} categories</strong></div>
+          <div className="sales-chart-foot"><span><i className="sales-foot-dot copper-dot"/> Quantity distribution</span><strong>{salesChartData.length} categories</strong></div>
         </div>
       </div>
       <div className="card sales-ledger-card">
@@ -426,7 +426,7 @@ export function InwardPaymentsTab() {
                     <td>{fmtINR(r.unit_cost)}</td>
                     <td>{fmtINR(r.total_cost)}</td>
                     <td>
-                      {r.is_transfer && <span className="badge badge-indigo">Transfer</span>}
+                      {r.is_transfer && <span className="badge badge-copper">Transfer</span>}
                       {r.is_charge && <span className="badge badge-amber">Charge</span>}
                       {!r.is_transfer && !r.is_charge && <span className="badge badge-green">Merch</span>}
                     </td>
@@ -503,7 +503,7 @@ export function StockTab() {
                   <td><strong>{fmtINR(r.stock_value)}</strong></td>
                   <td>{r.stock_age_months}m</td>
                   <td><span className={`badge ${r.target_margin_pct <= 0 ? 'badge-red' : r.target_margin_pct <= 30 ? 'badge-amber' : 'badge-green'}`}>{r.target_margin_pct}%</span></td>
-                  <td><span className="badge badge-indigo">{r.stock_source}</span></td>
+                  <td><span className="badge badge-copper">{r.stock_source}</span></td>
                 </tr>
               ))}
             </tbody>
