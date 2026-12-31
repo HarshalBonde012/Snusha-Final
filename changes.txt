@@ -355,3 +355,10 @@ CHANGE-LOG RULE
 59. Finished Sales Ledger search and filter control theme cleanup
 - Updated filter container, search input, store/category dropdown borders, focus/hover states, chevrons and helper text to the permanent espresso/cream/copper palette.
 - No backend, API, ML, database or filtering logic changes.
+
+
+60. Repository-wide legacy palette audit and cleanup
+- Audited all frontend TypeScript/TSX components and the complete stylesheet for leftover purple, lavender, blue and bright teal accents, including chart series, legends, badges, KPI values, upload icons, ML progress bars, forecast visuals, dropdown focus states and Sales Ledger controls.
+- Replaced remaining legacy chart and component accents with the warm espresso, cream, copper and beige palette; retained muted semantic status colors for positive, warning and negative states.
+- Added a final shared CSS normalization layer for chart axes, tooltips, tags, badges, filters and dashboard micro-details.
+- No backend, API, ML calculations, database schema or database contents changed.
