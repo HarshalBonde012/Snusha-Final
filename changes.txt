@@ -122,3 +122,9 @@ CHANGE-LOG RULE
    - Refined Liquidation Stock Value by Age Tier with clearer age labels, wider bar presentation, animated rounded bars, and visible formatted stock-value labels.
    - Added responsive premium chart-card styling, subtle depth, hover feedback, and compact status indicators.
    - Existing chart data sources, calculations, navigation actions, and backend/API/database logic remain unchanged.
+
+
+17. Overview lower-panel visual refinement
+   - Redesigned Revenue by Store with clearer store identity, stronger revenue and units hierarchy, and semantic positive/negative margin badges.
+   - Redesigned Forecast Model & Quick Actions with premium metric tiles and a structured model metadata strip.
+   - Preserved existing store data, forecast values, model metadata, and navigation behavior; no backend/API/database/business-logic changes.
