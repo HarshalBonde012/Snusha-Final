@@ -2337,3 +2337,59 @@ tbody tr:hover{background:#FAF5EE!important}
   .overview-chart-split{grid-template-columns:minmax(0,1fr)!important}
   .kpi-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
+
+
+/* Responsive page-level refinements: phone and tablet */
+@media (min-width:761px) and (max-width:1100px){
+  .app-shell{min-width:0!important}
+  .app-shell>.main-area{min-width:0!important;width:calc(100% - 205px)!important}
+  .topbar{align-items:flex-start!important;gap:14px!important;flex-wrap:wrap!important}
+  .topbar-title{min-width:220px!important;flex:1 1 260px!important}
+  .topbar-actions{max-width:none!important;flex:1 1 100%!important;justify-content:flex-start!important;flex-wrap:wrap!important}
+  .content{min-width:0!important;max-width:100%!important;padding:18px 16px 34px!important}
+  .kpi-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+  .grid-2,.overview-chart-split,.data-viz-grid,.product-analytics-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+  .overview-chart-split{grid-template-columns:minmax(0,1fr)!important}
+  .card,.kpi-card,.data-viz-card{min-width:0!important}
+  .filter-bar{flex-wrap:wrap!important}
+  .table-wrap,.sales-ledger-table-wrap,.overview-store-table-wrap{max-width:100%!important;overflow-x:auto!important}
+  .recharts-responsive-container{max-width:100%!important}
+}
+@media (max-width:760px){
+  .app-shell,.app-shell>.main-area,.content{min-width:0!important;max-width:100%!important}
+  .content>*{min-width:0!important;max-width:100%!important}
+  .kpi-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+  .overview-kpi-grid,.overview-metrics-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+  .grid-2,.overview-chart-split,.data-viz-grid,.product-analytics-grid,.chat-layout,.report-layout{grid-template-columns:minmax(0,1fr)!important}
+  .card,.data-viz-card,.kpi-card{min-width:0!important}
+  .card-header{min-width:0!important}
+  .card-header h2,.card-header h3,.card-header p{overflow-wrap:anywhere}
+  .filter-bar,.report-builder-controls,.sales-ledger-filters{display:flex!important;flex-wrap:wrap!important;align-items:stretch!important;gap:8px!important}
+  .filter-bar>* ,.report-builder-controls>*{min-width:0!important;max-width:100%!important;flex:1 1 145px!important}
+  .filter-bar input,.report-builder-controls input{width:100%!important;min-width:0!important}
+  .premium-select{width:100%!important;min-width:0!important}
+  .premium-select-trigger{width:100%!important;max-width:100%!important}
+  .tabs{display:flex!important;flex-wrap:wrap!important;width:100%!important;max-width:100%!important}
+  .tab-btn{min-width:0!important;flex:1 1 130px!important}
+  .table-wrap,.sales-ledger-table-wrap,.overview-store-table-wrap{width:100%!important;max-width:100%!important;overflow-x:auto!important;overscroll-behavior-x:contain!important}
+  .table-wrap table,.sales-ledger-table-wrap table,.overview-store-table-wrap table{min-width:680px!important}
+  .recharts-responsive-container{width:100%!important;max-width:100%!important}
+  .recharts-wrapper{max-width:100%!important}
+  .product-analytics-grid .product-top-chart{height:280px!important}
+  .product-mix-layout{grid-template-columns:minmax(0,1fr)!important}
+  .product-category-legend{max-height:none!important}
+  .report-column-chip{max-width:100%;overflow-wrap:anywhere}
+  .report-builder-controls .btn{flex:0 0 auto!important}
+}
+@media (max-width:420px){
+  .content{padding:13px 10px 26px!important}
+  .kpi-grid,.overview-kpi-grid,.overview-metrics-grid{grid-template-columns:minmax(0,1fr)!important}
+  .card{padding:12px!important}
+  .card-header{gap:7px!important}
+  .card-header h2{font-size:16px!important}
+  .filter-bar>* ,.report-builder-controls>*{flex-basis:100%!important}
+  .tab-btn{flex-basis:100%!important}
+  .table-wrap table,.sales-ledger-table-wrap table,.overview-store-table-wrap table{min-width:620px!important}
+  .product-category-legend{grid-template-columns:minmax(0,1fr)!important}
+  .report-column-chip{font-size:11px!important;padding:6px 9px!important}
+}
