@@ -158,7 +158,7 @@ export function OverviewTab({ data, onNavigate }: { data: any; onNavigate: (tab:
                   labelStyle={{ color: "#77717c", fontWeight: 600, marginBottom: 4 }}
                   cursor={{ fill: "rgba(190,177,202,.08)" }}
                 />
-                <Bar dataKey="stock_value" name="Stock Value" radius={[0, 10, 10, 0]} barSize={25} background={{ fill: "#f1f1f6", radius: 10 }} isAnimationActive animationDuration={850} isAnimationActive={true} animationEasing="ease-out">
+                <Bar dataKey="stock_value" name="Stock Value" radius={[0, 10, 10, 0]} barSize={25} background={{ fill: "#f1f1f6", radius: 10 }} animationDuration={850} isAnimationActive={true} animationEasing="ease-out">
                   {(data.liquidation_buckets || []).map((_: any, i: number) => (
                     <Cell key={i} fill={["url(#snushaLiquidationGradient1)", "url(#snushaLiquidationGradient2)", "url(#snushaLiquidationGradient3)", "url(#snushaLiquidationGradient4)"][i % 4]} />
                   ))}
