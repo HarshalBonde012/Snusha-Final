@@ -2102,3 +2102,73 @@ tbody tr:hover{background:#FAF5EE!important}
   border-color:#C88F5B!important;
   box-shadow:0 0 0 3px rgba(200,143,91,.12)!important;
 }
+
+
+/* Mobile sidebar: target the actual nested navigation container and its buttons */
+@media(max-width:760px){
+  .app-shell{
+    display:flex!important;
+    flex-direction:column!important;
+    min-height:100dvh!important;
+  }
+  .app-shell>.sidebar{
+    width:100%!important;
+    min-width:0!important;
+    height:auto!important;
+    min-height:0!important;
+    max-height:none!important;
+    flex:0 0 auto!important;
+    display:flex!important;
+    flex-direction:column!important;
+    overflow:visible!important;
+    padding:8px 12px 7px!important;
+  }
+  .app-shell>.sidebar .brand{
+    flex:0 0 auto!important;
+    margin:0 0 5px!important;
+    padding:2px 6px 8px!important;
+  }
+  .app-shell>.sidebar .sidebar-nav{
+    display:flex!important;
+    flex:0 0 auto!important;
+    flex-direction:column!important;
+    flex-wrap:nowrap!important;
+    gap:1px!important;
+    min-height:0!important;
+    overflow:visible!important;
+  }
+  .app-shell>.sidebar .nav-section{
+    display:block!important;
+    flex:0 0 auto!important;
+    padding:7px 10px 3px!important;
+    margin:0!important;
+    font-size:7px!important;
+    line-height:1.1!important;
+    letter-spacing:1.4px!important;
+  }
+  .app-shell>.sidebar .sidebar-nav .nav-item{
+    display:flex!important;
+    flex:0 0 auto!important;
+    width:100%!important;
+    min-height:30px!important;
+    height:30px!important;
+    margin:0!important;
+    padding:5px 9px!important;
+    gap:9px!important;
+    font-size:10px!important;
+    line-height:1.1!important;
+    border-radius:3px!important;
+  }
+  .app-shell>.sidebar .sidebar-nav .nav-item svg{
+    width:13px!important;height:13px!important;flex:0 0 13px!important;
+  }
+  .app-shell>.sidebar .sidebar-footer{
+    display:flex!important;
+    flex:0 0 auto!important;
+    flex-direction:column!important;
+    margin-top:6px!important;
+    padding:7px 9px 2px!important;
+    font-size:8px!important;
+  }
+  .app-shell>.main-area{width:100%!important;min-width:0!important}
+}
