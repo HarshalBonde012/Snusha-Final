@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import AnimatedNumber from './AnimatedNumber';
 import PremiumSelect from './PremiumSelect';
 import {
   Bar,
@@ -353,7 +354,7 @@ export function TwoLayerMLTab({ initialTab = 'models' }: { initialTab?: 'models'
             <div>
               <h3 className="card-title"><GitBranch size={15} style={{ verticalAlign: 'middle', marginRight: 6 }} />ERP → Tally Product Identity Matching</h3>
               <p className="card-sub">
-                Matched: <b>{identity.counts?.matched || 0}</b> · Cold-Start (new in category): <b>{identity.counts?.cold_start || 0}</b> · Needs Review: <b>{identity.counts?.needs_review || 0}</b>
+                Matched: <b><AnimatedNumber value={identity.counts?.matched || 0} /></b> · Cold-Start (new in category): <b><AnimatedNumber value={identity.counts?.cold_start || 0} /></b> · Needs Review: <b><AnimatedNumber value={identity.counts?.needs_review || 0} /></b>
               </p>
             </div>
             <PremiumSelect className="select" value={idFilter} onChange={(e) => setIdFilter(e.target.value)}>
@@ -439,7 +440,7 @@ export function TwoLayerMLTab({ initialTab = 'models' }: { initialTab?: 'models'
                 <option value="ItemDesc">By Product</option>
               </PremiumSelect>
               <span className="badge badge-indigo">
-                Total: {fmtNum(fcData.total_qty)} units · {fmtINR(fcData.total_value)}
+                Total: <AnimatedNumber value={fcData.total_qty} format={fmtNum} /> units · <AnimatedNumber value={fcData.total_value} format={fmtINR} />
               </span>
             </div>
           </div>
