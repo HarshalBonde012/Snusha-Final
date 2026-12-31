@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import PremiumSelect from './PremiumSelect';
 import { FileSpreadsheet, FileText, Save, Send, Trash2, Shield } from 'lucide-react';
 import { apiDelete, apiGet, apiPost } from '../api';
 
