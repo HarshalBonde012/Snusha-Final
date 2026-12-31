@@ -2172,3 +2172,20 @@ tbody tr:hover{background:#FAF5EE!important}
   }
   .app-shell>.main-area{width:100%!important;min-width:0!important}
 }
+
+
+/* Mobile: prevent the status footer from covering the final Output navigation item */
+@media(max-width:760px){
+  .app-shell>.sidebar .sidebar-footer{
+    display:none!important;
+  }
+  .app-shell>.sidebar .sidebar-nav{
+    width:100%!important;
+    flex:0 0 auto!important;
+    margin:0!important;
+    padding:0 0 6px!important;
+  }
+  .app-shell>.sidebar .sidebar-nav .nav-item:last-child{
+    margin-bottom:0!important;
+  }
+}
