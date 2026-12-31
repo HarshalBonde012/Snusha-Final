@@ -79,8 +79,8 @@ export function OverviewTab({ data, onNavigate }: { data: any; onNavigate: (tab:
             <div className="overview-chart-head-meta"><span className="overview-chart-status"><span /> LIVE DATA</span><span className="overview-chart-head-icon"><TrendingUp size={17} /></span></div>
           </div>
           <div className="overview-chart-area">
-            <ResponsiveContainer>
-              <ComposedChart data={data.monthly_trend || []} margin={{ top: 18, right: 14, left: 2, bottom: 2 }}>
+            <ResponsiveContainer key={JSON.stringify(data.monthly_trend || [])}>
+              <ComposedChart key={JSON.stringify(data.monthly_trend || [])} data={data.monthly_trend || []} margin={{ top: 18, right: 14, left: 2, bottom: 2 }}>
                 <defs>
                   <linearGradient id="snushaRevenueSoftGradient" x1="0" y1="0" x2="0" y2="1">
                     <stop offset="0%" stopColor="#a978d1" stopOpacity={0.38} />
@@ -118,8 +118,9 @@ export function OverviewTab({ data, onNavigate }: { data: any; onNavigate: (tab:
             <div className="overview-liquidation-head-actions"><span className="overview-chart-status risk"><span /> AGE ANALYSIS</span><button className="btn btn-sm" onClick={() => onNavigate('actions')}>Open Liquidation <ArrowUpRight size={13} /></button></div>
           </div>
           <div className="liquidation-chart-area">
-            <ResponsiveContainer>
+            <ResponsiveContainer key={JSON.stringify(data.liquidation_buckets || [])}>
               <BarChart
+                key={JSON.stringify(data.liquidation_buckets || [])}
                 data={data.liquidation_buckets || []}
                 layout="vertical"
                 margin={{ top: 10, right: 54, left: 4, bottom: 8 }}
