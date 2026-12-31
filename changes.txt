@@ -150,3 +150,10 @@ CHANGE-LOG RULE
    - Improved revenue bars with clearer category colours, rounded tops, subtle chart hover treatment, and compact footer context.
    - Improved units donut with spaced rounded segments, a dynamic total-units center label, and cleaner legend presentation.
    - All chart values continue to derive from the existing Sales API response and current filters; no data, calculations, backend, API, or database changes.
+
+
+20. Sales ledger transaction workspace refinement
+   - Added a transaction-count indicator and refined Sales Ledger header hierarchy.
+   - Grouped search and store/category filters in a dedicated filter surface with consistent focus states.
+   - Improved table header, row spacing, zebra striping, hover feedback, sticky header, and horizontal overflow handling.
+   - Preserved existing search/filter state, row data, formatting, and margin calculations; no backend/API/database changes.
