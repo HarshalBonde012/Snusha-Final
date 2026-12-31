@@ -201,3 +201,47 @@ tbody tr:hover{background:#fafaff}
 .data-viz-grid .recharts-bar-rectangle path{filter:drop-shadow(0 2px 3px rgba(28,38,65,.13))}
 .data-viz-grid .recharts-tooltip-wrapper .recharts-default-tooltip{border:1px solid #e1e6f0!important;border-radius:11px!important;box-shadow:0 12px 28px rgba(28,38,65,.16)!important}
 @media(max-width:900px){.data-viz-grid{grid-template-columns:1fr}.data-viz-grid>.data-viz-card{padding:14px}}
+
+
+/* SNUSHA complete Data pages — unified premium retail analytics system */
+.data-page{display:flex;flex-direction:column;gap:17px;min-width:0;color:#202638}
+.data-page>.card,.data-page>.grid-2>.card,.data-page>.data-viz-grid>.card{border:1px solid #e4e8f0;border-radius:17px;background:linear-gradient(145deg,#fff 0%,#fcfdff 100%);box-shadow:0 7px 24px rgba(35,46,75,.055);transition:border-color .2s ease,box-shadow .2s ease,transform .2s ease}
+.data-page>.card:hover,.data-page>.grid-2>.card:hover,.data-page>.data-viz-grid>.card:hover{border-color:#d6ddeb;box-shadow:0 13px 30px rgba(35,46,75,.085);transform:translateY(-1px)}
+.data-page .card-header{align-items:flex-start;margin-bottom:15px}
+.data-page .card-title{font-size:14px;letter-spacing:-.3px;color:#202638}
+.data-page .card-sub{font-size:10.75px;color:#7b8496}
+.data-page .data-viz-grid{gap:16px;margin:0}
+.data-page .data-viz-card{min-height:0;padding:17px 19px 13px}
+.data-page .kpi-grid{gap:13px;margin:0 0 2px}
+.data-page .kpi-card{min-height:112px;padding:16px 18px;border:1px solid #e5e9f1;border-radius:15px;background:linear-gradient(145deg,#fff 0%,#fafbff 100%);box-shadow:0 5px 17px rgba(35,46,75,.045)}
+.data-page .kpi-card:after{width:150px;height:150px;right:-75px;top:-90px;background:radial-gradient(circle,rgba(91,92,226,.13),rgba(91,92,226,.02) 68%,transparent 70%)}
+.data-page .kpi-label{color:#727c90;font-size:9px;letter-spacing:.85px}
+.data-page .kpi-value{margin-top:8px;color:#202638;font-size:clamp(19px,1.7vw,26px);letter-spacing:-.8px}
+.data-page .kpi-note{color:#7b8496}
+.data-page .filter-bar{gap:10px;margin:0 0 14px}
+.data-page .input,.data-page .select{min-height:39px;border-color:#e0e5ee;border-radius:10px;background:#fff;color:#333d50;font-size:11.5px;box-shadow:0 2px 5px rgba(35,46,75,.025)}
+.data-page .input:focus,.data-page .select:focus{border-color:#7778df;box-shadow:0 0 0 3px rgba(91,92,226,.11)}
+.data-page .tabs{margin:0 0 0;padding:5px;border-color:#e4e7ef;border-radius:12px;background:#eef1f7}
+.data-page .tab-btn{padding:9px 15px;border-radius:9px;color:#687287;font-size:11px}
+.data-page .tab-btn.active{color:#fff;background:linear-gradient(135deg,#5558d8,#7476e8);box-shadow:0 4px 11px rgba(91,92,226,.22)}
+.data-page .table-wrap{border:1px solid #e5e9f1;border-radius:13px;box-shadow:0 2px 8px rgba(35,46,75,.025)}
+.data-page table{font-size:11px}
+.data-page th{padding:13px 14px;color:#68748a;background:#f4f6fb;border-bottom-color:#e7ebf2;font-size:9px;letter-spacing:.8px}
+.data-page td{padding:12px 14px;color:#414b60;border-bottom-color:#edf0f5}
+.data-page tbody tr:nth-child(even){background:#fbfcfe}
+.data-page tbody tr:hover{background:#f1f5ff}
+.data-page .badge{font-size:9.5px}
+.data-page .product-grid{gap:15px}
+.data-page .product-card{border:1px solid #e5e9f1;border-radius:15px;background:#fff;box-shadow:0 5px 17px rgba(35,46,75,.045);transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease}
+.data-page .product-card:hover{transform:translateY(-4px);border-color:#cdd5ed;box-shadow:0 13px 27px rgba(35,46,75,.10)}
+.data-page .product-img{height:158px;background:linear-gradient(135deg,#f0f2f8,#fafbfe)}
+.data-page .product-body{gap:8px;padding:15px}
+.data-page .product-title{font-size:12px;line-height:1.5;color:#252d40}
+.data-page .recharts-cartesian-grid line{stroke:#e9edf5;stroke-dasharray:3 5}
+.data-page .recharts-text,.data-page .recharts-legend-item-text{fill:#737e92!important;color:#737e92!important}
+.data-page .recharts-tooltip-wrapper .recharts-default-tooltip{border:1px solid #dfe5f0!important;border-radius:11px!important;box-shadow:0 12px 28px rgba(30,43,75,.16)!important}
+.data-page .recharts-pie-sector path{stroke:#fff;stroke-width:2}
+.data-page .recharts-bar-rectangle path{filter:drop-shadow(0 2px 3px rgba(38,50,90,.12))}
+.data-page .tabs+.data-viz-grid{margin-top:0}
+@media(max-width:900px){.data-page .data-viz-grid{grid-template-columns:1fr}.data-page .kpi-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.data-page{gap:12px}.data-page .kpi-grid{grid-template-columns:1fr}.data-page>.card{padding:14px}.data-page .product-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.data-page .product-img{height:115px}}
