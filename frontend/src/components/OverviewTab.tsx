@@ -172,13 +172,14 @@ export function OverviewTab({ data, onNavigate }: { data: any; onNavigate: (tab:
 
       <div className="grid-2">
         <div className="card">
-          <div className="card-header">
+          <div className="card-header overview-section-header">
             <div>
               <h3 className="card-title">Revenue by Store</h3>
-              <p className="card-sub">Normalized from Company/Branch identifiers</p>
+              <p className="card-sub">Store-wise sales performance and margin snapshot</p>
             </div>
+            <span className="overview-section-icon store"><Boxes size={17} /></span>
           </div>
-          <div className="table-wrap">
+          <div className="table-wrap overview-store-table-wrap">
             <table>
               <thead>
                 <tr>
@@ -191,10 +192,10 @@ export function OverviewTab({ data, onNavigate }: { data: any; onNavigate: (tab:
               <tbody>
                 {(data.store_split || []).map((s: any) => (
                   <tr key={s.store}>
-                    <td><strong>{s.store}</strong></td>
-                    <td>{fmtNum(s.units)}</td>
-                    <td>{fmtINR(s.revenue)}</td>
-                    <td><span className="badge badge-indigo">{Number(s.avg_margin || 0).toFixed(1)}%</span></td>
+                    <td><div className="overview-store-name"><span className="overview-store-mark"><Boxes size={14} /></span><strong>{s.store}</strong></div></td>
+                    <td><span className="overview-store-units">{fmtNum(s.units)}</span><span className="overview-cell-caption">units</span></td>
+                    <td><strong className="overview-store-revenue">{fmtINR(s.revenue)}</strong></td>
+                    <td><span className={`overview-margin-pill ${Number(s.avg_margin || 0) < 0 ? 'negative' : 'positive'}`}>{Number(s.avg_margin || 0).toFixed(1)}%</span></td>
                   </tr>
                 ))}
               </tbody>
@@ -202,34 +203,28 @@ export function OverviewTab({ data, onNavigate }: { data: any; onNavigate: (tab:
           </div>
         </div>
 
-        <div className="card">
-          <div className="card-header">
+        <div className="card overview-forecast-card">
+          <div className="card-header overview-section-header">
             <div>
               <h3 className="card-title">Forecast Model &amp; Quick Actions</h3>
               <p className="card-sub">{m.model_type || 'Not trained yet'} · Version {m.model_version || '—'}</p>
             </div>
-            <button className="btn btn-sm btn-primary" onClick={() => onNavigate('forecast')}>View Forecast</button>
+            <button className="btn btn-sm btn-primary overview-forecast-button" onClick={() => onNavigate('forecast')}>View Forecast <ArrowUpRight size={14} /></button>
           </div>
-          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 10 }}>
-            <div style={{ padding: 12, background: '#faf9f6', borderRadius: 8, border: '1px solid #eae8e3' }}>
-              <div style={{ fontSize: 11, color: '#858680', fontWeight: 600 }}>TRANSFERS RECOMMENDED</div>
-              <div style={{ fontSize: 20, fontWeight: 800, marginTop: 4 }}>
-                <ArrowLeftRight size={16} color="#b78acb" style={{ marginRight: 6 }} />
-                {k.transfers_count || 0}
-              </div>
+          <div className="overview-forecast-metrics">
+            <div className="overview-forecast-metric transfers">
+              <span className="overview-forecast-metric-icon"><ArrowLeftRight size={17} /></span>
+              <div><span className="overview-forecast-label">Transfers recommended</span><strong>{k.transfers_count || 0}</strong><small>Inventory movement</small></div>
             </div>
-            <div style={{ padding: 12, background: '#faf9f6', borderRadius: 8, border: '1px solid #eae8e3' }}>
-              <div style={{ fontSize: 11, color: '#858680', fontWeight: 600 }}>SUPPLIER ORDERS</div>
-              <div style={{ fontSize: 20, fontWeight: 800, marginTop: 4 }}>
-                <PackageCheck size={16} color="#3e9b64" style={{ marginRight: 6 }} />
-                {k.orders_count || 0}
-              </div>
+            <div className="overview-forecast-metric orders">
+              <span className="overview-forecast-metric-icon"><PackageCheck size={17} /></span>
+              <div><span className="overview-forecast-label">Supplier orders</span><strong>{k.orders_count || 0}</strong><small>Suggested replenishment</small></div>
             </div>
           </div>
-          <div style={{ marginTop: 12, fontSize: 12.5, color: '#62635e' }}>
-            Anchor date: <strong>{m.forecast_anchor_date || '—'}</strong> · Store-product pairs:{' '}
-            <strong>{m.store_product_pairs || 0}</strong> · Holdout MAE:{' '}
-            <strong>{m.metrics_lightgbm?.mae ?? '—'}</strong>
+          <div className="overview-forecast-meta">
+            <div><span>Anchor date</span><strong>{m.forecast_anchor_date || '—'}</strong></div>
+            <div><span>Store-product pairs</span><strong>{m.store_product_pairs || 0}</strong></div>
+            <div><span>Holdout MAE</span><strong>{m.metrics_lightgbm?.mae ?? '—'}</strong></div>
           </div>
         </div>
       </div>
