@@ -228,3 +228,8 @@ CHANGE-LOG RULE
 
 30. Added a reusable count-up animation for numeric dashboard metrics. Overview, Sales, Inward & Payments, Stock & Valuation, Suppliers, Forecast, and Two-Layer ML summary numbers now animate from 0 to their loaded values. Formatting (INR, thousands separators, and percentages) is retained. No backend, API, ML logic, or database changes.
 31. Improved chart replay on data load by remounting animated Bar/Pie/Area series when their underlying page data changes and explicitly starting the animation at 0ms. Covers Sales, Payments, Inward, Stock, Suppliers, Product Catalogue, Forecast, and Two-Layer forecast charts. No backend/API/database/ML changes.
+
+32. Chart animation replay consistency (frontend)
+- Added data-driven keys to chart containers across Sales, Inward & Payments, Stock & Valuation, Suppliers, Product Catalogue, and Forecast breakdown charts.
+- When a page's dataset loads or changes, the chart container remounts so its existing Recharts bar/donut animation can replay from the start.
+- Existing chart values, calculations, APIs, backend, and database were not changed.
