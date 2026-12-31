@@ -274,3 +274,9 @@ tbody tr:hover{background:#fafaff}
 .data-page-products .product-body>div:last-child{margin-top:5px!important;padding-top:11px!important;border-top:1px solid #edf0f5!important}
 @media(max-width:1050px){.product-analytics-grid{grid-template-columns:1fr}.product-analytics-grid>.product-mix-card,.product-analytics-grid>.product-top-card{min-height:0}}
 @media(max-width:650px){.product-mix-layout{grid-template-columns:1fr}.product-mix-donut{height:190px}.product-category-legend{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));max-height:130px}.product-top-chart{height:220px}.data-page-products .product-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+
+/* Seamless donut segments: no white outlines or separator gaps */
+.data-page .recharts-pie-sector path,
+.data-page .recharts-pie-sector path:hover{stroke:none!important;stroke-width:0!important;outline:0!important}
+.data-page .recharts-pie-sector{filter:none!important}
