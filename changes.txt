@@ -2029,18 +2029,50 @@ tbody tr:hover{background:#FAF5EE!important}
 .data-page input:focus{border-color:#C88F5B!important;box-shadow:0 0 0 3px rgba(200,143,91,.14)!important}
 
 
-64. Removed oversized beige background from Inward search row
-- Made the filter row transparent and removed its container border/shadow/padding; retained a clean warm-white search input with copper focus state.
-- Search behavior unchanged.
+/* Inward payment search row: keep the row transparent, style only the input */
+.data-page .filter-bar{
+  background:transparent!important;
+  border:0!important;
+  box-shadow:none!important;
+  padding:0!important;
+}
+.data-page .filter-bar .input{
+  background:#FFFEFC!important;
+  border:1px solid #E3D5C6!important;
+  color:#342A23!important;
+}
+.data-page .filter-bar .input::placeholder{color:#9A8B7D!important}
+.data-page .filter-bar .input:focus{
+  border-color:#C88F5B!important;
+  box-shadow:0 0 0 3px rgba(200,143,91,.14)!important;
+}
 
 
-65. Fixed Forecast page render failure
-- Added the missing Recharts Cell import used by the Forecast Breakdown bar chart.
-- This fixes the unresolved Cell reference that could prevent the Forecast component from rendering.
-- No forecast calculations, API calls, model behavior or database data changed.
+/* Custom Report Builder: column selection chips and checkbox accents */
+.report-column-chip{
+  display:inline-flex;align-items:center;gap:7px;
+  padding:6px 11px;border:1px solid #E5D8CA;border-radius:999px;
+  background:#FFFEFC;color:#55483D;cursor:pointer;
+  font-size:12px;line-height:1.35;
+  transition:background .18s ease,border-color .18s ease,box-shadow .18s ease,color .18s ease;
+}
+.report-column-chip:hover{
+  border-color:#C88F5B;background:#FAF5EE;color:#342A23;
+}
+.report-column-chip.selected{
+  border-color:#D6B18D;background:#F4EBDD;color:#704A2D;
+  box-shadow:inset 0 0 0 1px rgba(200,143,91,.08);
+}
+.report-column-chip input[type="checkbox"]{
+  width:14px;height:14px;margin:0;accent-color:#A9754C;
+  cursor:pointer;flex:0 0 auto;
+}
+.report-column-chip input[type="checkbox"]:focus-visible{
+  outline:2px solid #C88F5B;outline-offset:2px;
+}
 
 
-66. Unified Custom Report Builder column selection styling
-- Replaced inline legacy grey chip styles with reusable warm cream/copper selected and unselected states.
-- Checkbox accent, hover and keyboard focus now follow the dashboard palette.
-- Report dataset selection, preview, export and column-selection behavior unchanged.
+67. Removed the beige full-width strip from Custom Report Builder controls
+- Scoped the dataset/template/save controls with dedicated classes and removed the generic filter-bar background, border and excess padding only in this section.
+- Kept each control individually styled with warm white surfaces and copper interaction states.
+- No report builder behavior changed.
