@@ -151,6 +151,17 @@ export function ProductsTab() {
 
   useEffect(() => { load(); }, [category, search]);
 
+  const categoryMix = Object.values((data.rows || []).reduce((a: any, r: any) => {
+    const key = r.category || 'Uncategorised';
+    a[key] = a[key] || { category: key, count: 0 };
+    a[key].count += 1;
+    return a;
+  }, {})) as any[];
+  const topProducts = [...(data.rows || [])]
+    .sort((a: any, b: any) => Number(b.total_sold_qty || 0) - Number(a.total_sold_qty || 0))
+    .slice(0, 6);
+  const categoryColors = ["#6258D9", "#16A6B6", "#279B79", "#E5A52F", "#E66B63", "#9560BD", "#7184C7"];
+
   const saveEdit = async () => {
     if (!editing) return;
     await apiPatch(`/products/${encodeURIComponent(editing.product)}`, {
@@ -164,7 +175,19 @@ export function ProductsTab() {
 
   return (
     <div className="data-page data-page-products">
-      <div className="grid-2 data-viz-grid" style={{marginBottom:16}}><div className="card data-viz-card"><div className="card-header"><div><h3 className="card-title">Product Mix by Category</h3><p className="card-sub">Catalogue records only · product count</p></div></div><div style={{height:205}}><ResponsiveContainer><PieChart><Pie data={Object.values((data.rows||[]).reduce((a:any,r:any)=>{const k=r.category||'Uncategorised';a[k]=a[k]||{category:k,count:0};a[k].count+=1;return a;},{}))} dataKey="count" nameKey="category" innerRadius={52} outerRadius={88} paddingAngle={3}><Cell fill="#9B62C8"/><Cell fill="#16A6B6"/><Cell fill="#279B79"/><Cell fill="#E8A838"/><Cell fill="#F06B62"/><Cell fill="#5B5CE2"/></Pie><Tooltip/><Legend/></PieChart></ResponsiveContainer></div></div><div className="card data-viz-card"><div className="card-header"><div><h3 className="card-title">Top Products by Units Sold</h3><p className="card-sub">Sales quantity stored in product catalogue records</p></div></div><div style={{height:205}}><ResponsiveContainer><BarChart data={[...(data.rows||[])].sort((a:any,b:any)=>Number(b.total_sold_qty||0)-Number(a.total_sold_qty||0)).slice(0,6)} layout="vertical" margin={{left:10,right:12}}><CartesianGrid horizontal={false} strokeDasharray="3 6"/><XAxis type="number" hide/><YAxis type="category" dataKey="product" width={105} tick={{fontSize:10}}/><Tooltip/><Bar dataKey="total_sold_qty" name="Units sold" radius={[0,7,7,0]}>{(data.rows||[]).slice().sort((a:any,b:any)=>Number(b.total_sold_qty||0)-Number(a.total_sold_qty||0)).slice(0,6).map((p:any,i:number)=><Cell key={p.product} fill={["#5B5CE2","#16A6B6","#279B79","#E8A838","#F06B62","#9B62C8"][i]}/>)}</Bar></BarChart></ResponsiveContainer></div></div></div>
+      <div className="grid-2 data-viz-grid product-analytics-grid" style={{marginBottom:16}}>
+        <div className="card data-viz-card product-mix-card">
+          <div className="card-header"><div><h3 className="card-title">Product Mix by Category</h3><p className="card-sub">Catalogue records · share of listed products</p></div><span className="analytics-chip">{data.total_rows || data.rows?.length || 0} products</span></div>
+          <div className="product-mix-layout">
+            <div className="product-mix-donut"><ResponsiveContainer><PieChart><Pie data={categoryMix} dataKey="count" nameKey="category" innerRadius={58} outerRadius={91} paddingAngle={3} stroke="#fff" strokeWidth={3}>{categoryMix.map((entry:any,i:number)=><Cell key={entry.category} fill={categoryColors[i % categoryColors.length]}/>)}</Pie><Tooltip formatter={(value:any,name:any)=>[`${value} products`,name]}/></PieChart></ResponsiveContainer><div className="product-mix-center"><strong>{data.total_rows || data.rows?.length || 0}</strong><span>PRODUCTS</span></div></div>
+            <div className="product-category-legend">{categoryMix.map((entry:any,i:number)=><div className="product-category-row" key={entry.category}><span className="product-category-dot" style={{background:categoryColors[i % categoryColors.length]}}/><span className="product-category-name" title={entry.category}>{entry.category}</span><strong>{entry.count}</strong></div>)}</div>
+          </div>
+        </div>
+        <div className="card data-viz-card product-top-card">
+          <div className="card-header"><div><h3 className="card-title">Top Products by Units Sold</h3><p className="card-sub">Best-selling products in the catalogue</p></div><span className="analytics-chip">TOP 6</span></div>
+          <div className="product-top-chart"><ResponsiveContainer><BarChart data={topProducts} layout="vertical" margin={{left:5,right:18,top:2,bottom:2}}><CartesianGrid horizontal={false} stroke="#e9edf5" strokeDasharray="3 5"/><XAxis type="number" tick={{fontSize:10,fill:"#788196"}} axisLine={false} tickLine={false}/><YAxis type="category" dataKey="product" width={142} tick={{fontSize:10,fill:"#4e586d"}} axisLine={false} tickLine={false} tickFormatter={(v:any)=>String(v).length>21?`${String(v).slice(0,19)}…`:v}/><Tooltip formatter={(value:any)=>[`${Number(value||0).toLocaleString("en-IN")} units`,"Sold"]} contentStyle={{borderRadius:10,border:"1px solid #e2e7f0",boxShadow:"0 8px 22px rgba(35,46,75,.12)"}}/><Bar dataKey="total_sold_qty" name="Units sold" radius={[0,7,7,0]}>{topProducts.map((p:any,i:number)=><Cell key={p.product} fill={categoryColors[i % categoryColors.length]}/>)}</Bar></BarChart></ResponsiveContainer></div>
+        </div>
+      </div>
 
       <div className="card" style={{ marginBottom: 16 }}>
         <div className="filter-bar" style={{ marginBottom: 0 }}>
@@ -186,10 +209,7 @@ export function ProductsTab() {
               {p.picture_link ? (
                 <img src={p.picture_link} alt={p.product} onError={(e) => { (e.currentTarget as HTMLImageElement).style.display = 'none'; }} />
               ) : (
-                <div style={{ textAlign: 'center', padding: 12 }}>
-                  <ImageIcon size={28} color="#999a94" />
-                  <div style={{ fontSize: 11, color: '#999a94', marginTop: 4 }}>No picture URL yet</div>
-                </div>
+                <div className="product-image-empty"><span className="product-image-monogram">{String(p.category || p.product || 'P').trim().slice(0,1).toUpperCase()}</span><strong>{p.category || 'Product'}</strong><small>Product image not added</small></div>
               )}
             </div>
             <div className="product-body">
