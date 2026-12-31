@@ -63,3 +63,8 @@ CHANGE-LOG RULE
    - Reduced the chart display height to make the visualizations more compact and balanced with the surrounding data tables.
    - Added dedicated chart-panel styling with a subtle multi-colour top accent, softer layered surfaces, refined spacing, compact axis/legend typography and hover depth.
    - Kept each chart's existing dataset, measures and chart type unchanged; no API, backend, ML or database changes were made.
+
+8. Sidebar navigation cleanup
+   - Removed the AI Assistant item from the left sidebar navigation.
+   - Kept the existing topbar Ask AI shortcut and chat page functionality unchanged.
+   - No backend, API, ML or database changes were made.
