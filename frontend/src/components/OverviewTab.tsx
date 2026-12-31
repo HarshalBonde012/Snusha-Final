@@ -28,18 +28,6 @@ export function OverviewTab({ data, onNavigate }: { data: any; onNavigate: (tab:
 
   return (
     <div className="overview-page">
-      <section className="snusha-welcome">
-        <div className="snusha-welcome-copy">
-          <div className="snusha-welcome-eyebrow"><span /> THE RETAIL INTELLIGENCE WORKSPACE</div>
-          <h1>See the whole picture.<br /><em>Move with clarity.</em></h1>
-          <p>One clear view of performance, inventory and what deserves attention next.</p>
-        </div>
-        <div className="snusha-welcome-side">
-          <div className="snusha-welcome-orbit"><span className="orbit-core" /><i /><b /></div>
-          <div className="snusha-welcome-live"><span /> BUSINESS OVERVIEW</div>
-          <small>SNUSHA · INTELLIGENCE, IN FOCUS</small>
-        </div>
-      </section>
       <div className="kpi-grid overview-kpi-grid">
         <div className="kpi-card overview-kpi revenue-kpi">
           <div className="overview-kpi-top"><span className="kpi-label">Total Sales Revenue</span><span className="overview-kpi-icon"><IndianRupee size={17} /></span></div>
