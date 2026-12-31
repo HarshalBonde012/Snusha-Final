@@ -2082,3 +2082,8 @@ tbody tr:hover{background:#FAF5EE!important}
 - Corrected mobile CSS selectors to target the real nested .sidebar-nav and its .nav-item buttons (the previous direct-child selectors did not match the rendered DOM).
 - Restored a compact vertical navigation with visible section labels, consistent row sizing and a footer below navigation; the Output / Report Builder item is no longer obscured by the footer.
 - Mobile shell stacks the sidebar above the main content. No navigation actions or application data changed.
+
+
+69. Prevented mobile sidebar footer from overlapping Report Builder
+- Hid the non-essential pipeline/version footer on narrow screens so it cannot cover the final Output navigation item.
+- Kept the Report Builder item in the navigation and all desktop footer information unchanged.
