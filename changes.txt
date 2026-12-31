@@ -312,3 +312,6 @@ CHANGE-LOG RULE
 
 
 49. Completed a broader UrbanBite-inspired frontend visual pass for SNUSHA: refined sidebar proportions and navigation states, editorial topbar hierarchy, page spacing, KPI treatments, cards, tabs, form controls, tables, buttons, hover states and responsive behavior. Warm espresso, cream, ivory and copper styling is applied consistently while preserving existing dashboard page structure, chart data/colors, calculations, API calls, ML workflows and database behavior.
+
+
+50. Reverted the recent UrbanBite-inspired warm espresso styling and restored the prior SNUSHA Royal Premium frontend styling. This rollback affects visual CSS only; dashboard functionality, data, APIs, ML workflows, backend and database were not changed.
