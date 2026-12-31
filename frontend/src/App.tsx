@@ -54,7 +54,14 @@ const NAV = [
 ];
 
 export default function App() {
-  const [tab, setTab] = useState('overview');
+  const [tab, setTab] = useState(() => {
+    try {
+      const savedTab = window.localStorage.getItem('snusha-active-tab');
+      return savedTab && NAV.some((item) => item.id === savedTab) ? savedTab : 'overview';
+    } catch {
+      return 'overview';
+    }
+  });
   const [dashboard, setDashboard] = useState<any>(null);
   const [health, setHealth] = useState<any>(null);
   const [uploadMenuOpen, setUploadMenuOpen] = useState(false);
@@ -65,6 +72,14 @@ export default function App() {
   };
 
   useEffect(() => { loadDashboard(); }, []);
+
+  useEffect(() => {
+    try {
+      window.localStorage.setItem('snusha-active-tab', tab);
+    } catch {
+      // Keep navigation working if browser storage is unavailable.
+    }
+  }, [tab]);
 
   const current = NAV.find((n) => n.id === tab) || NAV[0];
   let lastSection = '';
