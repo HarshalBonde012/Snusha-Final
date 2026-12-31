@@ -78,7 +78,7 @@ tr:last-child td{border-bottom:0}
 .badge-green{color:#328453;background:#eaf5ed;border-color:#dceee1}
 .badge-amber{color:#a87827;background:#fbf3e2;border-color:#f1e5c9}
 .badge-red{color:#b94e49;background:#faecea;border-color:#f1ddda}
-.badge-indigo{color:#76509a;background:#f2edf7;border-color:#e8dff0}
+.badge-copper{color:#805b3d;background:#f5ede4;border-color:#e8d8c7}
 .badge-slate{color:#666760;background:#f0f0ed;border-color:#e7e7e2}
 .product-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:14px}
 .product-card{display:flex;flex-direction:column;overflow:hidden;transition:.2s ease}
@@ -396,7 +396,7 @@ td{padding:13px 15px;border-bottom-color:#eff1f5;color:#505c72}
 tbody tr{transition:background .15s ease}
 tbody tr:hover{background:#f7f8ff}
 .badge{padding:4px 9px;font-size:9.25px;letter-spacing:.1px}
-.badge-indigo{color:#5b52b8;background:#f0efff;border-color:#e4e2ff}
+.badge-copper{color:#805b3d;background:#f5ede4;border-color:#e8d8c7}
 .summary-banner{border-color:#ece8fb;background:linear-gradient(110deg,#fff 0%,#f8f7ff 100%);box-shadow:0 5px 17px rgba(55,49,116,.045)}
 .summary-banner strong{color:#655bc3}
 .pipeline-steps{gap:12px}
@@ -748,8 +748,8 @@ table, th, td, .badge, .btn,
 .sales-category-card .card-sub{margin-top:5px;color:#858b9a;font-size:10.5px}
 .sales-chart-eyebrow{color:#9a91b7;font-size:8px;font-weight:850;letter-spacing:1.25px}
 .sales-chart-tag{padding:6px 10px;border:1px solid;border-radius:999px;font-size:8px;font-weight:850;letter-spacing:.7px;white-space:nowrap}
-.sales-chart-tag.purple{color:#7665bd;border-color:#e8e2f6;background:#f8f6fd}
-.sales-chart-tag.teal{color:#378d91;border-color:#dcefee;background:#f3fbfa}
+.sales-chart-tag.copper{color:#805b3d;border-color:#e8d8c7;background:#f5ede4}
+.sales-chart-tag.copper{color:#805b3d;border-color:#e8d8c7;background:#f5ede4}
 .sales-category-chart{height:244px;padding-top:3px}
 .sales-units-chart{height:244px;position:relative}
 .sales-donut-center{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;pointer-events:none}
@@ -759,8 +759,8 @@ table, th, td, .badge, .btn,
 .sales-chart-foot>span{display:flex;align-items:center;gap:7px}
 .sales-chart-foot strong{color:#777d90;font-size:9px;font-weight:750}
 .sales-foot-dot{width:7px;height:7px;border-radius:50%;display:inline-block}
-.purple-dot{background:#7664ca;box-shadow:0 0 0 3px rgba(118,100,202,.11)}
-.teal-dot{background:#299ca0;box-shadow:0 0 0 3px rgba(41,156,160,.11)}
+.copper-dot{background:#A9754C;box-shadow:0 0 0 3px rgba(169,117,76,.12)}
+.copper-dot{background:#A9754C;box-shadow:0 0 0 3px rgba(169,117,76,.12)}
 .sales-category-card .recharts-cartesian-axis-tick-value{font-weight:550}
 .sales-category-card .recharts-legend-item{margin-inline:5px!important}
 @media(max-width:1050px){.sales-category-analytics{grid-template-columns:minmax(0,1fr)}}
@@ -1269,7 +1269,7 @@ td{color:#514755;border-bottom-color:#f1edf1}
 tbody tr:hover{background:#fcf9fc}
 .input,.select,input.input,select.select,textarea.input{border-color:#e7e0e8;background:#fffefd;color:#44394a}
 .input:focus,.select:focus{border-color:#b69cbd;box-shadow:0 0 0 3px rgba(139,112,151,.11)}
-.badge-indigo{color:#654b70;background:#f3edf5;border-color:#e8deeb}
+.badge-copper{color:#805b3d;background:#f5ede4;border-color:#e8d8c7}
 .summary-banner{border-color:#e9e0e8;background:linear-gradient(110deg,#fffefd 0%,#faf5f9 100%)}
 .data-viz-grid>.data-viz-card .card-title{color:#382c40}
 .data-viz-grid>.data-viz-card .card-sub{color:#8b8290}
@@ -1448,7 +1448,7 @@ tbody tr:hover{background:#fbf7f1}
   background:#fffdfa;
 }
 .input:focus,.select:focus{border-color:#c88f5b;box-shadow:0 0 0 3px rgba(200,143,91,.12)}
-.badge-indigo{color:#805b3d;background:#f6eee5;border-color:#ead8c5}
+.badge-copper{color:#805b3d;background:#f5ede4;border-color:#e8d8c7}
 .summary-banner{border-color:#e7d9c9;border-radius:3px;background:#f7f0e8}
 .pipeline-steps .step-card{border:1px solid rgba(48,39,32,.13);border-radius:3px;background:#fffdfa}
 .data-viz-grid>.data-viz-card .card-title{font:600 16px 'Playfair Display',serif;color:#211c19}
@@ -1715,7 +1715,7 @@ td:first-child{color:#332920}
   font-weight:700;
   letter-spacing:.25px;
 }
-.badge-indigo{border-color:#e8d8c7;background:#f5ede4;color:#805b3d}
+.badge-copper{border-color:#e8d8c7;background:#f5ede4;color:#805b3d}
 .badge-green{border-color:#d8e6d9;background:#edf4ec;color:#4d7656}
 .badge-amber{border-color:#eedfc7;background:#faf2e4;color:#946a37}
 .badge-red{border-color:#edd8d1;background:#f8eeeb;color:#9a5948}
@@ -1848,7 +1848,7 @@ body,.app-shell,.main-area,.content{background:#FBF8F3!important;color:#2B241F!i
 th{background:#F4EEE6!important;color:#86694F!important}
 td{color:#51463C!important}
 tbody tr:hover{background:#FAF5EE!important}
-.badge-indigo{background:#F5EDE4!important;color:#805B3D!important;border-color:#E8D8C7!important}
+.badge-copper{background:#F5EDE4!important;color:#805B3D!important;border-color:#E8D8C7!important}
 .badge-slate{background:#F2EFEB!important;color:#766C62!important;border-color:#E4DED7!important}
 
 /* Chart series stay inside the same copper/espresso family.
@@ -1897,13 +1897,13 @@ tbody tr:hover{background:#FAF5EE!important}
 
 
 /* Remove leftover cool-color accents from Sales category chart labels and footers */
-.sales-chart-tag.purple,
-.sales-chart-tag.teal{
+.sales-chart-tag.copper,
+.sales-chart-tag.copper{
   color:#805638!important;
   border-color:#E5D4C2!important;
   background:#F5EBDD!important;
 }
-.purple-dot,.teal-dot{
+.copper-dot,.copper-dot{
   background:#A9754C!important;
   box-shadow:0 0 0 3px rgba(169,117,76,.12)!important;
 }
@@ -1964,7 +1964,7 @@ tbody tr:hover{background:#FAF5EE!important}
 .overview-margin-pill.positive,.badge-green{background:#EEF2E9!important;border-color:#DCE5D4!important;color:#667B59!important}
 .overview-margin-pill.negative,.badge-red{background:#F6ECE7!important;border-color:#EAD8CF!important;color:#98634F!important}
 .badge-amber{background:#F8F0E3!important;border-color:#EBDDCA!important;color:#956B3D!important}
-.badge-indigo{background:#F5EDE4!important;border-color:#E8D8C7!important;color:#805B3D!important}
+.badge-copper{background:#F5EDE4!important;border-color:#E8D8C7!important;color:#805B3D!important}
 .badge-slate{background:#F2EFEB!important;border-color:#E4DED7!important;color:#766C62!important}
 .recharts-cartesian-grid line{stroke:#E9E1D7!important}
 .recharts-cartesian-axis-line,.recharts-cartesian-axis-tick-line{stroke:#D9CEC1!important}
