@@ -298,32 +298,32 @@ CHANGE-LOG RULE
    - No data, calculations, API, ML, backend or database behavior was changed.
 
 
-45. UrbanBite 2.0-inspired royal frontend system
-   - Matched the UrbanBite 2.0 design language: DM Sans body typography, Playfair Display editorial headings, warm cream surfaces, deep espresso navigation and restrained copper-gold accents.
+45. warm editorial-inspired royal frontend system
+   - Matched the warm editorial design language: DM Sans body typography, Playfair Display editorial headings, warm cream surfaces, deep espresso navigation and restrained copper-gold accents.
    - Applied the visual language across the SNUSHA dashboard shell, navigation, topbar, KPI cards, panels, charts, tables, tabs, buttons and form controls.
-   - Adapted the visual style for a data dashboard; did not add the UrbanBite marketing hero or alter SNUSHA page structure, data, calculations, APIs, ML, backend or database behavior.
+   - Adapted the visual style for a data dashboard; did not add the warm editorial marketing hero or alter SNUSHA page structure, data, calculations, APIs, ML, backend or database behavior.
 
 46. Restored the original SNUSHA Royal Minimal visual theme (deep royal plum sidebar, warm ivory workspace, champagne-gold accents, and clean white cards). No application logic, data, APIs, ML, or database changes.
 
 47. Applied the SNUSHA Royal Premium visual system consistently across the full frontend: navigation, topbar, cards, KPI panels, filters, custom dropdowns, tables, badges, charts, pipeline steps, chat, and product sections. Visual-only styling; no data, business logic, API, ML, or database changes.
 
 
-48. Replaced the purple/royal-plum styling with the requested UrbanBite-inspired warm visual direction: espresso-brown navigation, warm cream workspace, ivory cards, copper accents, and DM Sans + Playfair Display typography. SNUSHA structure, charts, data, calculations, APIs, ML workflows and database behavior remain unchanged; visual styling only.
+48. Replaced the purple/royal-plum styling with the requested warm editorial-inspired warm visual direction: espresso-brown navigation, warm cream workspace, ivory cards, copper accents, and DM Sans + Playfair Display typography. SNUSHA structure, charts, data, calculations, APIs, ML workflows and database behavior remain unchanged; visual styling only.
 
 
-49. Completed a broader UrbanBite-inspired frontend visual pass for SNUSHA: refined sidebar proportions and navigation states, editorial topbar hierarchy, page spacing, KPI treatments, cards, tabs, form controls, tables, buttons, hover states and responsive behavior. Warm espresso, cream, ivory and copper styling is applied consistently while preserving existing dashboard page structure, chart data/colors, calculations, API calls, ML workflows and database behavior.
+49. Completed a broader warm editorial-inspired frontend visual pass for SNUSHA: refined sidebar proportions and navigation states, editorial topbar hierarchy, page spacing, KPI treatments, cards, tabs, form controls, tables, buttons, hover states and responsive behavior. Warm espresso, cream, ivory and copper styling is applied consistently while preserving existing dashboard page structure, chart data/colors, calculations, API calls, ML workflows and database behavior.
 
 
-50. Reverted the recent UrbanBite-inspired warm espresso styling and restored the prior SNUSHA Royal Premium frontend styling. This rollback affects visual CSS only; dashboard functionality, data, APIs, ML workflows, backend and database were not changed.
+50. Reverted the recent warm editorial-inspired warm espresso styling and restored the prior SNUSHA Royal Premium frontend styling. This rollback affects visual CSS only; dashboard functionality, data, APIs, ML workflows, backend and database were not changed.
 
 
 51. Restored the earlier Royal Minimal frontend styling after stepping back one more visual revision. This is a CSS-only rollback; dashboard functionality, data, APIs, ML workflows, backend and database remain unchanged.
 
 
-52. Restored the exact UrbanBite 2.0-inspired SNUSHA visual styling from commit 62f8c51f: Deep Espresso (#211C19), Warm Cream (#FBF8F3), Copper Gold (#C88F5B), Soft Beige (#F4EEE6), Playfair Display headings and DM Sans body. This restores the visual CSS only; SNUSHA dashboard structure and functionality remain unchanged.
+52. Restored the exact warm editorial-inspired SNUSHA visual styling from commit 62f8c51f: Deep Espresso (#211C19), Warm Cream (#FBF8F3), Copper Gold (#C88F5B), Soft Beige (#F4EEE6), Playfair Display headings and DM Sans body. This restores the visual CSS only; SNUSHA dashboard structure and functionality remain unchanged.
 
 
-53. Extended the UrbanBite 2.0 design system across the complete SNUSHA frontend at both macro and micro levels: typography, number treatments, KPI cards, panels, navigation, buttons, tabs, filters, native and custom dropdowns, inputs, tables, badges, chart frames/axes/grid/legends/tooltips/donut labels, product cards, pipeline, chat, alerts, scrollbars and responsive details. Preserved chart series/data semantics, calculations, navigation, APIs, ML workflows, backend and database behavior.
+53. Extended the warm editorial design system across the complete SNUSHA frontend at both macro and micro levels: typography, number treatments, KPI cards, panels, navigation, buttons, tabs, filters, native and custom dropdowns, inputs, tables, badges, chart frames/axes/grid/legends/tooltips/donut labels, product cards, pipeline, chat, alerts, scrollbars and responsive details. Preserved chart series/data semantics, calculations, navigation, APIs, ML workflows, backend and database behavior.
 
 
-54. Enforced a single permanent UrbanBite 2.0 theme across the SNUSHA frontend: fixed light color scheme, espresso sidebar, warm cream canvas, ivory surfaces, copper controls and chart series, warm tonal donut segments, matching KPI typography, inputs, dropdowns, tables and status treatments. No alternate dark/light theme is exposed. Dashboard behavior, data, calculations, APIs, ML workflows, backend and database remain unchanged.
+54. Enforced a single permanent warm editorial theme across the SNUSHA frontend: fixed light color scheme, espresso sidebar, warm cream canvas, ivory surfaces, copper controls and chart series, warm tonal donut segments, matching KPI typography, inputs, dropdowns, tables and status treatments. No alternate dark/light theme is exposed. Dashboard behavior, data, calculations, APIs, ML workflows, backend and database remain unchanged.
