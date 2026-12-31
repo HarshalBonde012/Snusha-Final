@@ -2070,3 +2070,35 @@ tbody tr:hover{background:#FAF5EE!important}
 .report-column-chip input[type="checkbox"]:focus-visible{
   outline:2px solid #C88F5B;outline-offset:2px;
 }
+
+
+/* Custom Report Builder controls: remove the full-width beige filter strip */
+.custom-report-builder .report-builder-controls{
+  display:flex!important;
+  align-items:center!important;
+  justify-content:flex-start!important;
+  flex-wrap:wrap!important;
+  gap:10px!important;
+  width:100%!important;
+  padding:0!important;
+  margin:0 0 14px!important;
+  background:transparent!important;
+  border:0!important;
+  border-radius:0!important;
+  box-shadow:none!important;
+}
+.custom-report-builder .report-builder-controls .premium-select,
+.custom-report-builder .report-builder-controls .input{
+  flex:0 1 auto!important;
+}
+.custom-report-builder .report-builder-controls .premium-select-trigger,
+.custom-report-builder .report-builder-controls .input{
+  background:#FFFEFC!important;
+  border:1px solid #E3D5C6!important;
+  color:#342A23!important;
+}
+.custom-report-builder .report-builder-controls .premium-select-trigger:hover,
+.custom-report-builder .report-builder-controls .input:focus{
+  border-color:#C88F5B!important;
+  box-shadow:0 0 0 3px rgba(200,143,91,.12)!important;
+}
