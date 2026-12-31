@@ -306,3 +306,6 @@ CHANGE-LOG RULE
 46. Restored the original SNUSHA Royal Minimal visual theme (deep royal plum sidebar, warm ivory workspace, champagne-gold accents, and clean white cards). No application logic, data, APIs, ML, or database changes.
 
 47. Applied the SNUSHA Royal Premium visual system consistently across the full frontend: navigation, topbar, cards, KPI panels, filters, custom dropdowns, tables, badges, charts, pipeline steps, chat, and product sections. Visual-only styling; no data, business logic, API, ML, or database changes.
+
+
+48. Replaced the purple/royal-plum styling with the requested UrbanBite-inspired warm visual direction: espresso-brown navigation, warm cream workspace, ivory cards, copper accents, and DM Sans + Playfair Display typography. SNUSHA structure, charts, data, calculations, APIs, ML workflows and database behavior remain unchanged; visual styling only.
