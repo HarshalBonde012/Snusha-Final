@@ -163,3 +163,10 @@ CHANGE-LOG RULE
    - Unified native select/dropdown styling across dashboard filters and forms with custom chevron, refined surfaces, rounded borders, typography, hover and focus states.
    - Improved selected-option treatment where supported by the browser and added responsive sizing.
    - Preserved all option values, selection state, filtering behavior, and existing handlers; no backend/API/database changes.
+
+
+22. Custom premium dropdown system
+   - Added a reusable accessible custom dropdown component with animated menu, selected-state checkmark, custom hover/focus styling, outside-click and Escape handling.
+   - Added in-menu search for dropdowns with more than seven options.
+   - Replaced native selects across Data, Forecast, Reports, Suppliers/Products, and Two-Layer ML components while preserving existing values and onChange handlers.
+   - No backend, API, database, or business-logic changes.
