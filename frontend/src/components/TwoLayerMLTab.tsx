@@ -455,9 +455,9 @@ export function TwoLayerMLTab({ initialTab = 'models' }: { initialTab?: 'models'
                   <YAxis fontSize={11} />
                   <Tooltip />
                   <Legend />
-                  <Bar dataKey="lower_qty" name="Lower Bound (Units)" fill="#aebfd0"  isAnimationActive={true} animationBegin={0} animationDuration={900} animationEasing="ease-out" />
-                  <Bar dataKey="forecast_qty" name="Forecast (Units)" fill="#9459c4"  isAnimationActive={true} animationBegin={0} animationDuration={900} animationEasing="ease-out" />
-                  <Bar dataKey="upper_qty" name="Upper Bound (Units)" fill="#d18bd0"  isAnimationActive={true} animationBegin={0} animationDuration={900} animationEasing="ease-out" />
+                  <Bar dataKey="lower_qty" name="Lower Bound (Units)" fill="#aebfd0"  isAnimationActive={true} animationBegin={0} animationDuration={1400} animationEasing="ease-out" />
+                  <Bar dataKey="forecast_qty" name="Forecast (Units)" fill="#9459c4"  isAnimationActive={true} animationBegin={0} animationDuration={1400} animationEasing="ease-out" />
+                  <Bar dataKey="upper_qty" name="Upper Bound (Units)" fill="#d18bd0"  isAnimationActive={true} animationBegin={0} animationDuration={1400} animationEasing="ease-out" />
                 </BarChart>
               </ResponsiveContainer>
             </div>
