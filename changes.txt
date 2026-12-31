@@ -36,6 +36,16 @@ FRONTEND CHANGES
    - Removed the combined Tally/ERP guidance card from the standard Uploads screen.
    - Reused the existing Two-Layer upload endpoints; no new API or database changes were made.
 
+6. Data-section visual analytics
+   - Added page-specific charts to Sales, Inward & Payments, Stock & Valuation, Product Catalogue and Suppliers.
+   - Sales charts show category revenue and units mix from sales records.
+   - Inward & Payments charts show payment status, overdue/due amounts and inward cost by store.
+   - Stock charts show store valuation and stock ageing distribution.
+   - Product Catalogue charts show category mix and top products by units sold.
+   - Supplier charts show recommendation mix and supplier score bands.
+   - Each visualization uses only the corresponding page dataset; no cross-section data was mixed.
+   - Existing API endpoints and calculations were retained; no backend or database changes were made.
+
 BACKEND / DATABASE
 ------------------
 - No backend changes recorded in the work above.
