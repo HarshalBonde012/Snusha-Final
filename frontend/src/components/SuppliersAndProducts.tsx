@@ -66,12 +66,12 @@ export function SuppliersTab() {
         </div>
         <div className="filter-bar">
           <input className="input" placeholder="Search supplier or city..." value={search} onChange={(e) => setSearch(e.target.value)} />
-          <select className="select" value={rec} onChange={(e) => setRec(e.target.value)}>
+          <PremiumSelect className="select" value={rec} onChange={(e) => setRec(e.target.value)}>
             <option value="">All Recommendations</option>
             <option value="Continue">Continue</option>
             <option value="Review">Review</option>
             <option value="Stop">Stop</option>
-          </select>
+          </PremiumSelect>
         </div>
         <div className="table-wrap">
           <table>
@@ -192,10 +192,10 @@ export function ProductsTab() {
       <div className="card" style={{ marginBottom: 16 }}>
         <div className="filter-bar" style={{ marginBottom: 0 }}>
           <input className="input" placeholder="Search product, supplier, city, theme..." value={search} onChange={(e) => setSearch(e.target.value)} style={{ minWidth: 260 }} />
-          <select className="select" value={category} onChange={(e) => setCategory(e.target.value)}>
+          <PremiumSelect className="select" value={category} onChange={(e) => setCategory(e.target.value)}>
             <option value="">All Categories</option>
             {(data.categories || []).map((c: string) => <option key={c} value={c}>{c}</option>)}
-          </select>
+          </PremiumSelect>
           <span style={{ fontSize: 12.5, color: '#858680', marginLeft: 'auto' }}>
             {data.total_rows || 0} products tagged with supplier name, city &amp; picture link
           </span>
