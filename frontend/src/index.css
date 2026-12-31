@@ -902,3 +902,16 @@ select option:checked{background:#eeeafb;color:#5e50ad;font-weight:750}
 .premium-select.select.is-open .premium-select-trigger{border-color:#9182d0;box-shadow:0 0 0 3px rgba(117,99,194,.12),0 6px 16px rgba(88,73,157,.08)}
 .premium-select.select .premium-select-menu{z-index:100;right:auto;min-width:100%;width:max-content}
 @media(max-width:760px){.premium-select.select{min-width:0}.premium-select.select .premium-select-trigger{min-height:40px;padding-inline:11px}}
+
+
+/* Top 10 products chart — aligned category labels and consistent bar rhythm */
+.product-top-card{min-width:0;overflow:hidden}
+.product-top-card .card-header{align-items:center;gap:12px}
+.product-top-card .card-title{letter-spacing:-.35px}
+.product-top-card .analytics-chip{flex:none;white-space:nowrap}
+.product-top-chart{height:370px;min-width:0;width:100%;padding:7px 2px 2px}
+.product-top-chart .recharts-wrapper,.product-top-chart .recharts-surface{overflow:visible}
+.product-top-chart .recharts-cartesian-axis-tick text{font-variant-numeric:tabular-nums}
+.product-top-chart .recharts-tooltip-wrapper{z-index:5}
+@media(max-width:1050px){.product-top-chart{height:370px}}
+@media(max-width:650px){.product-top-chart{height:355px;padding:4px 0}.product-top-card .card-header{align-items:flex-start}}
