@@ -98,3 +98,5 @@ CHANGE-LOG RULE
    - Existing catalogue data, API calls and product values remain unchanged.
 
 13. Removed visible white outlines and gaps from Product Catalogue donut segments; applied seamless segment rendering across Data-page pie charts.
+
+14. Removed padding gaps and stroke outlines from all Data-page donut charts, including Sales and Inward & Payments.
