@@ -624,3 +624,36 @@ table, th, td, .badge, .btn,
  .overview-forecast-meta{grid-template-columns:1fr;gap:9px}
  .overview-forecast-meta>div+div{border-left:0;border-top:1px solid #e6e7ee;padding:9px 5px 0}
 }
+
+
+/* Executive topbar refinement */
+.topbar{
+  min-height:88px;padding:14px 30px 15px;
+  background:rgba(255,255,255,.94);
+  border-bottom:1px solid #e7e8ef;
+  box-shadow:0 5px 20px rgba(37,43,66,.035)
+}
+.topbar-title{display:flex;flex-direction:column;align-items:flex-start;gap:3px}
+.topbar-eyebrow{display:flex;align-items:center;gap:7px;margin-bottom:1px;color:#9296a5;font-size:8px;font-weight:800;letter-spacing:1.35px}
+.topbar-eyebrow>span:not(.topbar-eyebrow-mark){color:#c2c5d0}
+.topbar-eyebrow-mark{width:7px;height:7px;border-radius:2px;transform:rotate(45deg);background:linear-gradient(135deg,#a78bdb,#6654bd);box-shadow:0 1px 5px rgba(112,87,190,.3)}
+.topbar-title h2{font-size:23px;line-height:1.2;letter-spacing:-.8px;font-weight:800}
+.topbar-title p{margin-top:3px;max-width:700px;font-size:11.5px;line-height:1.5;color:#85899a}
+.topbar-actions{gap:9px}
+.topbar-health{padding:6px 11px;font-size:9.5px;letter-spacing:.1px;box-shadow:0 2px 7px rgba(47,128,87,.045)}
+.topbar-export-group{display:flex;align-items:center;gap:7px;padding-left:9px;border-left:1px solid #ececf2}
+.topbar-export-btn{min-height:36px;padding-inline:12px;border-radius:10px;background:linear-gradient(180deg,#fff,#fafaff)}
+.topbar-ai-btn{min-height:38px;padding-inline:15px;border:1px solid #6654bd;border-radius:11px;background:linear-gradient(135deg,#7969d5 0%,#5746b6 100%);box-shadow:0 7px 16px rgba(91,74,184,.2)}
+.topbar-ai-btn:hover:not(:disabled){background:linear-gradient(135deg,#8878e1 0%,#6250c3 100%);box-shadow:0 9px 20px rgba(91,74,184,.25);transform:translateY(-1px)}
+.topbar-actions>div>button.btn{min-height:36px}
+@media(max-width:900px){
+ .topbar{min-height:0;padding:14px 19px}
+ .topbar-title h2{font-size:21px}
+ .topbar-actions{max-width:100%;gap:7px}
+}
+@media(max-width:620px){
+ .topbar-export-group{padding-left:0;border-left:0}
+ .topbar-eyebrow{font-size:7px;letter-spacing:1.1px}
+ .topbar-title p{font-size:10.5px}
+ .topbar-actions{width:100%}
+}
