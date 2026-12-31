@@ -15,7 +15,7 @@ import {
 import { Sparkles, TrendingUp, AlertTriangle, ArrowLeftRight, PackageCheck } from 'lucide-react';
 import { fmtINR, fmtNum } from '../api';
 
-const COLORS = ['#7aa7ff', '#aa8bff', '#67d9ed', '#68d6b0', '#f2c879', '#ff8f9b'];
+const COLORS = ['#9662b8', '#b78acb', '#4c91b8', '#3e9b64', '#c58a2b', '#c95e59'];
 
 export function OverviewTab({ data, onNavigate }: { data: any; onNavigate: (tab: string) => void }) {
   if (!data) return <div className="empty-state">Loading dashboard analytics...</div>;
@@ -26,7 +26,7 @@ export function OverviewTab({ data, onNavigate }: { data: any; onNavigate: (tab:
     <div>
       {data.executive_summary && (
         <div className="summary-banner">
-          <Sparkles size={20} color="#aa8bff" style={{ flexShrink: 0, marginTop: 2 }} />
+          <Sparkles size={20} color="#b78acb" style={{ flexShrink: 0, marginTop: 2 }} />
           <div>
             <strong>Executive Summary (Backend-Verified Figures)</strong>
             <p>{data.executive_summary}</p>
@@ -57,7 +57,7 @@ export function OverviewTab({ data, onNavigate }: { data: any; onNavigate: (tab:
         </div>
         <div className="kpi-card" style={{ cursor: 'pointer' }} onClick={() => onNavigate('actions')}>
           <div className="kpi-label">Aged &gt;12m (Approval Req.)</div>
-          <div className="kpi-value" style={{ color: k.aged_over_12m > 0 ? '#ff8f9b' : '#68d6b0' }}>
+          <div className="kpi-value" style={{ color: k.aged_over_12m > 0 ? '#c95e59' : '#3e9b64' }}>
             {k.aged_over_12m || 0}
           </div>
           <div className="kpi-note">
@@ -69,9 +69,9 @@ export function OverviewTab({ data, onNavigate }: { data: any; onNavigate: (tab:
           <div className="kpi-label">Suppliers Rated</div>
           <div className="kpi-value">{(k.suppliers_continue || 0) + (k.suppliers_review || 0) + (k.suppliers_stop || 0)}</div>
           <div className="kpi-note">
-            <span style={{ color: '#68d6b0', fontWeight: 600 }}>{k.suppliers_continue} Continue</span> ·{' '}
-            <span style={{ color: '#f2c879', fontWeight: 600 }}>{k.suppliers_review} Review</span> ·{' '}
-            <span style={{ color: '#ff8f9b', fontWeight: 600 }}>{k.suppliers_stop} Stop</span>
+            <span style={{ color: '#3e9b64', fontWeight: 600 }}>{k.suppliers_continue} Continue</span> ·{' '}
+            <span style={{ color: '#c58a2b', fontWeight: 600 }}>{k.suppliers_review} Review</span> ·{' '}
+            <span style={{ color: '#c95e59', fontWeight: 600 }}>{k.suppliers_stop} Stop</span>
           </div>
         </div>
       </div>
@@ -83,7 +83,7 @@ export function OverviewTab({ data, onNavigate }: { data: any; onNavigate: (tab:
               <h3 className="card-title">Monthly Revenue &amp; Gross Profit</h3>
               <p className="card-sub">Merchandise sales excluding freight &amp; charges</p>
             </div>
-            <TrendingUp size={18} color="#aa8bff" />
+            <TrendingUp size={18} color="#b78acb" />
           </div>
           <div style={{ width: '100%', height: 280 }}>
             <ResponsiveContainer>
@@ -93,8 +93,8 @@ export function OverviewTab({ data, onNavigate }: { data: any; onNavigate: (tab:
                 <YAxis fontSize={11} tickFormatter={(v) => `₹${(v / 100000).toFixed(0)}L`} />
                 <Tooltip formatter={(v: any) => fmtINR(v)} />
                 <Legend />
-                <Line type="monotone" dataKey="revenue" name="Revenue" stroke="#7aa7ff" strokeWidth={2.5} dot={false} />
-                <Line type="monotone" dataKey="gross_profit" name="Gross Profit" stroke="#68d6b0" strokeWidth={2} dot={false} />
+                <Line type="monotone" dataKey="revenue" name="Revenue" stroke="#9662b8" strokeWidth={2.5} dot={false} />
+                <Line type="monotone" dataKey="gross_profit" name="Gross Profit" stroke="#3e9b64" strokeWidth={2} dot={false} />
               </LineChart>
             </ResponsiveContainer>
           </div>
@@ -170,14 +170,14 @@ export function OverviewTab({ data, onNavigate }: { data: any; onNavigate: (tab:
             <div style={{ padding: 12, background: 'rgba(13,21,42,.72)', borderRadius: 8, border: '1px solid rgba(167,184,255,.14)' }}>
               <div style={{ fontSize: 11, color: '#929dbb', fontWeight: 600 }}>TRANSFERS RECOMMENDED</div>
               <div style={{ fontSize: 20, fontWeight: 800, marginTop: 4 }}>
-                <ArrowLeftRight size={16} color="#aa8bff" style={{ marginRight: 6 }} />
+                <ArrowLeftRight size={16} color="#b78acb" style={{ marginRight: 6 }} />
                 {k.transfers_count || 0}
               </div>
             </div>
             <div style={{ padding: 12, background: 'rgba(13,21,42,.72)', borderRadius: 8, border: '1px solid rgba(167,184,255,.14)' }}>
               <div style={{ fontSize: 11, color: '#929dbb', fontWeight: 600 }}>SUPPLIER ORDERS</div>
               <div style={{ fontSize: 20, fontWeight: 800, marginTop: 4 }}>
-                <PackageCheck size={16} color="#68d6b0" style={{ marginRight: 6 }} />
+                <PackageCheck size={16} color="#3e9b64" style={{ marginRight: 6 }} />
                 {k.orders_count || 0}
               </div>
             </div>
