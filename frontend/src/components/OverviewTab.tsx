@@ -93,7 +93,7 @@ export function OverviewTab({ data, onNavigate }: { data: any; onNavigate: (tab:
                 </defs>
                 <CartesianGrid vertical={false} strokeDasharray="2 7" stroke="#efedf0" />
                 <XAxis dataKey="month" fontSize={10.5} tickLine={false} axisLine={false} tick={{ fill: "#99949d" }} tickMargin={10} />
-                <YAxis width={54} fontSize={10.5} tickLine={false} axisLine={false} tick={{ fill: "#99949d" }} tickFormatter={(v) => `₹${(v / 100000).toFixed(0)}L`} />
+                <YAxis width={62} fontSize={10.5} tickLine={false} axisLine={false} tick={{ fill: "#99949d" }} tickMargin={8} tickFormatter={(v) => v >= 10000000 ? `₹${(v / 10000000).toFixed(v % 10000000 === 0 ? 0 : 1)}Cr` : `₹${(v / 100000).toFixed(0)}L`} />
                 <Tooltip
                   formatter={(v: any, name: any) => [fmtINR(v), name]}
                   contentStyle={{ borderRadius: 14, border: "1px solid #eee9f1", background: "rgba(255,255,255,.97)", boxShadow: "0 10px 28px rgba(66,52,74,.08)", fontSize: 12, padding: "10px 13px" }}
