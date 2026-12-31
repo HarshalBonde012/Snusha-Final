@@ -453,9 +453,9 @@ export function TwoLayerMLTab({ initialTab = 'models' }: { initialTab?: 'models'
                   <YAxis fontSize={11} />
                   <Tooltip />
                   <Legend />
-                  <Bar dataKey="lower_qty" name="Lower Bound (Units)" fill="#d8d6d0" />
-                  <Bar dataKey="forecast_qty" name="Forecast (Units)" fill="#9662b8" />
-                  <Bar dataKey="upper_qty" name="Upper Bound (Units)" fill="#b78acb" />
+                  <Bar dataKey="lower_qty" name="Lower Bound (Units)" fill="#aebfd0" />
+                  <Bar dataKey="forecast_qty" name="Forecast (Units)" fill="#9459c4" />
+                  <Bar dataKey="upper_qty" name="Upper Bound (Units)" fill="#d18bd0" />
                 </BarChart>
               </ResponsiveContainer>
             </div>
