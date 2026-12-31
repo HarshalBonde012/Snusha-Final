@@ -362,3 +362,8 @@ CHANGE-LOG RULE
 - Replaced remaining legacy chart and component accents with the warm espresso, cream, copper and beige palette; retained muted semantic status colors for positive, warning and negative states.
 - Added a final shared CSS normalization layer for chart axes, tooltips, tags, badges, filters and dashboard micro-details.
 - No backend, API, ML calculations, database schema or database contents changed.
+
+
+61. Removed final dormant legacy color declarations from shared CSS
+- Replaced leftover purple/green forecast icon rules and lavender dropdown hover/focus rules at their original definitions, not only in the final override layer.
+- Unified custom dropdown interaction states with copper gold.
