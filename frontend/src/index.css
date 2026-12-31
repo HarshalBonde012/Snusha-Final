@@ -1705,3 +1705,56 @@ html,body,#root,.app-shell,.main-area,.content{background:#f5efe6;color:#30231c;
 .summary-banner{border-color:#e8d8c8;background:linear-gradient(110deg,#fffcf7 0%,#f8eee3 100%)}.summary-banner strong{color:#a3653d}.summary-banner p{color:#655448}.pipeline-steps .step-card{border-color:#e8ddd0;background:#fffcf7}.chat-messages{background:#f5efe6;border-color:#e8ddd0}.msg-user{background:#493023;color:#fff9f1}.msg-bot{background:#fffcf7;border-color:#e8ddd0;color:#443126}.chip{border-color:#ead8c5;background:#f7ede3;color:#765137}.product-title{color:#2b1d16;font-family:'Playfair Display',serif}.product-category-track{background:#eee3d7}.product-category-row-main{color:#554033}
 .recharts-cartesian-grid line{stroke:#e9dfd4}.recharts-text,.recharts-legend-item-text{fill:#89796d!important;color:#89796d!important}.recharts-tooltip-wrapper .recharts-default-tooltip{border:1px solid #e5d8ca!important;border-radius:10px!important;background:#fffcf7!important;box-shadow:0 8px 24px rgba(43,29,22,.14)!important}a{color:#9a6039}a:hover{color:#704326}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid #c58b60;outline-offset:2px}
 @media(max-width:760px){.sidebar{background:linear-gradient(180deg,#2b1d16 0%,#21160f 100%)}.nav-item{color:#e0d2c5}.nav-item.active{color:#fff9f1}.topbar-title h2{font-size:22px}}
+
+
+/* Full-page finish: warm editorial retail dashboard */
+:root{--espresso:#2b1d16;--espresso-2:#493023;--copper:#b8794a;--copper-light:#d5a477;--paper:#f5efe6;--ivory:#fffcf7;--line:#e8ddd0}
+.app-shell{min-height:100vh;background:var(--paper)}
+.sidebar{width:252px;min-width:252px;padding:24px 16px 18px}
+.brand{padding:3px 10px 24px;margin-bottom:20px;gap:12px}
+.brand-badge{width:38px;height:38px;display:grid;place-items:center;font-size:21px;box-shadow:0 5px 14px rgba(0,0,0,.2)}
+.brand h1{letter-spacing:1.5px;font-size:18px}
+.brand span{font-size:9px;letter-spacing:1.55px}
+.sidebar-nav{gap:4px}
+.nav-section{margin:18px 10px 8px;font-size:9px;font-weight:800;letter-spacing:1.8px;text-transform:uppercase}
+.nav-item{min-height:42px;padding:0 12px;gap:11px;font-size:11.5px;letter-spacing:.1px;transition:background .22s ease,color .22s ease,transform .22s ease,border-color .22s ease}
+.nav-item:hover{transform:translateX(2px)}
+.nav-item.active{font-weight:700}
+.sidebar-footer{padding:15px 9px 2px;margin-top:18px;font-size:10px}
+.topbar{min-height:112px;padding:22px 34px;display:flex;align-items:center;gap:24px}
+.topbar-title{min-width:0}
+.topbar-eyebrow{font-size:9px;font-weight:800;letter-spacing:1.8px}
+.topbar-title h2{margin:7px 0 4px;font-size:27px;letter-spacing:-.55px}
+.topbar-title p{max-width:720px;font-size:11px;line-height:1.55}
+.topbar-actions{gap:9px}
+.topbar-actions .btn{min-height:36px;padding-inline:12px}
+.topbar-health{background:#f4eee5;border-color:#e9d9c8;color:#806044}
+.content{padding:30px 36px 56px;max-width:1900px}
+.card,.data-viz-card,.product-card,.step-card,.table-wrap,.summary-banner{transition:box-shadow .24s ease,border-color .24s ease,transform .24s ease}
+.card-header{align-items:flex-start}
+.card-title{letter-spacing:-.2px}
+.card-sub{line-height:1.55}
+.kpi-card{position:relative;overflow:hidden}
+.kpi-card:before{content:"";position:absolute;inset:0 auto 0 0;width:3px;background:linear-gradient(180deg,#d5a477,#a9663d);opacity:.9}
+.kpi-value{letter-spacing:-.6px}
+.btn{min-height:34px;transition:all .2s ease}
+.btn-primary{background:linear-gradient(135deg,#533827,#2b1d16)}
+.btn-primary:hover:not(:disabled){transform:translateY(-1px);box-shadow:0 8px 18px rgba(43,29,22,.2)}
+.tabs{padding:4px;gap:4px}
+.tab-btn{padding:8px 13px;transition:all .2s ease}
+.tab-btn.active{background:linear-gradient(135deg,#533827,#2b1d16)}
+.filter-bar{align-items:center}
+input,select,textarea,.premium-select-trigger{transition:border-color .2s ease,box-shadow .2s ease,background .2s ease}
+.table-wrap{overflow:hidden}
+table{border-collapse:separate;border-spacing:0}
+th{font-weight:800;text-transform:uppercase}
+td,th{padding:12px 14px}
+tbody tr{transition:background .16s ease}
+.summary-banner{padding:18px 20px}
+.product-card:hover,.data-viz-card:hover{transform:translateY(-2px)}
+/* Keep status colors meaningful, but remove the old purple UI accent */
+.badge-indigo{color:#805334!important;background:#f5e9dc!important;border-color:#ead8c5!important}
+.chip{color:#765137!important;background:#f7ede3!important;border-color:#ead8c5!important}
+a:not([class]){color:#9a6039}
+@media(max-width:1180px){.sidebar{width:226px;min-width:226px}.topbar{padding-inline:24px}.content{padding:24px}}
+@media(max-width:760px){.sidebar{padding:14px 12px}.brand{padding:0 8px 14px;margin-bottom:10px}.sidebar-nav{gap:2px}.nav-section{margin:11px 8px 5px}.nav-item{min-height:37px}.topbar{min-height:auto;align-items:flex-start;gap:12px}.topbar-title h2{font-size:23px}.topbar-actions{flex-wrap:wrap}.content{padding:18px 14px 36px}}
