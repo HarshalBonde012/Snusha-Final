@@ -70,7 +70,7 @@ export function PipelineTab({ onPipelineComplete }: { onPipelineComplete: () => 
               {s.done && <CheckCircle2 size={14} />}
             </div>
             <div style={{ fontWeight: 700, fontSize: 13.5, marginTop: 4 }}>{s.title}</div>
-            <div style={{ fontSize: 12, color: '#64748b', marginTop: 2 }}>{s.detail}</div>
+            <div style={{ fontSize: 12, color: '#858680', marginTop: 2 }}>{s.detail}</div>
           </div>
         ))}
       </div>
@@ -82,7 +82,7 @@ export function PipelineTab({ onPipelineComplete }: { onPipelineComplete: () => 
               <h3 className="card-title">Upload Excel File</h3>
               <p className="card-sub">Supports Sales, Inward, Stock, Product, Supplier &amp; Returns</p>
             </div>
-            <UploadCloud size={18} color="#4f46e5" />
+            <UploadCloud size={18} color="#9662b8" />
           </div>
           <div className="filter-bar">
             <select className="select" value={uploadType} onChange={(e) => setUploadType(e.target.value)}>
@@ -98,7 +98,7 @@ export function PipelineTab({ onPipelineComplete }: { onPipelineComplete: () => 
               <input type="file" accept=".xlsx,.xls" onChange={handleUpload} style={{ display: 'none' }} />
             </label>
           </div>
-          <p style={{ fontSize: 12.5, color: '#64748b', margin: 0 }}>
+          <p style={{ fontSize: 12.5, color: '#858680', margin: 0 }}>
             No separate Stock file? SNUSHA automatically estimates stock as Inward − Sales + Returns, adjusted for transfers and freight charges.
           </p>
         </div>
@@ -118,7 +118,7 @@ export function PipelineTab({ onPipelineComplete }: { onPipelineComplete: () => 
             <button className="btn" onClick={load}>Refresh Status</button>
           </div>
           {status?.runs?.[0] && (
-            <div style={{ marginTop: 12, fontSize: 12.5, color: '#475569' }}>
+            <div style={{ marginTop: 12, fontSize: 12.5, color: '#62635e' }}>
               Latest run #{status.runs[0].id}: <span className="badge badge-green">{status.runs[0].status}</span>{' '}
               {status.runs[0].finished_at && `at ${new Date(status.runs[0].finished_at).toLocaleString()}`}
             </div>
@@ -296,11 +296,11 @@ export function InwardPaymentsTab() {
             </div>
             <div className="kpi-card">
               <div className="kpi-label">Overdue (Estimated)</div>
-              <div className="kpi-value" style={{ color: '#dc2626' }}>{fmtINR(payData.summary?.overdue_amount)}</div>
+              <div className="kpi-value" style={{ color: '#c95e59' }}>{fmtINR(payData.summary?.overdue_amount)}</div>
             </div>
             <div className="kpi-card">
               <div className="kpi-label">Due ≤ 30 Days</div>
-              <div className="kpi-value" style={{ color: '#d97706' }}>{fmtINR(payData.summary?.due_30_amount)}</div>
+              <div className="kpi-value" style={{ color: '#c58a2b' }}>{fmtINR(payData.summary?.due_30_amount)}</div>
             </div>
             <div className="kpi-card">
               <div className="kpi-label">Marked Paid / Unpaid</div>
