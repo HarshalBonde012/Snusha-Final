@@ -289,3 +289,10 @@ CHANGE-LOG RULE
    - Reworked the sidebar navigation into a dedicated navigation region with clearer active-page indication and refined section hierarchy.
    - Refined the application shell, brand block, topbar, page spacing, cards, KPI surfaces, controls, tables and responsive navigation as one cohesive premium workspace.
    - Kept all existing dashboard pages, data, calculations, API calls, ML workflows and database behavior unchanged.
+
+
+44. Royal Minimal visual direction
+   - Applied a restrained royal palette using deep plum navigation, warm ivory workspace surfaces, clean white cards and champagne-gold details.
+   - Unified headings, KPI cards, buttons, tabs, filters, tables and data visualization panels around the same palette.
+   - Kept the dashboard clean and information-first without adding a hero or welcome section.
+   - No data, calculations, API, ML, backend or database behavior was changed.
