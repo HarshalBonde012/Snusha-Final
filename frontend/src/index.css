@@ -526,3 +526,47 @@ table, th, td, .badge, .btn,
 .supplier-breakdown i{font-style:normal;color:#b5bac5}
 .overview-kpi:hover{transform:translateY(-4px);border-color:color-mix(in srgb,var(--kpi-accent) 28%,white);box-shadow:0 15px 30px rgba(48,48,90,.09)}
 @media(max-width:760px){.overview-kpi{min-height:158px;padding:15px 16px 12px}.overview-kpi .kpi-value{font-size:clamp(18px,3.4vw,24px)}}
+
+
+/* Overview charts — premium analytical presentation */
+.overview-chart-split{grid-template-columns:minmax(0,1.55fr) minmax(390px,1fr);gap:18px}
+.overview-chart-split>.card{
+  position:relative;overflow:hidden;min-height:390px;padding:22px 23px 18px;
+  border:1px solid #e5e7f0;border-radius:22px;
+  background:radial-gradient(ellipse at 92% 0%,rgba(143,113,211,.075),transparent 36%),linear-gradient(145deg,#fff 0%,#fdfdff 100%);
+  box-shadow:0 9px 28px rgba(45,52,83,.055),0 1px 3px rgba(45,52,83,.035);
+  transition:transform .22s ease,border-color .22s ease,box-shadow .22s ease
+}
+.overview-chart-split>.card:hover{transform:translateY(-2px);border-color:#ddd9ed;box-shadow:0 15px 34px rgba(45,52,83,.085),0 2px 5px rgba(45,52,83,.035)}
+.overview-chart-split .card-header{align-items:center;margin-bottom:12px;gap:14px}
+.overview-chart-split .card-title{font-size:15px;letter-spacing:-.35px;color:#25283a}
+.overview-chart-split .card-sub{margin-top:5px;color:#85899a;font-size:10.75px}
+.overview-chart-head-meta,.overview-liquidation-head-actions{display:flex;align-items:center;gap:10px;flex:none}
+.overview-chart-status{display:inline-flex;align-items:center;gap:6px;padding:6px 9px;border:1px solid #e4e0f3;border-radius:999px;background:#f8f6fd;color:#7b67a6;font-size:8px;font-weight:800;letter-spacing:.75px;white-space:nowrap}
+.overview-chart-status>span{width:6px;height:6px;border-radius:50%;background:#8b69c4;box-shadow:0 0 0 3px rgba(139,105,196,.12)}
+.overview-chart-status.risk{border-color:#f0e6dc;background:#fffaf5;color:#a77b4d}
+.overview-chart-status.risk>span{background:#d49a54;box-shadow:0 0 0 3px rgba(212,154,84,.13)}
+.overview-chart-head-icon{width:34px;height:34px;display:grid;place-items:center;border:1px solid #e8e2f3;border-radius:11px;background:linear-gradient(145deg,#fbf9ff,#f1ebfa);color:#9872bd}
+.overview-chart-area{height:315px;padding-top:4px}
+.liquidation-chart-area{height:300px;min-height:300px;padding-top:3px}
+.overview-liquidation-head-actions .btn{gap:5px;border-color:#e7e5ef;background:#fff;color:#555b70}
+.overview-liquidation-head-actions .btn:hover{border-color:#d8cdea;background:#faf8ff;color:#7959a4}
+.overview-chart-split .recharts-legend-wrapper{padding-top:15px!important}
+.overview-chart-split .recharts-legend-item-text{font-size:10.5px!important;font-weight:600}
+.overview-chart-split .recharts-tooltip-wrapper{filter:drop-shadow(0 10px 18px rgba(40,43,68,.10))}
+.overview-chart-split .recharts-default-tooltip{border:1px solid #e7e6ef!important;border-radius:13px!important;background:rgba(255,255,255,.97)!important;box-shadow:0 12px 28px rgba(40,43,68,.09)!important}
+.overview-chart-split .recharts-cartesian-axis-tick-value{font-weight:500}
+.overview-chart-split .recharts-bar-rectangle{filter:drop-shadow(0 2px 3px rgba(86,75,126,.10))}
+@media(max-width:1120px){
+ .overview-chart-split{grid-template-columns:minmax(0,1fr)}
+ .overview-chart-split>.card{min-height:0}
+ .overview-chart-area{height:300px}
+}
+@media(max-width:620px){
+ .overview-chart-split>.card{padding:17px 13px 15px;border-radius:17px}
+ .overview-chart-split .card-header{align-items:flex-start;flex-wrap:wrap}
+ .overview-chart-head-meta,.overview-liquidation-head-actions{width:100%;justify-content:space-between}
+ .overview-chart-area{height:270px}
+ .liquidation-chart-area{height:290px;min-height:290px}
+ .overview-chart-split .card-title{font-size:13px}
+}
