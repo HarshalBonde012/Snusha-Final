@@ -183,9 +183,36 @@ export function SalesTab() {
 
   return (
     <div className="data-page data-page-sales">
-      <div className="grid-2 data-viz-grid" style={{ marginBottom: 16 }}>
-        <div className="card data-viz-card"><div className="card-header"><div><h3 className="card-title">Revenue by Category</h3><p className="card-sub">Sales data only · top categories by revenue</p></div></div><div style={{ height:205 }}><ResponsiveContainer><BarChart data={salesChartData} margin={{ top: 8, right: 12, left: 0, bottom: 28 }}><CartesianGrid vertical={false} strokeDasharray="3 6"/><XAxis dataKey="category" angle={-18} textAnchor="end" interval={0} height={55} tick={{ fontSize: 10 }}/><YAxis tick={{ fontSize: 10 }}/><Tooltip formatter={(v: any) => fmtINR(v)}/><Bar dataKey="revenue" name="Revenue" radius={[7,7,0,0]}>{salesChartData.map((_: any,i: number)=><Cell key={i} fill={['#5B5CE2','#16A6B6','#279B79','#E8A838','#F06B62','#9B62C8'][i%6]}/>)}</Bar></BarChart></ResponsiveContainer></div></div>
-        <div className="card data-viz-card"><div className="card-header"><div><h3 className="card-title">Units Sold by Category</h3><p className="card-sub">Quantity mix from sales records</p></div></div><div style={{ height:205 }}><ResponsiveContainer><PieChart><Pie data={salesChartData} dataKey="units" nameKey="category" cx="50%" cy="48%" outerRadius={82} innerRadius={48} stroke="none" strokeWidth={0}>{salesChartData.map((_: any,i: number)=><Cell key={i} fill={['#5B5CE2','#16A6B6','#279B79','#E8A838','#F06B62','#9B62C8'][i%6]}/>)}</Pie><Tooltip/><Legend/></PieChart></ResponsiveContainer></div></div>
+      <div className="grid-2 data-viz-grid sales-category-analytics" style={{ marginBottom: 18 }}>
+        <div className="card data-viz-card sales-category-card">
+          <div className="card-header">
+            <div><span className="sales-chart-eyebrow">SALES PERFORMANCE</span><h3 className="card-title">Revenue by Category</h3><p className="card-sub">Top merchandise categories ranked by sales revenue</p></div>
+            <span className="sales-chart-tag purple">₹ REVENUE</span>
+          </div>
+          <div className="sales-category-chart"><ResponsiveContainer><BarChart data={salesChartData} margin={{ top: 14, right: 16, left: 8, bottom: 24 }} barCategoryGap="24%">
+            <CartesianGrid vertical={false} stroke="#eceef5" strokeDasharray="3 6"/>
+            <XAxis dataKey="category" axisLine={false} tickLine={false} interval={0} tick={{ fill:"#7e8495",fontSize:10,fontWeight:600 }}/>
+            <YAxis axisLine={false} tickLine={false} tick={{ fill:"#9297a6",fontSize:10 }} tickFormatter={(v:any)=>v>=10000000?(v/10000000).toFixed(1)+"Cr":v>=100000?(v/100000).toFixed(0)+"L":fmtNum(v)}/>
+            <Tooltip cursor={{ fill:"rgba(105,91,190,.055)",radius:8 }} formatter={(v:any)=>fmtINR(v)} contentStyle={{border:"1px solid #e8e8f0",borderRadius:13,boxShadow:"0 10px 26px rgba(40,43,68,.10)",fontSize:11}}/>
+            <Bar dataKey="revenue" name="Revenue" radius={[9,9,3,3]} maxBarSize={64} animationDuration={850}>{salesChartData.map((_:any,i:number)=><Cell key={i} fill={['#6659d5','#18a4b4','#319d82','#e5a64c','#e87570','#9870c8'][i%6]}/>)}</Bar>
+          </BarChart></ResponsiveContainer></div>
+          <div className="sales-chart-foot"><span><i className="sales-foot-dot purple-dot"/> Revenue contribution by category</span><strong>{salesChartData.length} categories</strong></div>
+        </div>
+        <div className="card data-viz-card sales-category-card">
+          <div className="card-header">
+            <div><span className="sales-chart-eyebrow">PRODUCT MIX</span><h3 className="card-title">Units Sold by Category</h3><p className="card-sub">Share of quantity across sales records</p></div>
+            <span className="sales-chart-tag teal">▦ UNITS</span>
+          </div>
+          <div className="sales-units-chart">
+            <ResponsiveContainer><PieChart>
+              <Pie data={salesChartData} dataKey="units" nameKey="category" cx="50%" cy="48%" outerRadius={91} innerRadius={65} paddingAngle={2} stroke="none" cornerRadius={4} animationDuration={850}>{salesChartData.map((_:any,i:number)=><Cell key={i} fill={['#6659d5','#18a4b4','#319d82','#e5a64c','#e87570','#9870c8'][i%6]}/>)}</Pie>
+              <Tooltip formatter={(v:any)=>fmtNum(v)+" units"} contentStyle={{border:"1px solid #e8e8f0",borderRadius:13,boxShadow:"0 10px 26px rgba(40,43,68,.10)",fontSize:11}}/>
+              <Legend verticalAlign="bottom" height={30} iconType="circle" iconSize={7} wrapperStyle={{fontSize:10,color:"#777e90"}}/>
+            </PieChart></ResponsiveContainer>
+            <div className="sales-donut-center"><strong>{fmtNum(salesChartData.reduce((n:any,row:any)=>n+Number(row.units||0),0))}</strong><span>TOTAL UNITS</span></div>
+          </div>
+          <div className="sales-chart-foot"><span><i className="sales-foot-dot teal-dot"/> Quantity distribution</span><strong>{salesChartData.length} categories</strong></div>
+        </div>
       </div>
       <div className="card">
       <div className="card-header">
