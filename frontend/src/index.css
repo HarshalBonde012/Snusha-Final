@@ -765,3 +765,30 @@ table, th, td, .badge, .btn,
 .sales-category-card .recharts-legend-item{margin-inline:5px!important}
 @media(max-width:1050px){.sales-category-analytics{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:620px){.sales-category-card{min-height:0;padding:17px 14px 14px;border-radius:17px}.sales-category-chart,.sales-units-chart{height:225px}.sales-category-card .card-header{align-items:flex-start}.sales-chart-tag{font-size:7px}}
+
+
+/* Sales ledger — premium transaction workspace */
+.sales-ledger-card{padding:23px 23px 18px;border:1px solid #e5e7f0;border-radius:21px;background:linear-gradient(145deg,#fff 0%,#fdfdff 100%);box-shadow:0 9px 27px rgba(43,48,76,.05),0 1px 3px rgba(43,48,76,.035)}
+.sales-ledger-header{align-items:center;gap:16px;margin-bottom:17px}
+.sales-ledger-header .card-title{margin-top:4px;font-size:16px;letter-spacing:-.35px;color:#292d40}
+.sales-ledger-header .card-sub{margin-top:5px;color:#858b9a;font-size:10.5px;line-height:1.6}
+.sales-ledger-count{flex:none;padding:8px 11px;border:1px solid #e7e3f5;border-radius:10px;background:linear-gradient(135deg,#f8f6ff,#fff);color:#7868bd;font-size:8px;font-weight:850;letter-spacing:.85px}
+.sales-ledger-filters{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:15px;padding:12px;border:1px solid #ececf3;border-radius:14px;background:linear-gradient(110deg,#fafaff,#fff)}
+.sales-ledger-filters .filter-bar{display:flex;flex:1;gap:9px;margin:0;align-items:center}
+.sales-ledger-filters .input,.sales-ledger-filters .select{height:41px;min-width:0;border:1px solid #e4e6ef;border-radius:11px;background-color:#fff;color:#51596d;font-size:11px;box-shadow:0 2px 5px rgba(40,43,68,.025);transition:border-color .18s ease,box-shadow .18s ease}
+.sales-ledger-filters .input{flex:1;max-width:310px;padding-inline:13px}
+.sales-ledger-filters .select{min-width:165px;padding:0 34px 0 13px}
+.sales-ledger-filters .input:focus,.sales-ledger-filters .select:focus{outline:none;border-color:#9a8bd6;box-shadow:0 0 0 3px rgba(122,103,198,.11)}
+.sales-ledger-filter-note{color:#9a9eac;font-size:9px;white-space:nowrap}
+.sales-ledger-table-wrap{overflow:auto;border:1px solid #e8eaf1;border-radius:15px;background:#fff}
+.sales-ledger-table-wrap table{min-width:1160px;border-collapse:separate;border-spacing:0}
+.sales-ledger-table-wrap thead{position:sticky;top:0;z-index:2}
+.sales-ledger-table-wrap th{height:43px;padding:0 14px;background:#f6f6fc;color:#85899b;font-size:8.5px;font-weight:850;letter-spacing:.85px;white-space:nowrap;border-bottom:1px solid #e9eaf1}
+.sales-ledger-table-wrap td{height:49px;padding:0 14px;color:#596174;font-size:10.5px;white-space:nowrap;border-bottom:1px solid #eff0f4}
+.sales-ledger-table-wrap tbody tr{transition:background .16s ease}
+.sales-ledger-table-wrap tbody tr:nth-child(even){background:#fcfcfe}
+.sales-ledger-table-wrap tbody tr:hover{background:#f6f5fc}
+.sales-ledger-table-wrap tbody tr:last-child td{border-bottom:0}
+.sales-ledger-table-wrap td strong{color:#363b50;font-weight:750}
+.sales-ledger-table-wrap td .badge{font-size:8px;font-weight:800;padding:5px 8px}
+@media(max-width:760px){.sales-ledger-card{padding:16px 12px 13px;border-radius:17px}.sales-ledger-header{align-items:flex-start}.sales-ledger-count{font-size:7px;padding:6px 8px}.sales-ledger-filters{align-items:stretch;flex-direction:column;padding:9px}.sales-ledger-filters .filter-bar{flex-wrap:wrap}.sales-ledger-filters .input{max-width:none;flex-basis:100%}.sales-ledger-filters .select{flex:1;min-width:0}.sales-ledger-filter-note{white-space:normal}}
