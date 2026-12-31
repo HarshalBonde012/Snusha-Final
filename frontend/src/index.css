@@ -1070,3 +1070,39 @@ select option:checked{background:#eeeafb;color:#5e50ad;font-weight:750}
   .sidebar .nav-section{padding-top:3px!important}
   .sidebar .nav-item{flex-basis:21px!important;height:21px!important;min-height:21px!important;font-size:8.5px!important}
 }
+
+
+/* SNUSHA global chart entrance motion: applies on first render and every page remount */
+@keyframes snusha-chart-enter {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes snusha-bar-rise {
+  0% { opacity: .25; transform: scaleY(.06); }
+  70% { opacity: 1; transform: scaleY(1.04); }
+  100% { opacity: 1; transform: scaleY(1); }
+}
+@keyframes snusha-bar-grow-x {
+  0% { opacity: .25; transform: scaleX(.06); }
+  70% { opacity: 1; transform: scaleX(1.04); }
+  100% { opacity: 1; transform: scaleX(1); }
+}
+@keyframes snusha-donut-grow {
+  0% { opacity: .15; transform: scale(.12) rotate(-18deg); }
+  75% { opacity: 1; transform: scale(1.035) rotate(2deg); }
+  100% { opacity: 1; transform: scale(1) rotate(0); }
+}
+@keyframes snusha-line-draw {
+  from { opacity: .25; stroke-dasharray: 1; stroke-dashoffset: 1; }
+  to { opacity: 1; stroke-dasharray: 1; stroke-dashoffset: 0; }
+}
+.recharts-wrapper { animation: snusha-chart-enter .65s cubic-bezier(.2,.75,.25,1) both; }
+.recharts-bar-rectangle { transform-box: fill-box; transform-origin: center bottom; animation: snusha-bar-rise 1.15s cubic-bezier(.2,.75,.25,1) both; }
+.product-top-chart .recharts-bar-rectangle { transform-origin: left center; animation-name: snusha-bar-grow-x; }
+.recharts-pie-sector { transform-box: fill-box; transform-origin: center; animation: snusha-donut-grow 1.15s cubic-bezier(.2,.75,.25,1) both; }
+.recharts-area-area { animation: snusha-chart-enter 1.15s ease-out both; }
+.recharts-area-curve, .recharts-line-curve { animation: snusha-chart-enter 1.15s ease-out both; }
+.recharts-cartesian-grid, .recharts-xAxis, .recharts-yAxis, .recharts-legend-wrapper { animation: snusha-chart-enter .8s ease-out both; }
+@media (prefers-reduced-motion: reduce) {
+  .recharts-wrapper, .recharts-bar-rectangle, .recharts-pie-sector, .recharts-area-area, .recharts-area-curve, .recharts-line-curve, .recharts-cartesian-grid, .recharts-xAxis, .recharts-yAxis, .recharts-legend-wrapper { animation: none !important; }
+}
