@@ -173,6 +173,8 @@ export function ProductsTab() {
     a[key].count += 1;
     return a;
   }, {})) as any[];
+  categoryMix.sort((a: any, b: any) => b.count - a.count);
+  const totalCategoryProducts = categoryMix.reduce((sum: number, item: any) => sum + item.count, 0);
   const topProducts = [...(data.rows || [])]
     .sort((a: any, b: any) => Number(b.total_sold_qty || 0) - Number(a.total_sold_qty || 0))
     .slice(0, 10);
@@ -195,8 +197,8 @@ export function ProductsTab() {
         <div className="card data-viz-card product-mix-card">
           <div className="card-header"><div><h3 className="card-title">Product Mix by Category</h3><p className="card-sub">Catalogue records · share of listed products</p></div><span className="analytics-chip">{data.total_rows || data.rows?.length || 0} products</span></div>
           <div className="product-mix-layout">
-            <div className="product-mix-donut"><ResponsiveContainer><PieChart><Pie data={categoryMix} dataKey="count" nameKey="category" innerRadius={58} outerRadius={91} stroke="none" strokeWidth={0}>{categoryMix.map((entry:any,i:number)=><Cell key={entry.category} fill={categoryColors[i % categoryColors.length]}/>)}</Pie><Tooltip formatter={(value:any,name:any)=>[`${value} products`,name]}/></PieChart></ResponsiveContainer><div className="product-mix-center"><strong>{data.total_rows || data.rows?.length || 0}</strong><span>PRODUCTS</span></div></div>
-            <div className="product-category-legend">{categoryMix.map((entry:any,i:number)=><div className="product-category-row" key={entry.category}><span className="product-category-dot" style={{background:categoryColors[i % categoryColors.length]}}/><span className="product-category-name" title={entry.category}>{entry.category}</span><strong>{entry.count}</strong></div>)}</div>
+            <div className="product-mix-donut"><ResponsiveContainer><PieChart><Pie data={categoryMix} dataKey="count" nameKey="category" innerRadius={65} outerRadius={105} stroke="none" strokeWidth={0}>{categoryMix.map((entry:any,i:number)=><Cell key={entry.category} fill={categoryColors[i % categoryColors.length]}/>)}</Pie><Tooltip formatter={(value:any,name:any)=>[`${value} products`,name]}/></PieChart></ResponsiveContainer><div className="product-mix-center"><strong>{data.total_rows || data.rows?.length || 0}</strong><span>PRODUCTS</span></div></div>
+            <div className="product-category-legend">{categoryMix.map((entry:any,i:number)=><div className="product-category-row" key={entry.category}><div className="product-category-row-main"><span className="product-category-dot" style={{background:categoryColors[i % categoryColors.length]}}/><span className="product-category-name" title={entry.category}>{entry.category}</span><strong>{entry.count}</strong><small>{totalCategoryProducts ? Math.round(entry.count / totalCategoryProducts * 100) : 0}%</small></div><div className="product-category-track"><span style={{width:`${totalCategoryProducts ? entry.count / totalCategoryProducts * 100 : 0}%`,background:categoryColors[i % categoryColors.length]}}/></div></div>)}</div>
           </div>
         </div>
         <div className="card data-viz-card product-top-card">
