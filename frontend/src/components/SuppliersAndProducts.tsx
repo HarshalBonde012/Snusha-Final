@@ -234,7 +234,7 @@ export function ProductsTab() {
             <div className="product-body">
               <div className="product-title">{p.product}</div>
               <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
-                <span className="badge badge-indigo">{p.category}</span>
+                <span className="badge badge-copper">{p.category}</span>
                 <span className="badge badge-slate">{p.color}</span>
               </div>
               <div style={{ fontSize: 12, color: '#62635e', display: 'flex', alignItems: 'center', gap: 5, marginTop: 4 }}>
