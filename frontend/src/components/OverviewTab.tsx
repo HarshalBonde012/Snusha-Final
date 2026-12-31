@@ -24,16 +24,6 @@ export function OverviewTab({ data, onNavigate }: { data: any; onNavigate: (tab:
 
   return (
     <div>
-      {data.executive_summary && (
-        <div className="summary-banner">
-          <Sparkles size={20} color="#b78acb" style={{ flexShrink: 0, marginTop: 2 }} />
-          <div>
-            <strong>Executive Summary (Backend-Verified Figures)</strong>
-            <p>{data.executive_summary}</p>
-          </div>
-        </div>
-      )}
-
       <div className="kpi-grid">
         <div className="kpi-card">
           <div className="kpi-label">Total Sales Revenue</div>
