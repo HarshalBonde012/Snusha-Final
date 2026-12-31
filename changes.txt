@@ -367,3 +367,9 @@ CHANGE-LOG RULE
 61. Removed final dormant legacy color declarations from shared CSS
 - Replaced leftover purple/green forecast icon rules and lavender dropdown hover/focus rules at their original definitions, not only in the final override layer.
 - Unified custom dropdown interaction states with copper gold.
+
+
+62. Cleaned Inward & Payments KPI and sub-tab legacy styling
+- Replaced the lavender KPI side accent and glow with copper/beige details.
+- Unified payment/inward tab container, inactive tab, active tab and hover states with espresso/cream/copper styling.
+- No data, payment schedule calculations, API or backend behavior changed.
