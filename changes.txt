@@ -89,3 +89,10 @@ CHANGE-LOG RULE
    - Refined KPI cards, chart panels, filters, sub-navigation tabs, tables and product cards with coordinated spacing, typography, borders, shadows and hover states.
    - Kept existing data sources, calculations, API calls and business workflows unchanged.
    - No backend, ML or database changes were made.
+
+
+12. Product Catalogue visual refinement
+   - Rebuilt category mix with a readable category legend and total-product centre label.
+   - Improved top-products chart labels, scale, tooltip formatting and category-coordinated bar colours.
+   - Improved product image placeholders and catalogue card spacing and sizing.
+   - Existing catalogue data, API calls and product values remain unchanged.
