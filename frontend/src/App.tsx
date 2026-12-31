@@ -95,20 +95,23 @@ export default function App() {
           </div>
         </div>
 
-        {NAV.map((item) => {
-          const Icon = item.icon;
-          const showSection = item.section !== lastSection;
-          lastSection = item.section;
-          return (
-            <React.Fragment key={item.id}>
-              {showSection && <div className="nav-section">{item.section}</div>}
-              <button className={`nav-item ${tab === item.id ? 'active' : ''}`} onClick={() => setTab(item.id)}>
-                <Icon size={16} />
-                {item.label}
-              </button>
-            </React.Fragment>
-          );
-        })}
+        <div className="sidebar-nav">
+          {NAV.map((item) => {
+            const Icon = item.icon;
+            const showSection = item.section !== lastSection;
+            lastSection = item.section;
+            return (
+              <React.Fragment key={item.id}>
+                {showSection && <div className="nav-section">{item.section}</div>}
+                <button className={`nav-item ${tab === item.id ? 'active' : ''}`} onClick={() => setTab(item.id)} aria-current={tab === item.id ? 'page' : undefined}>
+                  <Icon size={16} strokeWidth={tab === item.id ? 2.2 : 1.8} />
+                  <span>{item.label}</span>
+                  {tab === item.id && <span className="nav-active-mark" />}
+                </button>
+              </React.Fragment>
+            );
+          })}
+        </div>
 
         <div className="sidebar-footer">
           <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
