@@ -43,7 +43,7 @@ export function ForecastTab() {
               </button>
             ))}
           </div>
-          <select className="select" value={groupBy} onChange={(e) => setGroupBy(e.target.value)}>
+          <PremiumSelect className="select" value={groupBy} onChange={(e) => setGroupBy(e.target.value)}>
             <option value="category">Group by Category</option>
             <option value="sub_category">Group by Sub-category</option>
             <option value="color">Group by Colour</option>
@@ -51,12 +51,12 @@ export function ForecastTab() {
             <option value="store">Group by Store</option>
             <option value="supplier">Group by Supplier</option>
             <option value="product">Group by Product</option>
-          </select>
-          <select className="select" value={storeFilter} onChange={(e) => setStoreFilter(e.target.value)}>
+          </PremiumSelect>
+          <PremiumSelect className="select" value={storeFilter} onChange={(e) => setStoreFilter(e.target.value)}>
             <option value="">All Stores</option>
             <option value="SNUSHA">SNUSHA</option>
             <option value="SNUSHA DESIGNER">SNUSHA DESIGNER</option>
-          </select>
+          </PremiumSelect>
         </div>
       </div>
 
