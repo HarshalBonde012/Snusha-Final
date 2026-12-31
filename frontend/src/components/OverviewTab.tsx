@@ -79,24 +79,30 @@ export function OverviewTab({ data, onNavigate }: { data: any; onNavigate: (tab:
           </div>
           <div className="overview-chart-area">
             <ResponsiveContainer>
-              <ComposedChart data={data.monthly_trend || []} margin={{ top: 12, right: 10, left: 0, bottom: 0 }}>
+              <ComposedChart data={data.monthly_trend || []} margin={{ top: 14, right: 12, left: 0, bottom: 2 }}>
                 <defs>
                   <linearGradient id="snushaRevenueSoftGradient" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0%" stopColor="#bca5d0" stopOpacity={0.48} />
-                    <stop offset="68%" stopColor="#d9cce4" stopOpacity={0.18} />
-                    <stop offset="100%" stopColor="#eee8f2" stopOpacity={0.03} />
+                    <stop offset="0%" stopColor="#bca5d0" stopOpacity={0.38} />
+                    <stop offset="72%" stopColor="#d9cce4" stopOpacity={0.13} />
+                    <stop offset="100%" stopColor="#eee8f2" stopOpacity={0.015} />
+                  </linearGradient>
+                  <linearGradient id="snushaProfitSoftGradient" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stopColor="#c8c7c1" stopOpacity={0.23} />
+                    <stop offset="100%" stopColor="#eeede9" stopOpacity={0.015} />
                   </linearGradient>
                 </defs>
-                <CartesianGrid vertical={false} strokeDasharray="3 6" stroke="#efedf0" />
-                <XAxis dataKey="month" fontSize={10.5} tickLine={false} axisLine={false} tick={{ fill: "#99949d" }} />
+                <CartesianGrid vertical={false} strokeDasharray="2 7" stroke="#efedf0" />
+                <XAxis dataKey="month" fontSize={10.5} tickLine={false} axisLine={false} tick={{ fill: "#99949d" }} tickMargin={10} />
                 <YAxis width={54} fontSize={10.5} tickLine={false} axisLine={false} tick={{ fill: "#99949d" }} tickFormatter={(v) => `₹${(v / 100000).toFixed(0)}L`} />
                 <Tooltip
                   formatter={(v: any, name: any) => [fmtINR(v), name]}
-                  contentStyle={{ borderRadius: 14, border: "1px solid #eee9f1", background: "rgba(255,255,255,.96)", boxShadow: "0 10px 28px rgba(66,52,74,.08)", fontSize: 12 }}
-                  labelStyle={{ color: "#77717c", fontWeight: 600, marginBottom: 4 }}
+                  contentStyle={{ borderRadius: 14, border: "1px solid #eee9f1", background: "rgba(255,255,255,.97)", boxShadow: "0 10px 28px rgba(66,52,74,.08)", fontSize: 12, padding: "10px 13px" }}
+                  labelStyle={{ color: "#77717c", fontWeight: 600, marginBottom: 5 }}
+                  cursor={{ stroke: "#d8d0df", strokeDasharray: "3 5" }}
                 />
-                <Area type="monotone" dataKey="revenue" name="Revenue" stroke="#aa8cbe" strokeWidth={2.6} fill="url(#snushaRevenueSoftGradient)" activeDot={{ r: 5, stroke: "#aa8cbe", strokeWidth: 2, fill: "#fff" }} />
-                <Line type="monotone" dataKey="gross_profit" name="Gross Profit" stroke="#b8b5ae" strokeWidth={2} dot={false} activeDot={{ r: 4, stroke: "#b8b5ae", strokeWidth: 2, fill: "#fff" }} />
+                <Area type="monotone" dataKey="revenue" name="Revenue" stroke="#aa8cbe" strokeWidth={2.8} fill="url(#snushaRevenueSoftGradient)" activeDot={{ r: 5, stroke: "#aa8cbe", strokeWidth: 2, fill: "#fff" }} />
+                <Area type="monotone" dataKey="gross_profit" name="Gross Profit" stroke="#b8b5ae" strokeWidth={2.1} fill="url(#snushaProfitSoftGradient)" activeDot={{ r: 4, stroke: "#b8b5ae", strokeWidth: 2, fill: "#fff" }} />
+                <Legend iconType="circle" iconSize={7} wrapperStyle={{ paddingTop: 12, fontSize: 11, color: "#85818a" }} />
               </ComposedChart>
             </ResponsiveContainer>
           </div>
