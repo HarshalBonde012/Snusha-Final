@@ -333,3 +333,9 @@ CHANGE-LOG RULE
 - Replaced repeated or visually similar donut colors in Sales category mix, Stock Age Profile and Product Mix with clearly distinguishable warm espresso, copper and beige shades.
 - Kept chart labels, data, calculations, legends and animation behavior unchanged.
 - No backend, API, ML or database changes.
+
+
+56. Applied distinct chart colors to multi-value series (frontend)
+- Added separate warm palette shades to each store/category bar in Inward Cost by Store, Stock Value by Store, Sales Revenue by Category and Forecast Revenue Breakdown.
+- Removed global Recharts rules that forced every bar or line/area series to the same color, allowing component-level series colors and donut slice colors to remain visible.
+- Preserved existing chart data, calculations, labels, and animation settings. No backend, API, ML or database changes.
