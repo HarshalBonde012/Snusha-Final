@@ -107,11 +107,12 @@ export default function App() {
       <div className="main-area">
         <header className="topbar">
           <div className="topbar-title">
+            <div className="topbar-eyebrow"><span className="topbar-eyebrow-mark" /> SNUSHA <span>/</span> BUSINESS INTELLIGENCE</div>
             <h2>{current.label}</h2>
             <p>{PAGE_DESCRIPTIONS[tab]}</p>
           </div>
           <div className="topbar-actions">
-            <span className={`badge ${health?.pipeline_ready ? 'badge-green' : 'badge-amber'}`} title="Backend health status">
+            <span className={`badge topbar-health ${health?.pipeline_ready ? 'badge-green' : 'badge-amber'}`} title="Backend health status">
               <span style={{ width: 6, height: 6, borderRadius: '50%', background: 'currentColor', display: 'inline-block', marginRight: 5 }} />
               {health?.pipeline_ready ? 'Analytics ready' : 'Checking data'}
             </span>
@@ -130,13 +131,15 @@ export default function App() {
                 </div>
               )}
             </div>
-            <a className="btn btn-sm" href="/api/v1/reports/export/excel" download>
+            <div className="topbar-export-group">
+            <a className="btn btn-sm topbar-export-btn" href="/api/v1/reports/export/excel" download>
               <FileSpreadsheet size={14} /> Excel
             </a>
-            <a className="btn btn-sm" href="/api/v1/reports/export/pdf" download>
+            <a className="btn btn-sm topbar-export-btn" href="/api/v1/reports/export/pdf" download>
               <FileText size={14} /> PDF
             </a>
-            <button className="btn btn-primary btn-sm" onClick={() => setTab('chat')}>
+            </div>
+            <button className="btn btn-primary btn-sm topbar-ai-btn" onClick={() => setTab('chat')}>
               <MessageSquareText size={14} /> Ask AI
             </button>
           </div>
