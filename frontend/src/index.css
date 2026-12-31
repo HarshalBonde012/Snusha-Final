@@ -1071,23 +1071,15 @@ select option:checked{background:#eeeafb;color:#5e50ad;font-weight:750}
   .sidebar .nav-item{flex-basis:21px!important;height:21px!important;min-height:21px!important;font-size:8.5px!important}
 }
 
-/* Chart motion: rise/grow only — never fade in */
-@keyframes snusha-chart-rise-only {
-  from { transform: scaleY(.04); }
-  to { transform: scaleY(1); }
-}
+/* Chart motion: horizontal rise/grow only — never fade in */
 @keyframes snusha-chart-grow-x-only {
   from { transform: scaleX(.04); }
   to { transform: scaleX(1); }
 }
 .recharts-bar-rectangle {
   transform-box: fill-box;
-  transform-origin: center bottom;
-  animation: snusha-chart-rise-only 1.4s cubic-bezier(.2,.75,.25,1) both;
-}
-.product-top-chart .recharts-bar-rectangle {
   transform-origin: left center;
-  animation-name: snusha-chart-grow-x-only;
+  animation: snusha-chart-grow-x-only 1.4s cubic-bezier(.2,.75,.25,1) both;
 }
 @media (prefers-reduced-motion: reduce) {
   .recharts-bar-rectangle { animation: none !important; }
