@@ -86,14 +86,14 @@ export function PipelineTab({ onPipelineComplete }: { onPipelineComplete: () => 
             <UploadCloud size={18} color="#9662b8" />
           </div>
           <div className="filter-bar">
-            <select className="select" value={uploadType} onChange={(e) => setUploadType(e.target.value)}>
+            <PremiumSelect className="select" value={uploadType} onChange={(e) => setUploadType(e.target.value)}>
               <option value="sales">Sales (sales.xlsx)</option>
               <option value="inward">Inward (inward.xlsx)</option>
               <option value="stock">Stock (stock.xlsx)</option>
               <option value="product">Product Master (product.xlsx)</option>
               <option value="supplier">Supplier Master (supplier.xlsx)</option>
               <option value="supplier_returns">Supplier Returns</option>
-            </select>
+            </PremiumSelect>
             <label className="btn btn-primary" style={{ cursor: 'pointer' }}>
               <UploadCloud size={14} /> Choose Excel (.xlsx)
               <input type="file" accept=".xlsx,.xls" onChange={handleUpload} style={{ display: 'none' }} />
@@ -226,14 +226,14 @@ export function SalesTab() {
       </div>
       <div className="sales-ledger-filters"><div className="filter-bar">
         <input className="input" placeholder="Search product, supplier, bill..." value={search} onChange={(e) => setSearch(e.target.value)} />
-        <select className="select" value={storeFilter} onChange={(e) => setStoreFilter(e.target.value)}>
+        <PremiumSelect className="select" value={storeFilter} onChange={(e) => setStoreFilter(e.target.value)}>
           <option value="">All Stores</option>
           {(data.stores || []).map((s: string) => <option key={s} value={s}>{s}</option>)}
-        </select>
-        <select className="select" value={category} onChange={(e) => setCategory(e.target.value)}>
+        </PremiumSelect>
+        <PremiumSelect className="select" value={category} onChange={(e) => setCategory(e.target.value)}>
           <option value="">All Categories</option>
           {(data.categories || []).map((c: string) => <option key={c} value={c}>{c}</option>)}
-        </select>
+        </PremiumSelect>
       </div><span className="sales-ledger-filter-note">Filter records by product, store or category</span></div>
       <div className="table-wrap sales-ledger-table-wrap">
         <table>
@@ -374,7 +374,7 @@ export function InwardPaymentsTab() {
                       </span>
                     </td>
                     <td>
-                      <select
+                      <PremiumSelect
                         className="select"
                         style={{ padding: '4px 8px', fontSize: 12 }}
                         value={r.payment_status}
@@ -383,7 +383,7 @@ export function InwardPaymentsTab() {
                         <option value="Unknown">Unknown</option>
                         <option value="Unpaid">Unpaid</option>
                         <option value="Paid">Paid</option>
-                      </select>
+                      </PremiumSelect>
                     </td>
                   </tr>
                 ))}
@@ -475,10 +475,10 @@ export function StockTab() {
       <div className="card">
         <div className="filter-bar">
           <input className="input" placeholder="Search product or supplier..." value={search} onChange={(e) => setSearch(e.target.value)} />
-          <select className="select" value={storeFilter} onChange={(e) => setStoreFilter(e.target.value)}>
+          <PremiumSelect className="select" value={storeFilter} onChange={(e) => setStoreFilter(e.target.value)}>
             <option value="">All Stores</option>
             {(data.stores || []).map((s: string) => <option key={s} value={s}>{s}</option>)}
-          </select>
+          </PremiumSelect>
         </div>
         <div className="table-wrap">
           <table>
