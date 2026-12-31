@@ -24,12 +24,12 @@ FRONTEND CHANGES
    - Increased visual clarity of cards, headings, KPI values, navigation, borders, and chart labels.
    - Kept the light pastel visual direction.
 
-4. Upload Center navigation and layout
-   - Added an Upload Center action to the topbar.
-   - Removed the separate Upload & Pipeline item from the sidebar.
-   - Moved the existing upload and pipeline screen behind Upload Center.
-   - Added a Tally & ERP exports guidance section that routes exported Excel files through the existing dataset upload flow.
-   - No direct Tally / ERP API integration was added.
+4. Upload navigation and separate upload destinations
+   - Added a topbar Upload dropdown with two destinations: Uploads and Tally & ERP.
+   - Kept the standard Excel dataset upload and D0–D4 pipeline screen under Uploads.
+   - Connected Tally & ERP to the existing Two-Layer ML Lab upload screen, with separate Tally Historical and ERP Current file upload controls and upload history.
+   - Removed the combined Tally/ERP guidance card from the standard Uploads screen.
+   - Reused the existing Two-Layer upload endpoints; no new API or database changes were made.
 
 BACKEND / DATABASE
 ------------------
