@@ -115,10 +115,10 @@ export default function App() {
 
         <div className="sidebar-footer">
           <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
-            <span style={{ width: 8, height: 8, borderRadius: '50%', background: health?.pipeline_ready ? '#68d6b0' : '#f2c879', display: 'inline-block' }} />
+            <span style={{ width: 8, height: 8, borderRadius: '50%', background: health?.pipeline_ready ? '#C88F5B' : '#f2c879', display: 'inline-block' }} />
             <span>{health?.pipeline_ready ? 'Pipeline D0–D4 Ready' : 'API Connected'}</span>
           </div>
-          <div style={{ marginTop: 4, fontSize: 11, color: '#7180a5' }}>v{health?.version || '1.0.0'} · 2 Stores Active</div>
+          <div style={{ marginTop: 4, fontSize: 11, color: '#897B6F' }}>v{health?.version || '1.0.0'} · 2 Stores Active</div>
         </div>
       </aside>
 
