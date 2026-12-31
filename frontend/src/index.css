@@ -185,7 +185,7 @@ tbody tr:hover{background:#fafaff}
 /* Compact, editorial chart panels across Data tabs */
 .data-viz-grid{align-items:stretch;gap:14px}
 .data-viz-grid>.data-viz-card{position:relative;overflow:hidden;padding:16px 17px 12px;border:1px solid #e7e4ed;background:linear-gradient(145deg,#fff 0%,#fcfbff 58%,#f8f7fc 100%);box-shadow:0 7px 22px rgba(66,48,85,.055)}
-.data-viz-grid>.data-viz-card:before{content:'';position:absolute;inset:0 0 auto;height:3px;background:linear-gradient(90deg,#9b6acb,#5aa6c7,#55b28a,#e6b45e);opacity:.9}
+.data-viz-grid>.data-viz-card:before{content:none}
 .data-viz-grid>.data-viz-card .card-header{margin-bottom:7px}
 .data-viz-grid>.data-viz-card .card-title{font-size:13px;letter-spacing:-.25px}
 .data-viz-grid>.data-viz-card .card-sub{font-size:10px}
