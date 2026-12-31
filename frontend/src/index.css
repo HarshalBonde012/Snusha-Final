@@ -180,3 +180,21 @@ tbody tr:hover{background:#fafaff}
 @media(prefers-reduced-motion:no-preference){
   .card,.kpi-card,.product-card,.btn,.nav-item{transition:background .2s ease,border-color .2s ease,box-shadow .2s ease,transform .2s ease}
 }
+
+
+/* Compact, editorial chart panels across Data tabs */
+.data-viz-grid{align-items:stretch;gap:14px}
+.data-viz-grid>.data-viz-card{position:relative;overflow:hidden;padding:16px 17px 12px;border:1px solid #e7e4ed;background:linear-gradient(145deg,#fff 0%,#fcfbff 58%,#f8f7fc 100%);box-shadow:0 7px 22px rgba(66,48,85,.055)}
+.data-viz-grid>.data-viz-card:before{content:'';position:absolute;inset:0 0 auto;height:3px;background:linear-gradient(90deg,#9b6acb,#5aa6c7,#55b28a,#e6b45e);opacity:.9}
+.data-viz-grid>.data-viz-card .card-header{margin-bottom:7px}
+.data-viz-grid>.data-viz-card .card-title{font-size:13px;letter-spacing:-.25px}
+.data-viz-grid>.data-viz-card .card-sub{font-size:10px}
+.data-viz-grid>.data-viz-card .recharts-wrapper{margin-inline:auto}
+.data-viz-grid .recharts-legend-wrapper{font-size:10px!important}
+.data-viz-grid .recharts-legend-item{margin-right:9px!important}
+.data-viz-grid .recharts-cartesian-axis-tick-value{font-size:9px}
+.data-viz-grid .recharts-tooltip-wrapper .recharts-default-tooltip{border-radius:12px!important;box-shadow:0 10px 28px rgba(42,34,55,.14)!important}
+.data-viz-grid .recharts-pie-sector path{filter:drop-shadow(0 2px 3px rgba(40,35,50,.12));transition:filter .18s ease,opacity .18s ease}
+.data-viz-grid .recharts-pie-sector:hover path{filter:drop-shadow(0 4px 7px rgba(40,35,50,.22))}
+.data-viz-grid .recharts-bar-rectangle path{filter:drop-shadow(0 2px 3px rgba(40,35,50,.10))}
+@media(max-width:900px){.data-viz-grid{grid-template-columns:1fr}.data-viz-grid>.data-viz-card{padding:14px}.data-viz-grid>.data-viz-card [style*="height: 184px"]{height:176px!important}}
