@@ -252,7 +252,7 @@ export function TwoLayerMLTab({ initialTab = 'models' }: { initialTab?: 'models'
                 {(candidatesData.candidates || []).map((c: any) => (
                   <tr key={c.id}>
                     <td><strong>{c.algorithm_name}</strong></td>
-                    <td><span className={`badge ${c.source_layer === 'TALLY' ? 'badge-indigo' : 'badge-amber'}`}>{c.source_layer}</span></td>
+                    <td><span className={`badge ${c.source_layer === 'TALLY' ? 'badge-copper' : 'badge-amber'}`}>{c.source_layer}</span></td>
                     <td>{c.horizon}</td>
                     {c.is_insufficient_data ? (
                       <td colSpan={6} style={{ color: '#858680', fontStyle: 'italic' }}>
@@ -270,7 +270,7 @@ export function TwoLayerMLTab({ initialTab = 'models' }: { initialTab?: 'models'
                       </>
                     )}
                     <td>
-                      <span className={`badge ${c.status === 'production' ? 'badge-green' : c.status === 'retired' ? 'badge-slate' : 'badge-indigo'}`}>
+                      <span className={`badge ${c.status === 'production' ? 'badge-green' : c.status === 'retired' ? 'badge-slate' : 'badge-copper'}`}>
                         {c.status}
                       </span>
                     </td>
@@ -326,7 +326,7 @@ export function TwoLayerMLTab({ initialTab = 'models' }: { initialTab?: 'models'
                   {uploads.map((u) => (
                     <tr key={u.upload_id}>
                       <td><code>{u.upload_id}</code></td>
-                      <td><span className={`badge ${u.source_system === 'TALLY' ? 'badge-indigo' : 'badge-green'}`}>{u.source_system}</span></td>
+                      <td><span className={`badge ${u.source_system === 'TALLY' ? 'badge-copper' : 'badge-green'}`}>{u.source_system}</span></td>
                       <td>{u.filename}</td>
                       <td>{fmtNum(u.row_count)}</td>
                       <td>{u.date_min || '—'} → {u.date_max || '—'}</td>
@@ -402,7 +402,7 @@ export function TwoLayerMLTab({ initialTab = 'models' }: { initialTab?: 'models'
                 <div>
                   <strong><code>{r.pipeline_run_id}</code></strong> — {r.stage} ({r.progress_pct}%)
                 </div>
-                <span className={`badge ${r.status === 'completed' ? 'badge-green' : r.status === 'failed' ? 'badge-red' : 'badge-indigo'}`}>{r.status}</span>
+                <span className={`badge ${r.status === 'completed' ? 'badge-green' : r.status === 'failed' ? 'badge-red' : 'badge-copper'}`}>{r.status}</span>
               </div>
               <div style={{ height: 6, borderRadius: 99, background: '#eae8e3', margin: '8px 0', overflow: 'hidden' }}>
                 <div style={{ width: `${r.progress_pct}%`, height: '100%', background: r.status === 'failed' ? '#c95e59' : '#A9754C', transition: 'width 0.3s ease' }} />
@@ -436,7 +436,7 @@ export function TwoLayerMLTab({ initialTab = 'models' }: { initialTab?: 'models'
                 <option value="BranchID">By Branch</option>
                 <option value="ItemDesc">By Product</option>
               </PremiumSelect>
-              <span className="badge badge-indigo">
+              <span className="badge badge-copper">
                 Total: <AnimatedNumber value={fcData.total_qty} format={fmtNum} /> units · <AnimatedNumber value={fcData.total_value} format={fmtINR} />
               </span>
             </div>
@@ -509,7 +509,7 @@ export function TwoLayerMLTab({ initialTab = 'models' }: { initialTab?: 'models'
                 {(trending.rows || []).map((r: any, i: number) => (
                   <tr key={i}>
                     <td><strong>{trendLevel === 'product' ? r.ItemDesc : trendLevel === 'subcategory' ? `${r.CategoryID} / ${r.SubcategoryID}` : r.CategoryID}</strong></td>
-                    <td><span className="badge badge-indigo">{r.trend_score}</span></td>
+                    <td><span className="badge badge-copper">{r.trend_score}</span></td>
                     <td>{fmtNum(r.forecast_qty)} units ({fmtINR(r.forecast_value)})</td>
                     <td style={{ color: r.momentum_pct >= 0 ? '#8A7658' : '#c95e59', fontWeight: 600 }}>{r.momentum_pct > 0 ? '+' : ''}{r.momentum_pct}%</td>
                     <td><span className={`badge ${r.confidence === 'High' ? 'badge-green' : r.confidence === 'Medium' ? 'badge-amber' : 'badge-red'}`}>{r.confidence}</span></td>
