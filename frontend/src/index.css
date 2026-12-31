@@ -1071,9 +1071,9 @@ select option:checked{background:#eeeafb;color:#5e50ad;font-weight:750}
   .sidebar .nav-item{flex-basis:21px!important;height:21px!important;min-height:21px!important;font-size:8.5px!important}
 }
 
-/* Chart motion: horizontal rise/grow only — never fade in */
+/* Shared chart motion: applies to every dashboard page and every Recharts bar */
 @keyframes snusha-chart-grow-x-only {
-  from { transform: scaleX(.04); }
+  from { transform: scaleX(.02); }
   to { transform: scaleX(1); }
 }
 .recharts-bar-rectangle {
