@@ -210,7 +210,7 @@ export function ActionsTab() {
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(175px, 1fr))', gap: 10 }}>
               {(liq.tiers || []).map((t: any) => (
                 <div key={t.age_bucket} style={{ padding: 12, borderRadius: 10, border: '1px solid #eae8e3', background: t.requires_approval ? '#fef2f2' : '#f7f6f3' }}>
-                  <div style={{ fontSize: 11.5, fontWeight: 700, color: t.requires_approval ? '#c95e59' : '#4c4d47' }}>{t.age_bucket}</div>
+                  <div style={{ fontSize: 11.5, fontWeight: 700, color: t.requires_approval ? '#98634F' : '#4c4d47' }}>{t.age_bucket}</div>
                   <div style={{ fontSize: 20, fontWeight: 800, marginTop: 4 }}>{t.target_margin_pct === 0 ? '≤0%' : `${t.target_margin_pct}%`}</div>
                   <div style={{ fontSize: 11, color: '#858680', marginTop: 3 }}>{t.action}</div>
                 </div>
@@ -258,7 +258,7 @@ export function ActionsTab() {
                           </button>
                         )}
                         {r.requires_approval && r.approval_status === 'Approved' && (
-                          <span style={{ fontSize: 11.5, color: '#3e9b64' }}>by {r.approved_by}</span>
+                          <span style={{ fontSize: 11.5, color: '#8A7658' }}>by {r.approved_by}</span>
                         )}
                       </td>
                     </tr>
@@ -338,7 +338,7 @@ export function ActionsTab() {
                       <td><strong>{r.recommended_qty}</strong></td>
                       <td>{fmtINR(r.unit_margin)}</td>
                       <td>{fmtINR(r.transfer_cost_per_unit)}</td>
-                      <td style={{ color: '#3e9b64', fontWeight: 700 }}>{fmtINR(r.expected_net_gain)}</td>
+                      <td style={{ color: '#8A7658', fontWeight: 700 }}>{fmtINR(r.expected_net_gain)}</td>
                       <td><span className={`badge ${r.priority === 'Urgent' ? 'badge-red' : 'badge-indigo'}`}>{r.priority}</span></td>
                     </tr>
                   ))}
