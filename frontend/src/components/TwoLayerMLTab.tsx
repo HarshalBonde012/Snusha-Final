@@ -449,15 +449,15 @@ export function TwoLayerMLTab({ initialTab = 'models' }: { initialTab?: 'models'
             <h3 className="card-title" style={{ marginBottom: 10 }}>Forecast with Uncertainty Bounds ({horizonFilter})</h3>
             <div style={{ width: '100%', height: 290 }}>
               <ResponsiveContainer>
-                <BarChart data={(fcData.rows || []).slice(0, 10)}>
+                <BarChart key={JSON.stringify(fcData.rows || [])} data={(fcData.rows || []).slice(0, 10)}>
                   <CartesianGrid strokeDasharray="3 3" stroke="#eae8e3" />
                   <XAxis dataKey={fcGroup} fontSize={10.5} />
                   <YAxis fontSize={11} />
                   <Tooltip />
                   <Legend />
-                  <Bar dataKey="lower_qty" name="Lower Bound (Units)" fill="#aebfd0"  isAnimationActive={true} animationDuration={900} animationEasing="ease-out" />
-                  <Bar dataKey="forecast_qty" name="Forecast (Units)" fill="#9459c4"  isAnimationActive={true} animationDuration={900} animationEasing="ease-out" />
-                  <Bar dataKey="upper_qty" name="Upper Bound (Units)" fill="#d18bd0"  isAnimationActive={true} animationDuration={900} animationEasing="ease-out" />
+                  <Bar dataKey="lower_qty" name="Lower Bound (Units)" fill="#aebfd0"  isAnimationActive={true} animationBegin={0} animationDuration={900} isAnimationActive={true} animationEasing="ease-out" />
+                  <Bar dataKey="forecast_qty" name="Forecast (Units)" fill="#9459c4"  isAnimationActive={true} animationBegin={0} animationDuration={900} isAnimationActive={true} animationEasing="ease-out" />
+                  <Bar dataKey="upper_qty" name="Upper Bound (Units)" fill="#d18bd0"  isAnimationActive={true} animationBegin={0} animationDuration={900} isAnimationActive={true} animationEasing="ease-out" />
                 </BarChart>
               </ResponsiveContainer>
             </div>
