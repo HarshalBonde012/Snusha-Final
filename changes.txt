@@ -218,3 +218,10 @@ CHANGE-LOG RULE
    - Tightened section labels, brand block, and footer to fit the full menu in the mobile viewport.
    - Explicitly disabled vertical sidebar overflow on mobile.
    - Desktop navigation is unaffected.
+
+
+30. Consistent chart entrance animations across dashboard pages
+   - Enabled Recharts entrance animations for bar, pie, and area series across Overview, Sales, Inward & Payments, Stock & Valuation, Suppliers, Product Catalogue, and Forecast chart components.
+   - Applied a consistent 900ms ease-out animation so charts animate when their page mounts/opens, matching the Overview experience.
+   - Existing chart data, calculations, API calls, and business logic are unchanged.
+   - No database or backend changes.
