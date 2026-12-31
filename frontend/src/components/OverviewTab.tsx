@@ -111,7 +111,7 @@ export function OverviewTab({ data, onNavigate }: { data: any; onNavigate: (tab:
           <div style={{ width: '100%', height: 280 }}>
             <ResponsiveContainer>
               <BarChart data={data.liquidation_buckets || []}>
-                <CartesianGrid strokeDasharray="3 3" stroke="rgba(167,184,255,.12)" />
+                <CartesianGrid strokeDasharray="3 3" stroke="#eeece8" />
                 <XAxis dataKey="age_bucket" fontSize={10.5} />
                 <YAxis fontSize={11} tickFormatter={(v) => `₹${(v / 100000).toFixed(0)}L`} />
                 <Tooltip formatter={(v: any) => fmtINR(v)} />
@@ -174,8 +174,8 @@ export function OverviewTab({ data, onNavigate }: { data: any; onNavigate: (tab:
                 {k.transfers_count || 0}
               </div>
             </div>
-            <div style={{ padding: 12, background: 'rgba(13,21,42,.72)', borderRadius: 8, border: '1px solid rgba(167,184,255,.14)' }}>
-              <div style={{ fontSize: 11, color: '#929dbb', fontWeight: 600 }}>SUPPLIER ORDERS</div>
+            <div style={{ padding: 12, background: '#faf9f6', borderRadius: 8, border: '1px solid #eae8e3' }}>
+              <div style={{ fontSize: 11, color: '#858680', fontWeight: 600 }}>SUPPLIER ORDERS</div>
               <div style={{ fontSize: 20, fontWeight: 800, marginTop: 4 }}>
                 <PackageCheck size={16} color="#3e9b64" style={{ marginRight: 6 }} />
                 {k.orders_count || 0}
