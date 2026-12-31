@@ -100,8 +100,8 @@ export function OverviewTab({ data, onNavigate }: { data: any; onNavigate: (tab:
                   labelStyle={{ color: "#77717c", fontWeight: 600, marginBottom: 5 }}
                   cursor={{ stroke: "#d8d0df", strokeDasharray: "3 5" }}
                 />
-                <Area type="monotone" dataKey="revenue" name="Revenue" stroke="#8956c7" strokeWidth={3.2} strokeLinecap="round" fill="url(#snushaRevenueSoftGradient)" dot={false} activeDot={{ r: 6, stroke: "#8956c7", strokeWidth: 3, fill: "#fff" }} / isAnimationActive={true} animationDuration={900} animationEasing="ease-out">
-                <Area type="monotone" dataKey="gross_profit" name="Gross Profit" stroke="#4e9a9b" strokeWidth={2.4} strokeLinecap="round" fill="url(#snushaProfitSoftGradient)" dot={false} activeDot={{ r: 5, stroke: "#4e9a9b", strokeWidth: 2.5, fill: "#fff" }} / isAnimationActive={true} animationDuration={900} animationEasing="ease-out">
+                <Area type="monotone" dataKey="revenue" name="Revenue" stroke="#8956c7" strokeWidth={3.2} strokeLinecap="round" fill="url(#snushaRevenueSoftGradient)" dot={false} activeDot={{ r: 6, stroke: "#8956c7", strokeWidth: 3, fill: "#fff" }} isAnimationActive={true} animationDuration={900} animationEasing="ease-out" />
+                <Area type="monotone" dataKey="gross_profit" name="Gross Profit" stroke="#4e9a9b" strokeWidth={2.4} strokeLinecap="round" fill="url(#snushaProfitSoftGradient)" dot={false} activeDot={{ r: 5, stroke: "#4e9a9b", strokeWidth: 2.5, fill: "#fff" }} isAnimationActive={true} animationDuration={900} animationEasing="ease-out" />
                 <Legend iconType="circle" iconSize={7} wrapperStyle={{ paddingTop: 12, fontSize: 11, color: "#85818a" }} />
               </ComposedChart>
             </ResponsiveContainer>
