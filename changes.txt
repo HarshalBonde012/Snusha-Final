@@ -170,3 +170,9 @@ CHANGE-LOG RULE
    - Added in-menu search for dropdowns with more than seven options.
    - Replaced native selects across Data, Forecast, Reports, Suppliers/Products, and Two-Layer ML components while preserving existing values and onChange handlers.
    - No backend, API, database, or business-logic changes.
+
+
+23. Custom dropdown wrapper conflict fix
+   - Removed legacy native-select border, background chevron, padding and shadow styles from custom dropdown wrapper classes.
+   - Ensured only the custom trigger renders the visible border and chevron, preventing nested/doubled controls across the dashboard.
+   - Kept dropdown menu behavior and filtering unchanged.
