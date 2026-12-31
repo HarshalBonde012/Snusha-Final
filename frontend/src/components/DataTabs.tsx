@@ -85,7 +85,7 @@ export function PipelineTab({ onPipelineComplete }: { onPipelineComplete: () => 
               <h3 className="card-title">Upload Excel File</h3>
               <p className="card-sub">Supports Sales, Inward, Stock, Product, Supplier &amp; Returns</p>
             </div>
-            <UploadCloud size={18} color="#9662b8" />
+            <UploadCloud size={18} color="#A9754C" />
           </div>
           <div className="filter-bar">
             <PremiumSelect className="select" value={uploadType} onChange={(e) => setUploadType(e.target.value)}>
@@ -192,10 +192,10 @@ export function SalesTab() {
             <span className="sales-chart-tag purple">₹ REVENUE</span>
           </div>
           <div className="sales-category-chart"><ResponsiveContainer key={JSON.stringify(salesChartData)}><BarChart key={JSON.stringify(salesChartData)} data={salesChartData} margin={{ top: 14, right: 16, left: 8, bottom: 24 }} barCategoryGap="24%">
-            <CartesianGrid vertical={false} stroke="#eceef5" strokeDasharray="3 6"/>
-            <XAxis dataKey="category" axisLine={false} tickLine={false} interval={0} tick={{ fill:"#7e8495",fontSize:10,fontWeight:600 }}/>
-            <YAxis axisLine={false} tickLine={false} tick={{ fill:"#9297a6",fontSize:10 }} tickFormatter={(v:any)=>v>=10000000?(v/10000000).toFixed(1)+"Cr":v>=100000?(v/100000).toFixed(0)+"L":fmtNum(v)}/>
-            <Tooltip cursor={{ fill:"rgba(105,91,190,.055)",radius:8 }} formatter={(v:any)=>fmtINR(v)} contentStyle={{border:"1px solid #e8e8f0",borderRadius:13,boxShadow:"0 10px 26px rgba(40,43,68,.10)",fontSize:11}}/>
+            <CartesianGrid vertical={false} stroke="#E9E1D7" strokeDasharray="3 6"/>
+            <XAxis dataKey="category" axisLine={false} tickLine={false} interval={0} tick={{ fill:"#897B6F",fontSize:10,fontWeight:600 }}/>
+            <YAxis axisLine={false} tickLine={false} tick={{ fill:"#897B6F",fontSize:10 }} tickFormatter={(v:any)=>v>=10000000?(v/10000000).toFixed(1)+"Cr":v>=100000?(v/100000).toFixed(0)+"L":fmtNum(v)}/>
+            <Tooltip cursor={{ fill:"rgba(169,117,76,.055)",radius:8 }} formatter={(v:any)=>fmtINR(v)} contentStyle={{border:"1px solid #E5D8CA",borderRadius:13,boxShadow:"0 10px 26px rgba(33,28,25,.10)",fontSize:11}}/>
             <Bar key={JSON.stringify(salesChartData)} dataKey="revenue" name="Revenue" radius={[9,9,3,3]} maxBarSize={64} animationDuration={1400} isAnimationActive={true} animationBegin={0} animationEasing="ease-out">{salesChartData.map((_:any,i:number)=><Cell key={i} fill={['#75452F','#A65F3B','#C77B4A','#D99A62','#E8B982','#B87955','#F0D6B8','#8D6244','#C18B68','#6F4C37'][i%6]}/>)}</Bar>
           </BarChart></ResponsiveContainer></div>
           <div className="sales-chart-foot"><span><i className="sales-foot-dot purple-dot"/> Revenue contribution by category</span><strong>{salesChartData.length} categories</strong></div>
@@ -208,8 +208,8 @@ export function SalesTab() {
           <div className="sales-units-chart">
             <ResponsiveContainer key={JSON.stringify(salesChartData)}><PieChart key={JSON.stringify(salesChartData)}>
               <Pie key={JSON.stringify(salesChartData)} data={salesChartData} dataKey="units" nameKey="category" cx="50%" cy="48%" outerRadius={91} innerRadius={65} paddingAngle={2} stroke="none" cornerRadius={4} animationDuration={1400} isAnimationActive={true} animationBegin={0} animationEasing="ease-out">{salesChartData.map((_:any,i:number)=><Cell key={i} fill={['#75452F','#A65F3B','#C77B4A','#D99A62','#E8B982','#F0D6B8'][i%6]}/>)}</Pie>
-              <Tooltip formatter={(v:any)=>fmtNum(v)+" units"} contentStyle={{border:"1px solid #e8e8f0",borderRadius:13,boxShadow:"0 10px 26px rgba(40,43,68,.10)",fontSize:11}}/>
-              <Legend verticalAlign="bottom" height={30} iconType="circle" iconSize={7} wrapperStyle={{fontSize:10,color:"#777e90"}}/>
+              <Tooltip formatter={(v:any)=>fmtNum(v)+" units"} contentStyle={{border:"1px solid #E5D8CA",borderRadius:13,boxShadow:"0 10px 26px rgba(33,28,25,.10)",fontSize:11}}/>
+              <Legend verticalAlign="bottom" height={30} iconType="circle" iconSize={7} wrapperStyle={{fontSize:10,color:"#897B6F"}}/>
             </PieChart></ResponsiveContainer>
             <div className="sales-donut-center"><strong>{fmtNum(salesChartData.reduce((n:any,row:any)=>n+Number(row.units||0),0))}</strong><span>TOTAL UNITS</span></div>
           </div>
@@ -321,7 +321,7 @@ export function InwardPaymentsTab() {
         </button>
       </div>
 
-      {subTab === 'payments' && <div className="grid-2" style={{ marginBottom: 16 }}><div className="card data-viz-card"><div className="card-header"><div><h3 className="card-title">Payment Status Mix</h3><p className="card-sub">Paid vs unpaid bills from payment data</p></div></div><div style={{height:205}}>{Number(paidCount||0)+Number(unpaidCount||0)>0 ? <ResponsiveContainer key={`${paidCount}-${unpaidCount}`}><PieChart key={`${paidCount}-${unpaidCount}`}><Pie key={`${paidCount}-${unpaidCount}`} data={[{name:'Paid',value:Number(paidCount||0)},{name:'Unpaid',value:Number(unpaidCount||0)}]} dataKey="value" nameKey="name" innerRadius={52} outerRadius={82} stroke="none" strokeWidth={0} isAnimationActive={true} animationBegin={0} animationDuration={1400} animationEasing="ease-out"><Cell fill="#279B79"/><Cell fill="#F06B62"/></Pie><Tooltip/><Legend/></PieChart></ResponsiveContainer> : <div style={{height:'100%',display:'flex',alignItems:'center',justifyContent:'center',padding:'20px',textAlign:'center',color:'#9297a6',fontSize:13,fontWeight:500}}>There is no data available for this category.</div>}</div></div><div className="card data-viz-card"><div className="card-header"><div><h3 className="card-title">Upcoming & Overdue Payments</h3><p className="card-sub">Amount distribution from payment summary</p></div></div><div style={{height:205}}><ResponsiveContainer key={`${payData.summary?.overdue_amount}-${payData.summary?.due_30_amount}`}><BarChart key={`${payData.summary?.overdue_amount}-${payData.summary?.due_30_amount}`} data={[{type:'Overdue',amount:Number(payData.summary?.overdue_amount||0)},{type:'Due ≤30d',amount:Number(payData.summary?.due_30_amount||0)}]}><CartesianGrid vertical={false} strokeDasharray="3 6"/><XAxis dataKey="type"/><YAxis hide/><Tooltip formatter={(v:any)=>fmtINR(v)}/><Bar key={`${payData.summary?.overdue_amount}-${payData.summary?.due_30_amount}`} dataKey="amount" name="Amount due" radius={[8,8,0,0]} isAnimationActive={true} animationBegin={0} animationDuration={1400} animationEasing="ease-out"><Cell fill="#e4ad58"/><Cell fill="#5ca9c8"/></Bar></BarChart></ResponsiveContainer></div></div></div>}
+      {subTab === 'payments' && <div className="grid-2" style={{ marginBottom: 16 }}><div className="card data-viz-card"><div className="card-header"><div><h3 className="card-title">Payment Status Mix</h3><p className="card-sub">Paid vs unpaid bills from payment data</p></div></div><div style={{height:205}}>{Number(paidCount||0)+Number(unpaidCount||0)>0 ? <ResponsiveContainer key={`${paidCount}-${unpaidCount}`}><PieChart key={`${paidCount}-${unpaidCount}`}><Pie key={`${paidCount}-${unpaidCount}`} data={[{name:'Paid',value:Number(paidCount||0)},{name:'Unpaid',value:Number(unpaidCount||0)}]} dataKey="value" nameKey="name" innerRadius={52} outerRadius={82} stroke="none" strokeWidth={0} isAnimationActive={true} animationBegin={0} animationDuration={1400} animationEasing="ease-out"><Cell fill="#8A7658"/><Cell fill="#A96C54"/></Pie><Tooltip/><Legend/></PieChart></ResponsiveContainer> : <div style={{height:'100%',display:'flex',alignItems:'center',justifyContent:'center',padding:'20px',textAlign:'center',color:'#897B6F',fontSize:13,fontWeight:500}}>There is no data available for this category.</div>}</div></div><div className="card data-viz-card"><div className="card-header"><div><h3 className="card-title">Upcoming & Overdue Payments</h3><p className="card-sub">Amount distribution from payment summary</p></div></div><div style={{height:205}}><ResponsiveContainer key={`${payData.summary?.overdue_amount}-${payData.summary?.due_30_amount}`}><BarChart key={`${payData.summary?.overdue_amount}-${payData.summary?.due_30_amount}`} data={[{type:'Overdue',amount:Number(payData.summary?.overdue_amount||0)},{type:'Due ≤30d',amount:Number(payData.summary?.due_30_amount||0)}]}><CartesianGrid vertical={false} strokeDasharray="3 6"/><XAxis dataKey="type"/><YAxis hide/><Tooltip formatter={(v:any)=>fmtINR(v)}/><Bar key={`${payData.summary?.overdue_amount}-${payData.summary?.due_30_amount}`} dataKey="amount" name="Amount due" radius={[8,8,0,0]} isAnimationActive={true} animationBegin={0} animationDuration={1400} animationEasing="ease-out"><Cell fill="#C77B4A"/><Cell fill="#A65F3B"/></Bar></BarChart></ResponsiveContainer></div></div></div>}
       {subTab === 'inward' && <div className="card" style={{marginBottom:16}}><div className="card-header"><div><h3 className="card-title">Inward Cost by Store</h3><p className="card-sub">Current inward ledger records only</p></div></div><div style={{height:205}}><ResponsiveContainer key={JSON.stringify(iwData.rows)}><BarChart key={JSON.stringify(iwData.rows)} data={Object.values((iwData.rows||[]).reduce((a:any,r:any)=>{const k=r.store||'Unknown';a[k]=a[k]||{store:k,total:0};a[k].total+=Number(r.total_cost||0);return a;},{}))}><CartesianGrid vertical={false} strokeDasharray="3 6"/><XAxis dataKey="store"/><YAxis hide/><Tooltip formatter={(v:any)=>fmtINR(v)}/><Bar key={JSON.stringify(iwData.rows)} dataKey="total" name="Inward value" radius={[8,8,0,0]} isAnimationActive={true} animationBegin={0} animationDuration={1400} animationEasing="ease-out">{Object.values((iwData.rows||[]).reduce((a:any,r:any)=>{const k=r.store||"Unknown";a[k]=a[k]||{store:k};return a;},{})).map((_:any,i:number)=><Cell key={i} fill={["#75452F","#A65F3B","#C77B4A","#D99A62","#E8B982","#B87955","#F0D6B8","#8D6244","#C18B68","#6F4C37"][i%10]}/>)}</Bar></BarChart></ResponsiveContainer></div></div>}
 
       {subTab === 'payments' && (
@@ -341,11 +341,11 @@ export function InwardPaymentsTab() {
             </div>
             <div className="kpi-card">
               <div className="kpi-label">Overdue (Estimated)</div>
-              <div className="kpi-value" style={{ color: '#c95e59' }}><AnimatedNumber value={payData.summary?.overdue_amount} format={fmtINR} /></div>
+              <div className="kpi-value" style={{ color: '#98634F' }}><AnimatedNumber value={payData.summary?.overdue_amount} format={fmtINR} /></div>
             </div>
             <div className="kpi-card">
               <div className="kpi-label">Due ≤ 30 Days</div>
-              <div className="kpi-value" style={{ color: '#c58a2b' }}><AnimatedNumber value={payData.summary?.due_30_amount} format={fmtINR} /></div>
+              <div className="kpi-value" style={{ color: '#956B3D' }}><AnimatedNumber value={payData.summary?.due_30_amount} format={fmtINR} /></div>
             </div>
             <div className="kpi-card">
               <div className="kpi-label">Marked Paid / Unpaid</div>
