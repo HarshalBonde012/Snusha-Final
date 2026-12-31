@@ -278,3 +278,8 @@ CHANGE-LOG RULE
 - Added a distinctive executive welcome hero above the Overview KPI cards with a concise business-intelligence message and custom SNUSHA visual motif.
 - Introduced a restrained charcoal, muted-lilac, and warm-metal accent treatment with subtle geometric detailing, responsive sizing, and clear visual hierarchy.
 - Existing dashboard metrics, chart data, calculations, APIs, backend, database, and ML logic are unchanged.
+
+42. Removed Overview welcome hero and unified dashboard visual polish (frontend)
+- Removed the added welcome/hero banner from Overview; no hero page or hero section is part of the dashboard design.
+- Added a restrained shared visual refinement for dashboard surfaces, cards, headings, controls, form focus states, and tables to create a more consistent premium interface across pages.
+- Existing page structure, business data, metrics, chart values, calculations, APIs, backend, database, and ML logic remain unchanged.
