@@ -24,10 +24,10 @@ FRONTEND CHANGES
    - Increased visual clarity of cards, headings, KPI values, navigation, borders, and chart labels.
    - Kept the light pastel visual direction.
 
-5. Brighter dashboard colour system
-   - Increased overall page brightness with a crisp cool-white and pale-blue background.
-   - Strengthened text contrast and refreshed sidebar, cards, buttons, tabs, tables, badges and chart surfaces with brighter lavender, blue and soft-green accents.
-   - Kept the dashboard in a light theme without changing data, calculations or workflows.
+5. Chart colour enhancement
+   - Restored the original neutral dashboard background, sidebar, cards, buttons, tables and navigation styling.
+   - Brightened chart-only colours for revenue/profit lines and areas, forecast bars, liquidation bars and two-layer forecast series using clearer purple, blue, teal, green, coral and gold tones.
+   - No data, calculations, APIs or workflows were changed.
 
 4. Upload navigation and separate upload destinations
    - Added a topbar Upload dropdown with two destinations: Uploads and Tally & ERP.
