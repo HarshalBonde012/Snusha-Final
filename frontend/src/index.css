@@ -1281,3 +1281,188 @@ tbody tr:hover{background:#fcf9fc}
   .nav-item.active{color:#fffaf3}
   .nav-item:hover{color:#fff;background:rgba(255,255,255,.075)}
 }
+
+
+/* URBANBITE 2.0 INSPIRED — complete editorial royal dashboard language */
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap');
+:root{
+  --snusha-ink:#211c19;
+  --snusha-paper:#fbf8f3;
+  --snusha-cream:#f4eee6;
+  --snusha-gold:#c88f5b;
+  --snusha-muted:#85796e;
+  --snusha-line:rgba(48,39,32,.14);
+  --snusha-deep:#211c19;
+  font-family:'DM Sans',sans-serif;
+  color:#211c19;
+  background:#fbf8f3;
+}
+body{font-family:'DM Sans',sans-serif;background:#fbf8f3;color:#211c19}
+.app-shell,.main-area,.content{background:#fbf8f3}
+.sidebar{
+  background:#211c19;
+  color:#f8f2ea;
+  border-right:1px solid #171310;
+  box-shadow:8px 0 28px rgba(33,28,25,.09);
+}
+.brand{border-bottom:1px solid rgba(255,255,255,.12)}
+.brand-badge{
+  border:1px solid #c88f5b;
+  color:#d9a878;
+  background:transparent;
+  border-radius:2px;
+  box-shadow:none;
+  font:600 23px 'Playfair Display',serif;
+}
+.brand h1{font:700 17px 'Playfair Display',serif;letter-spacing:.8px;color:#fffaf4}
+.brand span{font:700 8px 'DM Sans',sans-serif;letter-spacing:1.7px;color:#b8a99b}
+.nav-section{color:#9e9186;font-size:8px;letter-spacing:1.8px}
+.nav-item{
+  min-height:40px;
+  border-radius:2px;
+  color:#c9beb3;
+  font-size:11px;
+  font-weight:600;
+  letter-spacing:.1px;
+}
+.nav-item svg{color:#aa9c90}
+.nav-item:hover{transform:none;color:#fff;background:rgba(255,255,255,.065)}
+.nav-item.active{
+  color:#fffaf4;
+  border-color:rgba(200,143,91,.24);
+  border-radius:2px;
+  background:rgba(200,143,91,.13);
+  box-shadow:inset 2px 0 0 #c88f5b;
+}
+.nav-item.active svg{color:#d5a477}
+.nav-active-mark{background:#c88f5b;box-shadow:0 0 0 3px rgba(200,143,91,.12)}
+.sidebar-footer{border-top:1px solid rgba(255,255,255,.12);color:#c1b4a8}
+.sidebar-footer>div:last-child{color:#95877b!important}
+.topbar{
+  min-height:91px;
+  padding:16px 34px;
+  background:rgba(251,248,243,.96);
+  border-bottom:1px solid rgba(48,39,32,.13);
+  box-shadow:0 3px 15px rgba(33,28,25,.025);
+  backdrop-filter:blur(14px);
+}
+.topbar-eyebrow{color:#9b704c;font-size:8px;letter-spacing:1.8px}
+.topbar-eyebrow-mark{background:#c88f5b;box-shadow:0 0 0 4px rgba(200,143,91,.12)}
+.topbar-title h2{
+  color:#211c19;
+  font:600 25px/1.15 'Playfair Display',serif;
+  letter-spacing:-.35px;
+}
+.topbar-title p{color:#85796e;font-size:11px}
+.content{max-width:1880px;padding:30px 34px 54px}
+.card,.kpi-card,.product-card,.data-viz-grid>.data-viz-card,.data-page>.card,.data-page>.grid-2>.card,.data-page>.data-viz-grid>.card{
+  border:1px solid rgba(48,39,32,.12);
+  border-radius:5px;
+  background:#fffdfa;
+  box-shadow:0 4px 16px rgba(33,28,25,.035);
+}
+.card{padding:21px 22px}
+.card:hover,.data-page>.card:hover,.data-page>.grid-2>.card:hover,.data-page>.data-viz-grid>.card:hover{
+  border-color:rgba(200,143,91,.42);
+  box-shadow:0 9px 23px rgba(33,28,25,.065);
+  transform:translateY(-1px);
+}
+.card-header{margin-bottom:19px}
+.card-title,.data-page .card-title{
+  color:#211c19;
+  font:600 17px/1.3 'Playfair Display',serif;
+  letter-spacing:-.15px;
+}
+.card-sub,.data-page .card-sub{color:#85796e;font-size:10.5px}
+.kpi-card{
+  min-height:126px;
+  padding:19px 20px;
+  border-radius:5px;
+  background:#fffdfa;
+}
+.kpi-card:after{
+  width:110px;height:110px;right:-55px;top:-62px;
+  background:radial-gradient(circle,rgba(200,143,91,.14),rgba(200,143,91,.02) 68%,transparent 70%);
+}
+.kpi-label,.data-page .kpi-label{
+  color:#9b704c;
+  font-size:8.5px;
+  letter-spacing:1.3px;
+}
+.kpi-value,.data-page .kpi-value{
+  color:#211c19;
+  font:700 clamp(21px,1.8vw,28px)/1.2 'Playfair Display',serif;
+  letter-spacing:-.45px;
+}
+.kpi-note,.data-page .kpi-note{color:#85796e}
+.btn{
+  min-height:38px;
+  padding:9px 14px;
+  border:1px solid rgba(48,39,32,.18);
+  border-radius:2px;
+  color:#4f453d;
+  background:#fffdfa;
+  box-shadow:none;
+  font-size:10px;
+  font-weight:700;
+  letter-spacing:.65px;
+  text-transform:uppercase;
+}
+.btn:hover:not(:disabled){color:#211c19;border-color:#c88f5b;background:#f7f0e8}
+.btn-primary{
+  color:#fff;
+  border-color:#211c19;
+  background:#211c19;
+  box-shadow:none;
+}
+.btn-primary:hover:not(:disabled){color:#211c19;border-color:#c88f5b;background:#c88f5b}
+.tabs{
+  padding:4px;
+  border:1px solid rgba(48,39,32,.13);
+  border-radius:2px;
+  background:#f1ebe3;
+}
+.tab-btn{
+  padding:9px 14px;
+  border-radius:1px;
+  color:#75695f;
+  font-size:10px;
+  letter-spacing:.2px;
+}
+.tab-btn.active{color:#fff;background:#211c19;box-shadow:none}
+.table-wrap{border:1px solid rgba(48,39,32,.13);border-radius:3px;background:#fffdfa;box-shadow:none}
+th{
+  padding:13px 15px;
+  color:#8d7661;
+  background:#f5efe7;
+  border-bottom:1px solid rgba(48,39,32,.12);
+  font-size:8px;
+  letter-spacing:1.25px;
+}
+td{padding:13px 15px;color:#51473f;border-bottom:1px solid #f0ebe4}
+tbody tr:hover{background:#fbf7f1}
+.input,.select,input.input,select.select,textarea.input{
+  min-height:39px;
+  border:1px solid rgba(48,39,32,.17);
+  border-radius:3px;
+  color:#352d27;
+  background:#fffdfa;
+}
+.input:focus,.select:focus{border-color:#c88f5b;box-shadow:0 0 0 3px rgba(200,143,91,.12)}
+.badge-indigo{color:#805b3d;background:#f6eee5;border-color:#ead8c5}
+.summary-banner{border-color:#e7d9c9;border-radius:3px;background:#f7f0e8}
+.pipeline-steps .step-card{border:1px solid rgba(48,39,32,.13);border-radius:3px;background:#fffdfa}
+.data-viz-grid>.data-viz-card .card-title{font:600 16px 'Playfair Display',serif;color:#211c19}
+.data-viz-grid>.data-viz-card .card-sub{color:#85796e}
+.data-viz-grid .recharts-cartesian-grid line{stroke:#eee7df}
+.data-viz-grid .recharts-text,.recharts-text,.recharts-legend-item-text{fill:#85796e!important;color:#85796e!important}
+.recharts-tooltip-wrapper .recharts-default-tooltip{border:1px solid #e8ded2!important;border-radius:3px!important;background:#fffdfa!important;box-shadow:0 8px 24px rgba(33,28,25,.10)!important}
+.product-card:hover{border-color:#c88f5b}
+@media(max-width:760px){
+  .sidebar{background:#211c19;border-bottom:1px solid #171310}
+  .brand{border-bottom-color:rgba(255,255,255,.12)}
+  .topbar{padding:14px 16px}
+  .topbar-title h2{font-size:22px}
+  .content{padding:19px 14px 36px}
+  .card{padding:16px}
+}
