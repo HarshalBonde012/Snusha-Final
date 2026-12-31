@@ -339,3 +339,9 @@ CHANGE-LOG RULE
 - Added separate warm palette shades to each store/category bar in Inward Cost by Store, Stock Value by Store, Sales Revenue by Category and Forecast Revenue Breakdown.
 - Removed global Recharts rules that forced every bar or line/area series to the same color, allowing component-level series colors and donut slice colors to remain visible.
 - Preserved existing chart data, calculations, labels, and animation settings. No backend, API, ML or database changes.
+
+
+57. Removed remaining legacy purple/green styling from Forecast Model & Quick Actions
+- Reworked transfer and supplier-order KPI icon tiles, metric cards, metadata strip, text colors and hover states to the warm cream/espresso/copper palette.
+- Updated forecast revenue area series from purple to warm copper/beige.
+- Frontend styling only; no data, calculation, API, ML or database changes.
