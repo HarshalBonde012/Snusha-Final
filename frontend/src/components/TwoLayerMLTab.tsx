@@ -172,7 +172,7 @@ export function TwoLayerMLTab({ initialTab = 'models' }: { initialTab?: 'models'
       {/* Active Production Model Banner */}
       <div className="summary-banner" style={{ alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap' }}>
         <div style={{ display: 'flex', gap: 12, alignItems: 'center' }}>
-          <Layers size={22} color="#9662b8" />
+          <Layers size={22} color="#A9754C" />
           <div>
             <strong>Two-Layer ML Production Model (Tally Historical + ERP Current)</strong>
             <p style={{ margin: '2px 0 0' }}>
@@ -280,7 +280,7 @@ export function TwoLayerMLTab({ initialTab = 'models' }: { initialTab?: 'models'
                           <CheckCircle2 size={12} /> Choose This Model
                         </button>
                       )}
-                      {c.status === 'production' && <span style={{ fontSize: 12, color: '#3e9b64', fontWeight: 600 }}>Active</span>}
+                      {c.status === 'production' && <span style={{ fontSize: 12, color: '#8A7658', fontWeight: 600 }}>Active</span>}
                     </td>
                   </tr>
                 ))}
@@ -405,7 +405,7 @@ export function TwoLayerMLTab({ initialTab = 'models' }: { initialTab?: 'models'
                 <span className={`badge ${r.status === 'completed' ? 'badge-green' : r.status === 'failed' ? 'badge-red' : 'badge-indigo'}`}>{r.status}</span>
               </div>
               <div style={{ height: 6, borderRadius: 99, background: '#eae8e3', margin: '8px 0', overflow: 'hidden' }}>
-                <div style={{ width: `${r.progress_pct}%`, height: '100%', background: r.status === 'failed' ? '#c95e59' : '#9662b8', transition: 'width 0.3s ease' }} />
+                <div style={{ width: `${r.progress_pct}%`, height: '100%', background: r.status === 'failed' ? '#c95e59' : '#A9754C', transition: 'width 0.3s ease' }} />
               </div>
               <div style={{ fontSize: 11.5, color: '#62635e', fontFamily: 'monospace', maxHeight: 110, overflowY: 'auto' }}>
                 {(r.logs || []).map((l: string, i: number) => <div key={i}>{l}</div>)}
@@ -452,9 +452,9 @@ export function TwoLayerMLTab({ initialTab = 'models' }: { initialTab?: 'models'
                   <YAxis fontSize={11} />
                   <Tooltip />
                   <Legend />
-                  <Bar dataKey="lower_qty" name="Lower Bound (Units)" fill="#aebfd0"  isAnimationActive={true} animationBegin={0} animationDuration={1400} animationEasing="ease-out" />
-                  <Bar dataKey="forecast_qty" name="Forecast (Units)" fill="#9459c4"  isAnimationActive={true} animationBegin={0} animationDuration={1400} animationEasing="ease-out" />
-                  <Bar dataKey="upper_qty" name="Upper Bound (Units)" fill="#d18bd0"  isAnimationActive={true} animationBegin={0} animationDuration={1400} animationEasing="ease-out" />
+                  <Bar dataKey="lower_qty" name="Lower Bound (Units)" fill="#E8CDAA"  isAnimationActive={true} animationBegin={0} animationDuration={1400} animationEasing="ease-out" />
+                  <Bar dataKey="forecast_qty" name="Forecast (Units)" fill="#A9754C"  isAnimationActive={true} animationBegin={0} animationDuration={1400} animationEasing="ease-out" />
+                  <Bar dataKey="upper_qty" name="Upper Bound (Units)" fill="#D9AD83"  isAnimationActive={true} animationBegin={0} animationDuration={1400} animationEasing="ease-out" />
                 </BarChart>
               </ResponsiveContainer>
             </div>
@@ -511,7 +511,7 @@ export function TwoLayerMLTab({ initialTab = 'models' }: { initialTab?: 'models'
                     <td><strong>{trendLevel === 'product' ? r.ItemDesc : trendLevel === 'subcategory' ? `${r.CategoryID} / ${r.SubcategoryID}` : r.CategoryID}</strong></td>
                     <td><span className="badge badge-indigo">{r.trend_score}</span></td>
                     <td>{fmtNum(r.forecast_qty)} units ({fmtINR(r.forecast_value)})</td>
-                    <td style={{ color: r.momentum_pct >= 0 ? '#3e9b64' : '#c95e59', fontWeight: 600 }}>{r.momentum_pct > 0 ? '+' : ''}{r.momentum_pct}%</td>
+                    <td style={{ color: r.momentum_pct >= 0 ? '#8A7658' : '#c95e59', fontWeight: 600 }}>{r.momentum_pct > 0 ? '+' : ''}{r.momentum_pct}%</td>
                     <td><span className={`badge ${r.confidence === 'High' ? 'badge-green' : r.confidence === 'Medium' ? 'badge-amber' : 'badge-red'}`}>{r.confidence}</span></td>
                     <td style={{ whiteSpace: 'normal', maxWidth: 320, fontSize: 12 }}>{r.why_trending}</td>
                   </tr>
