@@ -243,3 +243,8 @@ CHANGE-LOG RULE
 - Added dataset-driven remount keys to Overview monthly revenue/gross-profit and liquidation stock value chart containers and chart components.
 - This ensures the charts initialize after the dashboard API data is present and can run their entrance animation on the initial site load, not only after navigating away and back.
 - No backend, API, database, or business calculation changes.
+
+35. Unified chart entrance motion across dashboard (frontend)
+- Standardized all animated Bar, Pie, and Area series in Overview, Sales, Inward & Payments, Stock & Valuation, Suppliers, Product Catalogue, Forecast, and Two-Layer ML to start at 0ms and animate for 1.4 seconds with the existing ease-out motion.
+- Retained dataset-keyed chart/container remounting so animations can replay when each page receives its data.
+- No backend, API, database, or business calculation changes.
