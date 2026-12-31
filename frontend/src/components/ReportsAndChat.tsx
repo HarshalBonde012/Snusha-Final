@@ -110,7 +110,7 @@ export function ReportsTab() {
         </div>
       </div>
 
-      <div className="card" style={{ marginBottom: 16 }}>
+      <div className="card custom-report-builder" style={{ marginBottom: 16 }}>
         <div className="card-header">
           <div>
             <h3 className="card-title">Custom Report Builder</h3>
@@ -127,7 +127,7 @@ export function ReportsTab() {
             </a>
           </div>
         </div>
-        <div className="filter-bar">
+        <div className="filter-bar report-builder-controls">
           <PremiumSelect className="select" value={selectedDataset} onChange={(e) => setSelectedDataset(e.target.value)}>
             {datasets.map((d) => <option key={d.key} value={d.key}>{d.label} ({d.row_count} rows)</option>)}
           </PremiumSelect>
