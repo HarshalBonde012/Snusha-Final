@@ -83,8 +83,8 @@ export function OverviewTab({ data, onNavigate }: { data: any; onNavigate: (tab:
                 <XAxis dataKey="month" fontSize={10.5} tickLine={false} axisLine={{ stroke: "#deddd8" }} />
                 <YAxis width={54} fontSize={10.5} tickLine={false} axisLine={false} tickFormatter={(v) => `₹${(v / 100000).toFixed(0)}L`} />
                 <Tooltip formatter={(v: any) => fmtINR(v)} contentStyle={{ borderRadius: 12, border: "1px solid #e9e5eb", boxShadow: "0 8px 24px rgba(35,28,40,.10)" }} />
-                <Legend iconType="plainline" wrapperStyle={{ paddingTop: 10 }} />
-                <Bar dataKey="revenue" name="Revenue volume" fill="#9b70b4" fillOpacity={0.13} barSize={9} radius={[3, 3, 0, 0]} legendType="none" />
+                <Legend iconType="plainline" wrapperStyle={{ paddingTop: 10 }} formatter={(value) => value === "Revenue volume" ? "" : value} />
+                <Bar dataKey="revenue" name="Revenue volume" fill="#d7d6d2" fillOpacity={0.72} barSize={9} radius={[2, 2, 0, 0]} legendType="none" />
                 <Line type="monotone" dataKey="revenue" name="Revenue" stroke="#9662b8" strokeWidth={3} dot={false} activeDot={{ r: 5, strokeWidth: 2, fill: "#fff" }} />
                 <Line type="monotone" dataKey="gross_profit" name="Gross Profit" stroke="#b9b7b1" strokeWidth={2.2} dot={false} activeDot={{ r: 4 }} />
               </ComposedChart>
