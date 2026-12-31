@@ -1870,3 +1870,27 @@ tbody tr:hover{background:#FAF5EE!important}
 .badge-green{background:#EEF2E9!important;color:#667B59!important;border-color:#DCE5D4!important}
 .badge-amber{background:#F8F0E3!important;color:#956B3D!important;border-color:#EBDDCA!important}
 .badge-red{background:#F6ECE7!important;color:#98634F!important;border-color:#EAD8CF!important}
+
+
+/* Forecast quick-actions: fully aligned to the permanent warm theme */
+.overview-forecast-card{background:#FFFEFC!important;border-color:rgba(55,43,33,.13)!important}
+.overview-forecast-button{box-shadow:0 5px 13px rgba(33,28,25,.12)!important}
+.overview-forecast-metric{
+  border-color:#E8DCCF!important;
+  background:linear-gradient(135deg,#FFFEFC 0%,#F8F1E9 100%)!important;
+  box-shadow:0 3px 10px rgba(33,28,25,.035)!important;
+}
+.overview-forecast-metric:hover{border-color:#C88F5B!important;box-shadow:0 8px 18px rgba(100,65,39,.10)!important}
+.overview-forecast-metric.transfers .overview-forecast-metric-icon{
+  color:#8A5735!important;background:#F1E3D5!important;
+}
+.overview-forecast-metric.orders .overview-forecast-metric-icon{
+  color:#B47748!important;background:#F6EBDD!important;
+}
+.overview-forecast-label{color:#92765D!important}
+.overview-forecast-metric strong{color:#211C19!important}
+.overview-forecast-metric small{color:#897B6F!important}
+.overview-forecast-meta{border-color:#E8DCCF!important;background:#F7F1E9!important}
+.overview-forecast-meta>div+div{border-left-color:#E2D5C7!important}
+.overview-forecast-meta span{color:#897B6F!important}
+.overview-forecast-meta strong{color:#342A23!important}
