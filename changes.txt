@@ -315,3 +315,6 @@ CHANGE-LOG RULE
 
 
 50. Reverted the recent UrbanBite-inspired warm espresso styling and restored the prior SNUSHA Royal Premium frontend styling. This rollback affects visual CSS only; dashboard functionality, data, APIs, ML workflows, backend and database were not changed.
+
+
+51. Restored the earlier Royal Minimal frontend styling after stepping back one more visual revision. This is a CSS-only rollback; dashboard functionality, data, APIs, ML workflows, backend and database remain unchanged.
