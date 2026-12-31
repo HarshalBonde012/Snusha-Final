@@ -296,3 +296,9 @@ CHANGE-LOG RULE
    - Unified headings, KPI cards, buttons, tabs, filters, tables and data visualization panels around the same palette.
    - Kept the dashboard clean and information-first without adding a hero or welcome section.
    - No data, calculations, API, ML, backend or database behavior was changed.
+
+
+45. UrbanBite 2.0-inspired royal frontend system
+   - Matched the UrbanBite 2.0 design language: DM Sans body typography, Playfair Display editorial headings, warm cream surfaces, deep espresso navigation and restrained copper-gold accents.
+   - Applied the visual language across the SNUSHA dashboard shell, navigation, topbar, KPI cards, panels, charts, tables, tabs, buttons and form controls.
+   - Adapted the visual style for a data dashboard; did not add the UrbanBite marketing hero or alter SNUSHA page structure, data, calculations, APIs, ML, backend or database behavior.
