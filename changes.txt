@@ -373,3 +373,9 @@ CHANGE-LOG RULE
 - Replaced the lavender KPI side accent and glow with copper/beige details.
 - Unified payment/inward tab container, inactive tab, active tab and hover states with espresso/cream/copper styling.
 - No data, payment schedule calculations, API or backend behavior changed.
+
+
+63. Finished Inward Ledger table and row-control theme cleanup
+- Removed remaining lavender custom-dropdown chevron, search, hover, selected and scrollbar colors at their original declarations.
+- Unified Inward Ledger table header, row backgrounds, separators, hover, status badges, payment dropdowns and search input with warm cream/espresso/copper.
+- No payment state, table data or backend logic changed.
