@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import AnimatedNumber from './AnimatedNumber';
 import PremiumSelect from './PremiumSelect';
 import { UploadCloud, Play, CheckCircle2, RefreshCw } from 'lucide-react';
 import { apiGet, apiPost, apiUpload, fmtINR, fmtNum } from '../api';
@@ -333,19 +334,19 @@ export function InwardPaymentsTab() {
           <div className="kpi-grid" style={{ marginBottom: 14 }}>
             <div className="kpi-card">
               <div className="kpi-label">Total Inward Bills</div>
-              <div className="kpi-value">{fmtNum(payData.summary?.total_bills)}</div>
+              <div className="kpi-value"><AnimatedNumber value={payData.summary?.total_bills} format={fmtNum} /></div>
             </div>
             <div className="kpi-card">
               <div className="kpi-label">Overdue (Estimated)</div>
-              <div className="kpi-value" style={{ color: '#c95e59' }}>{fmtINR(payData.summary?.overdue_amount)}</div>
+              <div className="kpi-value" style={{ color: '#c95e59' }}><AnimatedNumber value={payData.summary?.overdue_amount} format={fmtINR} /></div>
             </div>
             <div className="kpi-card">
               <div className="kpi-label">Due ≤ 30 Days</div>
-              <div className="kpi-value" style={{ color: '#c58a2b' }}>{fmtINR(payData.summary?.due_30_amount)}</div>
+              <div className="kpi-value" style={{ color: '#c58a2b' }}><AnimatedNumber value={payData.summary?.due_30_amount} format={fmtINR} /></div>
             </div>
             <div className="kpi-card">
               <div className="kpi-label">Marked Paid / Unpaid</div>
-              <div className="kpi-value">{payData.summary?.paid_count || 0} / {payData.summary?.unpaid_count || 0}</div>
+              <div className="kpi-value"><AnimatedNumber value={payData.summary?.paid_count || 0} /> / <AnimatedNumber value={payData.summary?.unpaid_count || 0} /></div>
             </div>
           </div>
           <div className="filter-bar">
@@ -456,18 +457,18 @@ export function StockTab() {
       <div className="kpi-grid">
         <div className="kpi-card">
           <div className="kpi-label">Total Stock Units</div>
-          <div className="kpi-value">{fmtNum(data.total_units)}</div>
+          <div className="kpi-value"><AnimatedNumber value={data.total_units} format={fmtNum} /></div>
           <div className="kpi-note">Inward − Sales + Returns</div>
         </div>
         <div className="kpi-card">
           <div className="kpi-label">Total Stock Value</div>
-          <div className="kpi-value">{fmtINR(data.total_value)}</div>
+          <div className="kpi-value"><AnimatedNumber value={data.total_value} format={fmtINR} /></div>
           <div className="kpi-note">Units × Unit Cost</div>
         </div>
         {(data.by_store || []).map((b: any) => (
           <div className="kpi-card" key={b.store}>
             <div className="kpi-label">{b.store}</div>
-            <div className="kpi-value">{fmtINR(b.stock_value)}</div>
+            <div className="kpi-value"><AnimatedNumber value={b.stock_value} format={fmtINR} /></div>
             <div className="kpi-note">{fmtNum(b.units)} units · {b.skus} product lines</div>
           </div>
         ))}
