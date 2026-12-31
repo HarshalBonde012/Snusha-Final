@@ -82,3 +82,10 @@ CHANGE-LOG RULE
    - Restored chart canvas height to a balanced 205px and improved card spacing, axis readability, tooltip contrast and hover depth.
    - Applied distinct status colours to supplier score bands and consistent category colours to product charts.
    - Kept source datasets and business calculations unchanged; no backend, API, ML or database changes were made.
+
+
+11. Complete Data page visual redesign
+   - Applied a consistent page-level visual system across Sales, Inward & Payments, Stock & Valuation, Product Catalogue and Suppliers.
+   - Refined KPI cards, chart panels, filters, sub-navigation tabs, tables and product cards with coordinated spacing, typography, borders, shadows and hover states.
+   - Kept existing data sources, calculations, API calls and business workflows unchanged.
+   - No backend, ML or database changes were made.
