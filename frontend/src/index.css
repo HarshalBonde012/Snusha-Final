@@ -731,3 +731,37 @@ table, th, td, .badge, .btn,
  .brand span{font-size:8px;margin-top:3px}
  .sidebar>.nav-item{min-height:36px;margin:3px;padding:7px 10px;font-size:10.5px}
 }
+
+
+/* Sales category analytics — premium chart cards */
+.sales-category-analytics{gap:18px;align-items:stretch}
+.sales-category-card{
+ position:relative;overflow:hidden;min-height:360px;padding:22px 23px 16px;
+ border:1px solid #e5e7f0;border-radius:21px;
+ background:radial-gradient(ellipse at 94% 0%,rgba(121,103,199,.065),transparent 35%),linear-gradient(145deg,#fff,#fdfdff);
+ box-shadow:0 9px 26px rgba(43,48,76,.05),0 1px 3px rgba(43,48,76,.035);
+ transition:transform .22s ease,border-color .22s ease,box-shadow .22s ease
+}
+.sales-category-card:hover{transform:translateY(-2px);border-color:#dedbed;box-shadow:0 15px 32px rgba(43,48,76,.08)}
+.sales-category-card .card-header{align-items:center;margin-bottom:12px}
+.sales-category-card .card-title{margin-top:4px;color:#292d40;font-size:15px;letter-spacing:-.35px}
+.sales-category-card .card-sub{margin-top:5px;color:#858b9a;font-size:10.5px}
+.sales-chart-eyebrow{color:#9a91b7;font-size:8px;font-weight:850;letter-spacing:1.25px}
+.sales-chart-tag{padding:6px 10px;border:1px solid;border-radius:999px;font-size:8px;font-weight:850;letter-spacing:.7px;white-space:nowrap}
+.sales-chart-tag.purple{color:#7665bd;border-color:#e8e2f6;background:#f8f6fd}
+.sales-chart-tag.teal{color:#378d91;border-color:#dcefee;background:#f3fbfa}
+.sales-category-chart{height:244px;padding-top:3px}
+.sales-units-chart{height:244px;position:relative}
+.sales-donut-center{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;pointer-events:none}
+.sales-donut-center strong{color:#30334a;font-size:19px;font-weight:850;letter-spacing:-.7px}
+.sales-donut-center span{margin-top:2px;color:#969aaa;font-size:7px;font-weight:850;letter-spacing:1px}
+.sales-chart-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;padding-top:10px;border-top:1px solid #eff0f5;color:#9297a5;font-size:9px}
+.sales-chart-foot>span{display:flex;align-items:center;gap:7px}
+.sales-chart-foot strong{color:#777d90;font-size:9px;font-weight:750}
+.sales-foot-dot{width:7px;height:7px;border-radius:50%;display:inline-block}
+.purple-dot{background:#7664ca;box-shadow:0 0 0 3px rgba(118,100,202,.11)}
+.teal-dot{background:#299ca0;box-shadow:0 0 0 3px rgba(41,156,160,.11)}
+.sales-category-card .recharts-cartesian-axis-tick-value{font-weight:550}
+.sales-category-card .recharts-legend-item{margin-inline:5px!important}
+@media(max-width:1050px){.sales-category-analytics{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:620px){.sales-category-card{min-height:0;padding:17px 14px 14px;border-radius:17px}.sales-category-chart,.sales-units-chart{height:225px}.sales-category-card .card-header{align-items:flex-start}.sales-chart-tag{font-size:7px}}
