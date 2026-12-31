@@ -100,7 +100,7 @@ export function ForecastTab() {
                 <XAxis dataKey="period" fontSize={10.5} />
                 <YAxis fontSize={11} tickFormatter={(v) => `₹${(v / 1000).toFixed(0)}k`} />
                 <Tooltip formatter={(v: any) => fmtINR(v)} />
-                <Area type="monotone" dataKey="forecast_revenue" name="Forecast Revenue" stroke="#9256c5" fill="#e8d8f7" strokeWidth={2} isAnimationActive={true} animationBegin={0} animationDuration={1400} animationEasing="ease-out" />
+                <Area type="monotone" dataKey="forecast_revenue" name="Forecast Revenue" stroke="#A9754C" fill="#EAD8C4" strokeWidth={2} isAnimationActive={true} animationBegin={0} animationDuration={1400} animationEasing="ease-out" />
               </AreaChart>
             </ResponsiveContainer>
           </div>
