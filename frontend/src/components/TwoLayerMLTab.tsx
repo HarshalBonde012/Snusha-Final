@@ -203,9 +203,6 @@ export function TwoLayerMLTab({ initialTab = 'models' }: { initialTab?: 'models'
         <button className={`tab-btn ${subTab === 'models' ? 'active' : ''}`} onClick={() => setSubTab('models')}>
           5-Model Comparison
         </button>
-        <button className={`tab-btn ${subTab === 'uploads' ? 'active' : ''}`} onClick={() => setSubTab('uploads')}>
-          Tally &amp; ERP Uploads ({uploads.length})
-        </button>
         <button className={`tab-btn ${subTab === 'identity' ? 'active' : ''}`} onClick={() => setSubTab('identity')}>
           Identity Matching
         </button>
