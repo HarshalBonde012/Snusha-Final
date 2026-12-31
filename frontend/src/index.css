@@ -1974,3 +1974,32 @@ tbody tr:hover{background:#FAF5EE!important}
 .recharts-pie-label-text,.recharts-label{fill:#665548!important}
 .recharts-sector{stroke:#FFFEFC!important}
 .sales-ledger-filters .input:focus,.sales-ledger-filters .premium-select.is-open .premium-select-trigger{border-color:#C88F5B!important;box-shadow:0 0 0 3px rgba(200,143,91,.14)!important}
+
+
+/* Inward & Payments: eliminate legacy KPI lavender edge/glow and unify tab control */
+.data-page .kpi-card,
+.data-page .kpi-card::before{
+  border-color:#E8DCCF!important;
+  background-color:#FFFEFC!important;
+}
+.data-page .kpi-card::before{
+  background:linear-gradient(180deg,#C88F5B,#A9754C)!important;
+}
+.data-page .kpi-card::after{
+  background:radial-gradient(circle,rgba(200,143,91,.12),rgba(200,143,91,.025) 68%,transparent 70%)!important;
+}
+.data-page .kpi-card:hover{
+  border-color:#C88F5B!important;
+  box-shadow:0 12px 26px rgba(100,65,39,.09)!important;
+}
+.data-page .tabs{
+  border-color:#E5D8CA!important;
+  background:#F4EEE6!important;
+}
+.data-page .tab-btn{color:#806B58!important}
+.data-page .tab-btn:hover:not(.active){background:#FBF8F3!important;color:#342A23!important}
+.data-page .tab-btn.active{
+  color:#FFFEFC!important;
+  background:#211C19!important;
+  box-shadow:0 2px 7px rgba(33,28,25,.12)!important;
+}
