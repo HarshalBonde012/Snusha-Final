@@ -214,16 +214,17 @@ export function SalesTab() {
           <div className="sales-chart-foot"><span><i className="sales-foot-dot teal-dot"/> Quantity distribution</span><strong>{salesChartData.length} categories</strong></div>
         </div>
       </div>
-      <div className="card">
-      <div className="card-header">
+      <div className="card sales-ledger-card">
+      <div className="card-header sales-ledger-header">
         <div>
-          <h3 className="card-title">Sales Ledger</h3>
+          <div><span className="sales-chart-eyebrow">TRANSACTION DETAILS</span><h3 className="card-title">Sales Ledger</h3></div>
           <p className="card-sub">
             {fmtNum(data.total_rows)} records · Revenue {fmtINR(data.summary?.total_revenue)} · Qty {fmtNum(data.summary?.total_qty)} · Avg Margin {data.summary?.avg_margin_pct || 0}%
           </p>
         </div>
+        <span className="sales-ledger-count">{fmtNum(data.total_rows)} TRANSACTIONS</span>
       </div>
-      <div className="filter-bar">
+      <div className="sales-ledger-filters"><div className="filter-bar">
         <input className="input" placeholder="Search product, supplier, bill..." value={search} onChange={(e) => setSearch(e.target.value)} />
         <select className="select" value={storeFilter} onChange={(e) => setStoreFilter(e.target.value)}>
           <option value="">All Stores</option>
@@ -233,8 +234,8 @@ export function SalesTab() {
           <option value="">All Categories</option>
           {(data.categories || []).map((c: string) => <option key={c} value={c}>{c}</option>)}
         </select>
-      </div>
-      <div className="table-wrap">
+      </div><span className="sales-ledger-filter-note">Filter records by product, store or category</span></div>
+      <div className="table-wrap sales-ledger-table-wrap">
         <table>
           <thead>
             <tr>
