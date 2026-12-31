@@ -108,3 +108,10 @@ CHANGE-LOG RULE
    - Added restrained indigo/lavender accents, layered white surfaces, subtle depth, hover feedback and responsive refinements for tablet and mobile layouts.
    - Kept existing component structure, data bindings, calculations, API calls, upload flows and business actions unchanged.
    - No backend, API, ML or database changes were made.
+
+
+16. Overview KPI card redesign
+   - Redesigned the six Overview KPI cards with clearer visual hierarchy, individual accent colors, icon tiles, subtle gradient surfaces and refined hover feedback.
+   - Added concise footer labels while retaining the existing KPI values and supplier status counts from the same dashboard data.
+   - Kept navigation actions for aged stock and supplier assessment intact.
+   - No backend, API, ML, database or business-logic changes were made.
