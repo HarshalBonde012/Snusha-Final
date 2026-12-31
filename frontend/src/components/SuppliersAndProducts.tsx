@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { Image as ImageIcon, MapPin, Building2, Edit3, Check, X } from 'lucide-react';
 import { apiGet, apiPatch, fmtINR, fmtNum } from '../api';
+import { Bar, BarChart, CartesianGrid, Cell, Legend, Pie, PieChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
 
 export function SuppliersTab() {
   const [data, setData] = useState<any>({ rows: [], summary: {} });
@@ -31,6 +32,8 @@ export function SuppliersTab() {
 
   return (
     <div>
+      <div className="grid-2" style={{marginBottom:16}}><div className="card"><div className="card-header"><div><h3 className="card-title">Supplier Recommendation Mix</h3><p className="card-sub">Supplier records only · Continue / Review / Stop</p></div></div><div style={{height:250}}><ResponsiveContainer><PieChart><Pie data={[{name:'Continue',value:Number(data.summary?.continue_count||0)},{name:'Review',value:Number(data.summary?.review_count||0)},{name:'Stop',value:Number(data.summary?.stop_count||0)}]} dataKey="value" nameKey="name" innerRadius={55} outerRadius={88} paddingAngle={4}><Cell fill="#49ad83"/><Cell fill="#e2a84b"/><Cell fill="#df7c86"/></Pie><Tooltip/><Legend/></PieChart></ResponsiveContainer></div></div><div className="card"><div className="card-header"><div><h3 className="card-title">Supplier Score Distribution</h3><p className="card-sub">Score bands calculated from listed suppliers</p></div></div><div style={{height:250}}><ResponsiveContainer><BarChart data={[{band:'0–49',count:(data.rows||[]).filter((r:any)=>Number(r.supplier_score)<50).length},{band:'50–69',count:(data.rows||[]).filter((r:any)=>Number(r.supplier_score)>=50&&Number(r.supplier_score)<70).length},{band:'70–100',count:(data.rows||[]).filter((r:any)=>Number(r.supplier_score)>=70).length}]}><CartesianGrid vertical={false} strokeDasharray="3 6"/><XAxis dataKey="band"/><YAxis allowDecimals={false}/><Tooltip/><Bar dataKey="count" name="Suppliers" radius={[8,8,0,0]} fill="#7185c8"/></BarChart></ResponsiveContainer></div></div></div>
+
       <div className="kpi-grid">
         <div className="kpi-card">
           <div className="kpi-label">Total Suppliers</div>
@@ -161,6 +164,8 @@ export function ProductsTab() {
 
   return (
     <div>
+      <div className="grid-2" style={{marginBottom:16}}><div className="card"><div className="card-header"><div><h3 className="card-title">Product Mix by Category</h3><p className="card-sub">Catalogue records only · product count</p></div></div><div style={{height:250}}><ResponsiveContainer><PieChart><Pie data={Object.values((data.rows||[]).reduce((a:any,r:any)=>{const k=r.category||'Uncategorised';a[k]=a[k]||{category:k,count:0};a[k].count+=1;return a;},{}))} dataKey="count" nameKey="category" innerRadius={52} outerRadius={88} paddingAngle={3}><Cell fill="#9b6acb"/><Cell fill="#4f9fc4"/><Cell fill="#49ad83"/><Cell fill="#e2a84b"/><Cell fill="#df7c86"/><Cell fill="#7185c8"/></Pie><Tooltip/><Legend/></PieChart></ResponsiveContainer></div></div><div className="card"><div className="card-header"><div><h3 className="card-title">Top Products by Units Sold</h3><p className="card-sub">Sales quantity stored in product catalogue records</p></div></div><div style={{height:250}}><ResponsiveContainer><BarChart data={[...(data.rows||[])].sort((a:any,b:any)=>Number(b.total_sold_qty||0)-Number(a.total_sold_qty||0)).slice(0,6)} layout="vertical" margin={{left:10,right:12}}><CartesianGrid horizontal={false} strokeDasharray="3 6"/><XAxis type="number" hide/><YAxis type="category" dataKey="product" width={105} tick={{fontSize:10}}/><Tooltip/><Bar dataKey="total_sold_qty" name="Units sold" radius={[0,7,7,0]} fill="#4f9fc4"/></BarChart></ResponsiveContainer></div></div></div>
+
       <div className="card" style={{ marginBottom: 16 }}>
         <div className="filter-bar" style={{ marginBottom: 0 }}>
           <input className="input" placeholder="Search product, supplier, city, theme..." value={search} onChange={(e) => setSearch(e.target.value)} style={{ minWidth: 260 }} />
