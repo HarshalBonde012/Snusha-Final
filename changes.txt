@@ -273,3 +273,8 @@ CHANGE-LOG RULE
 - No backend, API, database, ML, or business-logic changes.
 
 40. Standardized bar-chart motion to grow horizontally from left to right across dashboard pages, matching the Overview liquidation chart. Removed vertical bar-rise animation; no fade-in effect added. Donut and area chart animations remain native Recharts geometry animations. No backend, API, database, ML, or business-logic changes.
+
+41. SNUSHA signature Overview first impression (frontend)
+- Added a distinctive executive welcome hero above the Overview KPI cards with a concise business-intelligence message and custom SNUSHA visual motif.
+- Introduced a restrained charcoal, muted-lilac, and warm-metal accent treatment with subtle geometric detailing, responsive sizing, and clear visual hierarchy.
+- Existing dashboard metrics, chart data, calculations, APIs, backend, database, and ML logic are unchanged.
