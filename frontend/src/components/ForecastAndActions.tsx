@@ -94,11 +94,11 @@ export function ForecastTab() {
           <div style={{ width: '100%', height: 280 }}>
             <ResponsiveContainer>
               <AreaChart data={data?.series || []}>
-                <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />
+                <CartesianGrid strokeDasharray="3 3" stroke="#eae8e3" />
                 <XAxis dataKey="period" fontSize={10.5} />
                 <YAxis fontSize={11} tickFormatter={(v) => `₹${(v / 1000).toFixed(0)}k`} />
                 <Tooltip formatter={(v: any) => fmtINR(v)} />
-                <Area type="monotone" dataKey="forecast_revenue" name="Forecast Revenue" stroke="#4f46e5" fill="#eef2ff" strokeWidth={2} />
+                <Area type="monotone" dataKey="forecast_revenue" name="Forecast Revenue" stroke="#9662b8" fill="#f7f6f3" strokeWidth={2} />
               </AreaChart>
             </ResponsiveContainer>
           </div>
@@ -114,11 +114,11 @@ export function ForecastTab() {
           <div style={{ width: '100%', height: 280 }}>
             <ResponsiveContainer>
               <BarChart data={(data?.breakdown || []).slice(0, 8)} layout="vertical">
-                <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />
+                <CartesianGrid strokeDasharray="3 3" stroke="#eae8e3" />
                 <XAxis type="number" fontSize={10.5} tickFormatter={(v) => `₹${(v / 1000).toFixed(0)}k`} />
                 <YAxis type="category" dataKey={groupBy} width={110} fontSize={10.5} />
                 <Tooltip formatter={(v: any) => fmtINR(v)} />
-                <Bar dataKey="forecast_revenue" name="Revenue" fill="#059669" radius={[0, 6, 6, 0]} />
+                <Bar dataKey="forecast_revenue" name="Revenue" fill="#3e9b64" radius={[0, 6, 6, 0]} />
               </BarChart>
             </ResponsiveContainer>
           </div>
@@ -207,10 +207,10 @@ export function ActionsTab() {
             </div>
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(175px, 1fr))', gap: 10 }}>
               {(liq.tiers || []).map((t: any) => (
-                <div key={t.age_bucket} style={{ padding: 12, borderRadius: 10, border: '1px solid #e2e8f0', background: t.requires_approval ? '#fef2f2' : '#f8fafc' }}>
-                  <div style={{ fontSize: 11.5, fontWeight: 700, color: t.requires_approval ? '#dc2626' : '#334155' }}>{t.age_bucket}</div>
+                <div key={t.age_bucket} style={{ padding: 12, borderRadius: 10, border: '1px solid #eae8e3', background: t.requires_approval ? '#fef2f2' : '#f7f6f3' }}>
+                  <div style={{ fontSize: 11.5, fontWeight: 700, color: t.requires_approval ? '#c95e59' : '#4c4d47' }}>{t.age_bucket}</div>
                   <div style={{ fontSize: 20, fontWeight: 800, marginTop: 4 }}>{t.target_margin_pct === 0 ? '≤0%' : `${t.target_margin_pct}%`}</div>
-                  <div style={{ fontSize: 11, color: '#64748b', marginTop: 3 }}>{t.action}</div>
+                  <div style={{ fontSize: 11, color: '#858680', marginTop: 3 }}>{t.action}</div>
                 </div>
               ))}
             </div>
@@ -256,7 +256,7 @@ export function ActionsTab() {
                           </button>
                         )}
                         {r.requires_approval && r.approval_status === 'Approved' && (
-                          <span style={{ fontSize: 11.5, color: '#059669' }}>by {r.approved_by}</span>
+                          <span style={{ fontSize: 11.5, color: '#3e9b64' }}>by {r.approved_by}</span>
                         )}
                       </td>
                     </tr>
@@ -336,7 +336,7 @@ export function ActionsTab() {
                       <td><strong>{r.recommended_qty}</strong></td>
                       <td>{fmtINR(r.unit_margin)}</td>
                       <td>{fmtINR(r.transfer_cost_per_unit)}</td>
-                      <td style={{ color: '#059669', fontWeight: 700 }}>{fmtINR(r.expected_net_gain)}</td>
+                      <td style={{ color: '#3e9b64', fontWeight: 700 }}>{fmtINR(r.expected_net_gain)}</td>
                       <td><span className={`badge ${r.priority === 'Urgent' ? 'badge-red' : 'badge-indigo'}`}>{r.priority}</span></td>
                     </tr>
                   ))}
