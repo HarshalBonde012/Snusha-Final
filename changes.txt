@@ -191,3 +191,10 @@ CHANGE-LOG RULE
    - Added percentage values and proportional mini-bars to each category legend row for faster comparison.
    - Improved typography, spacing, and responsive behavior; calculations use the existing catalogue rows only.
    - No backend/API/database changes.
+
+
+26. Product Mix spacing and share-bar correction
+   - Corrected category share bars so they use the full available legend width instead of collapsing to tiny marks.
+   - Aligned category names, counts, and percentages in consistent columns.
+   - Balanced donut and legend proportions and refined card spacing across desktop and mobile.
+   - No data, API, or backend changes.
