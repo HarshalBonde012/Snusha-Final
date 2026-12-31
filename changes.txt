@@ -198,3 +198,10 @@ CHANGE-LOG RULE
    - Aligned category names, counts, and percentages in consistent columns.
    - Balanced donut and legend proportions and refined card spacing across desktop and mobile.
    - No data, API, or backend changes.
+
+
+27. Mobile sidebar no-scroll layout
+   - Compressed mobile brand, section labels, navigation rows, and footer spacing so the full navigation can remain visible within the viewport.
+   - Set the mobile sidebar to viewport height with internal scrolling disabled.
+   - Added a shorter-screen fallback for compact devices.
+   - Desktop navigation and page content behavior remain unchanged.
