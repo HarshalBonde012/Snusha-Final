@@ -136,7 +136,7 @@ export function ReportsTab() {
         </div>
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
           {(activeDs?.columns || []).map((c: string) => (
-            <label key={c} style={{ fontSize: 12, padding: '4px 10px', borderRadius: 999, border: '1px solid #d8d6d0', background: selectedCols.includes(c) ? '#f7f6f3' : '#ffffff', cursor: 'pointer', display: 'inline-flex', alignItems: 'center', gap: 5 }}>
+            <label key={c} className={`report-column-chip${selectedCols.includes(c) ? ' selected' : ''}`}>
               <input type="checkbox" checked={selectedCols.includes(c)} onChange={() => toggleCol(c)} />
               {c}
             </label>
