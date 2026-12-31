@@ -179,7 +179,7 @@ export function ProductsTab() {
   const topProducts = [...(data.rows || [])]
     .sort((a: any, b: any) => Number(b.total_sold_qty || 0) - Number(a.total_sold_qty || 0))
     .slice(0, 10);
-  const categoryColors = ["#a878d2", "#5ca9c8", "#55b78b", "#e4ad58", "#a878d2", "#5ca9c8", "#55b78b"];
+  const categoryColors = ["#75452F", "#A65F3B", "#C77B4A", "#D99A62", "#E8B982", "#B87955", "#F0D6B8"];
 
   const saveEdit = async () => {
     if (!editing) return;
