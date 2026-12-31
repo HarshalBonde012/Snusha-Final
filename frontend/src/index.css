@@ -1942,3 +1942,35 @@ tbody tr:hover{background:#FAF5EE!important}
   background:#F4EEE6!important;color:#704A2D!important;
 }
 .sales-ledger-filter-note{color:#897B6F!important}
+
+
+/* Repository-wide final palette normalization: remove legacy cool-theme remnants */
+:root{
+  --snusha-espresso:#211C19;
+  --snusha-cream:#FBF8F3;
+  --snusha-beige:#F4EEE6;
+  --snusha-copper:#C88F5B;
+  --snusha-line:rgba(55,43,33,.13);
+}
+.sales-ledger-filters .filter-bar{background:transparent!important}
+.sales-ledger-filters{background:#FFFEFC!important}
+.sales-ledger-filters .filter-bar{border:0!important}
+.sales-ledger-filters .premium-select-trigger{background:#FFFEFC!important}
+.sales-ledger-count,.sales-chart-tag{background:#F4EEE6!important;color:#805B3D!important;border-color:#E5D8C7!important}
+.sales-chart-foot .sales-foot-dot{background:#A9754C!important;box-shadow:0 0 0 3px rgba(169,117,76,.12)!important}
+.overview-forecast-metric.transfers .overview-forecast-metric-icon,
+.overview-forecast-metric.orders .overview-forecast-metric-icon{color:#8A5735!important;background:#F1E3D5!important}
+.overview-chart-status{background:#F4EEE6!important;border-color:#E5D8C7!important;color:#805B3D!important}
+.overview-margin-pill.positive,.badge-green{background:#EEF2E9!important;border-color:#DCE5D4!important;color:#667B59!important}
+.overview-margin-pill.negative,.badge-red{background:#F6ECE7!important;border-color:#EAD8CF!important;color:#98634F!important}
+.badge-amber{background:#F8F0E3!important;border-color:#EBDDCA!important;color:#956B3D!important}
+.badge-indigo{background:#F5EDE4!important;border-color:#E8D8C7!important;color:#805B3D!important}
+.badge-slate{background:#F2EFEB!important;border-color:#E4DED7!important;color:#766C62!important}
+.recharts-cartesian-grid line{stroke:#E9E1D7!important}
+.recharts-cartesian-axis-line,.recharts-cartesian-axis-tick-line{stroke:#D9CEC1!important}
+.recharts-text,.recharts-cartesian-axis-tick-value,.recharts-legend-item-text{fill:#897B6F!important;color:#897B6F!important}
+.recharts-tooltip-wrapper .recharts-default-tooltip{background:#FFFEFC!important;border-color:#E5D8CA!important;color:#342A23!important;box-shadow:0 10px 28px rgba(33,28,25,.12)!important}
+.recharts-tooltip-label,.recharts-tooltip-item{color:#665548!important}
+.recharts-pie-label-text,.recharts-label{fill:#665548!important}
+.recharts-sector{stroke:#FFFEFC!important}
+.sales-ledger-filters .input:focus,.sales-ledger-filters .premium-select.is-open .premium-select-trigger{border-color:#C88F5B!important;box-shadow:0 0 0 3px rgba(200,143,91,.14)!important}
