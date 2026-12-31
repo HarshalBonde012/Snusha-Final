@@ -211,3 +211,10 @@ CHANGE-LOG RULE
    - Reduced mobile logo, brand typography, navigation labels, icons, section labels, and footer sizing.
    - Tightened vertical spacing and navigation row heights further to fit the complete menu on shorter screens without scrolling.
    - Desktop layout unchanged.
+
+
+29. Mobile sidebar fit correction
+   - Applied compact sizing directly to all sidebar navigation buttons (not only direct children), including fixed row heights and icon dimensions.
+   - Tightened section labels, brand block, and footer to fit the full menu in the mobile viewport.
+   - Explicitly disabled vertical sidebar overflow on mobile.
+   - Desktop navigation is unaffected.
