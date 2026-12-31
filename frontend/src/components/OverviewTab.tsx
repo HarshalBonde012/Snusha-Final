@@ -14,7 +14,7 @@ import {
   XAxis,
   YAxis,
 } from 'recharts';
-import { Sparkles, TrendingUp, AlertTriangle, ArrowLeftRight, PackageCheck } from 'lucide-react';
+import { Sparkles, TrendingUp, AlertTriangle, ArrowLeftRight, PackageCheck, IndianRupee, Percent, Boxes, CalendarClock, ShieldAlert, UsersRound, ArrowUpRight } from 'lucide-react';
 import { fmtINR, fmtNum } from '../api';
 
 const COLORS = ['#9b6acb', '#4f9fc4', '#49ad83', '#e2a84b', '#df7c86', '#7185c8'];
@@ -26,45 +26,44 @@ export function OverviewTab({ data, onNavigate }: { data: any; onNavigate: (tab:
 
   return (
     <div>
-      <div className="kpi-grid">
-        <div className="kpi-card">
-          <div className="kpi-label">Total Sales Revenue</div>
+      <div className="kpi-grid overview-kpi-grid">
+        <div className="kpi-card overview-kpi revenue-kpi">
+          <div className="overview-kpi-top"><span className="kpi-label">Total Sales Revenue</span><span className="overview-kpi-icon"><IndianRupee size={17} /></span></div>
           <div className="kpi-value">{fmtINR(k.total_revenue)}</div>
           <div className="kpi-note">{fmtNum(k.total_units_sold)} units sold</div>
+          <div className="overview-kpi-foot"><span>Sales performance</span><ArrowUpRight size={14} /></div>
         </div>
-        <div className="kpi-card">
-          <div className="kpi-label">Avg Gross Margin</div>
+        <div className="kpi-card overview-kpi margin-kpi">
+          <div className="overview-kpi-top"><span className="kpi-label">Avg Gross Margin</span><span className="overview-kpi-icon"><Percent size={17} /></span></div>
           <div className="kpi-value">{Number(k.avg_margin_pct || 0).toFixed(1)}%</div>
           <div className="kpi-note">Baseline target: 80% (0–3m)</div>
+          <div className="overview-kpi-foot"><span>Margin overview</span><ArrowUpRight size={14} /></div>
         </div>
-        <div className="kpi-card">
-          <div className="kpi-label">Stock Value Held</div>
+        <div className="kpi-card overview-kpi stock-kpi">
+          <div className="overview-kpi-top"><span className="kpi-label">Stock Value Held</span><span className="overview-kpi-icon"><Boxes size={17} /></span></div>
           <div className="kpi-value">{fmtINR(k.stock_value)}</div>
           <div className="kpi-note">{fmtNum(k.stock_units)} estimated units</div>
+          <div className="overview-kpi-foot"><span>Inventory valuation</span><ArrowUpRight size={14} /></div>
         </div>
-        <div className="kpi-card">
-          <div className="kpi-label">30-Day Forecast</div>
+        <div className="kpi-card overview-kpi forecast-kpi">
+          <div className="overview-kpi-top"><span className="kpi-label">30-Day Forecast</span><span className="overview-kpi-icon"><CalendarClock size={17} /></span></div>
           <div className="kpi-value">{fmtINR(k.forecast_30d_revenue)}</div>
           <div className="kpi-note">{fmtNum(k.forecast_30d_units)} projected units</div>
+          <div className="overview-kpi-foot"><span>Projected outlook</span><ArrowUpRight size={14} /></div>
         </div>
-        <div className="kpi-card" style={{ cursor: 'pointer' }} onClick={() => onNavigate('actions')}>
-          <div className="kpi-label">Aged &gt;12m (Approval Req.)</div>
-          <div className="kpi-value" style={{ color: k.aged_over_12m > 0 ? '#c95e59' : '#3e9b64' }}>
-            {k.aged_over_12m || 0}
-          </div>
-          <div className="kpi-note">
-            <AlertTriangle size={12} style={{ verticalAlign: 'middle', marginRight: 4 }} />
-            Cost-to-cost / loss clearance
-          </div>
+        <div className="kpi-card overview-kpi aged-kpi" style={{ cursor: 'pointer' }} onClick={() => onNavigate('actions')}>
+          <div className="overview-kpi-top"><span className="kpi-label">Aged &gt;12m · Approval Req.</span><span className="overview-kpi-icon"><ShieldAlert size={17} /></span></div>
+          <div className="kpi-value" style={{ color: k.aged_over_12m > 0 ? '#c95e59' : '#3e9b64' }}>{k.aged_over_12m || 0}</div>
+          <div className="kpi-note"><AlertTriangle size={12} style={{ verticalAlign: 'middle', marginRight: 4 }} />Cost-to-cost / loss clearance</div>
+          <div className="overview-kpi-foot"><span>Review aged inventory</span><ArrowUpRight size={14} /></div>
         </div>
-        <div className="kpi-card" style={{ cursor: 'pointer' }} onClick={() => onNavigate('suppliers')}>
-          <div className="kpi-label">Suppliers Rated</div>
+        <div className="kpi-card overview-kpi suppliers-kpi" style={{ cursor: 'pointer' }} onClick={() => onNavigate('suppliers')}>
+          <div className="overview-kpi-top"><span className="kpi-label">Suppliers Rated</span><span className="overview-kpi-icon"><UsersRound size={17} /></span></div>
           <div className="kpi-value">{(k.suppliers_continue || 0) + (k.suppliers_review || 0) + (k.suppliers_stop || 0)}</div>
-          <div className="kpi-note">
-            <span style={{ color: '#3e9b64', fontWeight: 600 }}>{k.suppliers_continue} Continue</span> ·{' '}
-            <span style={{ color: '#c58a2b', fontWeight: 600 }}>{k.suppliers_review} Review</span> ·{' '}
-            <span style={{ color: '#c95e59', fontWeight: 600 }}>{k.suppliers_stop} Stop</span>
+          <div className="kpi-note supplier-breakdown">
+            <span>{k.suppliers_continue || 0} Continue</span><i>·</i><span>{k.suppliers_review || 0} Review</span><i>·</i><span>{k.suppliers_stop || 0} Stop</span>
           </div>
+          <div className="overview-kpi-foot"><span>Supplier assessment</span><ArrowUpRight size={14} /></div>
         </div>
       </div>
 
