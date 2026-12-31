@@ -120,7 +120,7 @@ export function ForecastTab() {
                 <XAxis type="number" fontSize={10.5} tickFormatter={(v) => `₹${(v / 1000).toFixed(0)}k`} />
                 <YAxis type="category" dataKey={groupBy} width={110} fontSize={10.5} />
                 <Tooltip formatter={(v: any) => fmtINR(v)} />
-                <Bar key={JSON.stringify(data?.breakdown || [])} dataKey="forecast_revenue" name="Revenue" fill="#39a77a" radius={[0, 6, 6, 0]} isAnimationActive={true} animationBegin={0} animationDuration={900} isAnimationActive={true} animationEasing="ease-out" />
+                <Bar key={JSON.stringify(data?.breakdown || [])} dataKey="forecast_revenue" name="Revenue" fill="#39a77a" radius={[0, 6, 6, 0]} isAnimationActive={true} animationBegin={0} animationDuration={900} animationEasing="ease-out" />
               </BarChart>
             </ResponsiveContainer>
           </div>
