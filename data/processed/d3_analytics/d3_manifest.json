@@ -1,0 +1,13 @@
+{
+  "reference_date": "2026-12-13",
+  "stock_rows": 66,
+  "total_stock_units": 8577.0,
+  "total_stock_value": 112682234.22,
+  "liquidation_items": 29,
+  "aged_above_12m_items": 6,
+  "suppliers_scored": 490,
+  "suppliers_continue": 278,
+  "suppliers_review": 130,
+  "suppliers_stop": 82,
+  "payment_schedules": 3153
+}

@@ -1,0 +1,10 @@
+dataset,column,invalid_dates,valid_dates,minimum_date,maximum_date
+sales,BillDate,0,19118,2024-04-01,2026-12-10
+inventory_inward,Inward Date,0,14452,2024-04-01,2026-12-13
+inventory_inward,InvDate,0,14452,2024-04-01,2026-12-10
+supplier_returns,Date,0,1029,2024-04-01,2026-12-09
+supplier_returns,LR Date,0,1029,2024-04-01,2026-12-09
+customer_returns_designer,RMemoDate,0,149,2025-10-03,2026-08-10
+customer_returns_silk,RMemoDate,0,283,2024-04-07,2026-10-17
+customer_returns_silk,BillDate,0,283,2023-07-25,2026-10-15
+customer_returns_silk,RedeemDate,0,283,1900-01-01,2026-10-31

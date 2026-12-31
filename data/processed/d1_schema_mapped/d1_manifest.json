@@ -1,0 +1,37 @@
+{
+  "sales": {
+    "source_file": "sales.xlsx",
+    "rows": 19118,
+    "raw_columns": 38,
+    "mapped_fields": 17,
+    "total_canonical_fields": 17
+  },
+  "inward": {
+    "source_file": "inward.xlsx",
+    "rows": 14452,
+    "raw_columns": 36,
+    "mapped_fields": 18,
+    "total_canonical_fields": 18
+  },
+  "supplier_returns": {
+    "source_file": "supplier_return.xlsx",
+    "rows": 1029,
+    "raw_columns": 24,
+    "mapped_fields": 10,
+    "total_canonical_fields": 10
+  },
+  "customer_returns_designer": {
+    "source_file": "cs_designer.xlsx",
+    "rows": 149,
+    "raw_columns": 24,
+    "mapped_fields": 11,
+    "total_canonical_fields": 11
+  },
+  "customer_returns_silk": {
+    "source_file": "cs_silk.xlsx",
+    "rows": 283,
+    "raw_columns": 26,
+    "mapped_fields": 7,
+    "total_canonical_fields": 7
+  }
+}

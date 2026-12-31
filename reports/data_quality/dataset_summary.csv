@@ -1,0 +1,6 @@
+dataset,file,total_rows,total_columns,empty_rows,empty_columns,duplicate_rows,total_missing_cells
+sales,data\raw\sales\sales.xlsx,19118,38,0,1,0,79960
+inventory_inward,data\raw\inventory_inward\inward.xlsx,14452,37,0,2,0,121324
+supplier_returns,data\raw\supplier_returns\supplier_return.xlsx,1029,25,0,2,0,3017
+customer_returns_designer,data\raw\customer_returns\designer\cs_designer.xlsx,149,25,0,6,0,1197
+customer_returns_silk,data\raw\customer_returns\silk\cs_silk.xlsx,283,26,0,0,0,59

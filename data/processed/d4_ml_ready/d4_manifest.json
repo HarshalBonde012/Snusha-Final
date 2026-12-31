@@ -1,0 +1,38 @@
+{
+  "model_version": "v1.0.0",
+  "model_type": "Seasonal Ridge Regression (NumPy)",
+  "forecast_anchor_date": "2026-12-10",
+  "store_product_pairs": 48,
+  "train_rows": 16176,
+  "test_rows": 1344,
+  "metrics_lightgbm": {
+    "mae": 0.0476,
+    "rmse": 0.191,
+    "wape_pct": 800.52
+  },
+  "metrics_baseline": {
+    "mae": 0.0158,
+    "rmse": 0.1805,
+    "wape_pct": 264.73
+  },
+  "horizon_totals": {
+    "10d": {
+      "units": 19.3,
+      "revenue": 406786.47
+    },
+    "30d": {
+      "units": 57.2,
+      "revenue": 1206318.82
+    },
+    "90d": {
+      "units": 79.6,
+      "revenue": 1779099.82
+    },
+    "1y": {
+      "units": 230.6,
+      "revenue": 5628095.32
+    }
+  },
+  "transfer_recommendations": 0,
+  "order_recommendations": 5
+}

@@ -1,0 +1,35 @@
+{
+  "dataset_name": "supplier_returns",
+  "source_file": "C:\\JSC\\snusha\\data\\raw\\supplier_returns\\supplier_return.xlsx",
+  "rows": 1029,
+  "columns": 24,
+  "mapping": {
+    "store": "Branch",
+    "supplier": "Supplier",
+    "city": "City",
+    "grr_no": "GRRNo",
+    "date": "Date",
+    "qty": "TotalQty",
+    "net_amt": "NetAmt",
+    "status": "Status",
+    "approve_status": "Approve Status",
+    "remark": "Remark"
+  },
+  "unmapped_columns": [
+    "GrossAmt",
+    "Disc.Amt",
+    "CGSTAMT",
+    "SGSTAMT",
+    "IGSTAMT",
+    "CreatedBy",
+    "DNCreated",
+    "branchid",
+    "CreditNoteNo",
+    "Transport Name",
+    "LR No",
+    "LR Date",
+    "PAMade",
+    "CheckPrint"
+  ],
+  "approved": true
+}

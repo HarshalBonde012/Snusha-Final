@@ -1,0 +1,37 @@
+{
+  "dataset_name": "customer_returns_silk",
+  "source_file": "C:\\JSC\\snusha\\data\\raw\\customer_returns\\silk\\cs_silk.xlsx",
+  "rows": 283,
+  "columns": 26,
+  "mapping": {
+    "store": "Branch",
+    "memo_no": "RMemoNo",
+    "date": "RMemoDate",
+    "against_bill_no": "AgainstBillNo",
+    "qty": "ReturnQty",
+    "amount": "ReturnAmt",
+    "reason": "Return Reason"
+  },
+  "unmapped_columns": [
+    "Customer",
+    "ContactNo",
+    "BillDate",
+    "BillAmount",
+    "BalRedeem",
+    "RedeemBillNo",
+    "RedeemDate",
+    "RedeemBillAmt",
+    "MemoType",
+    "ReddemType",
+    "RedeemSt",
+    "Status",
+    "OpenStatus",
+    "Count",
+    "CreatedBy",
+    "branchid",
+    "auto",
+    "RedeemedBy",
+    "Counter"
+  ],
+  "approved": true
+}

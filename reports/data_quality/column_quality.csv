@@ -1,0 +1,152 @@
+dataset,column,data_type,total_rows,missing_values,missing_percentage,unique_values
+sales,Company,str,19118,0,0.0,2
+sales,BillNo,str,19118,0,0.0,9560
+sales,BillDate,str,19118,0,0.0,937
+sales,SKU,str,19118,0,0.0,63
+sales,Barcode,int64,19118,0,0.0,11024
+sales,Salling price,int64,19118,0,0.0,1370
+sales,MRP,int64,19118,0,0.0,1635
+sales,Qty,int64,19118,0,0.0,13
+sales,Amount,float64,19118,0,0.0,2471
+sales,VatAmt,int64,19118,0,0.0,1
+sales,Disc %,float64,19118,0,0.0,2358
+sales,DiscAmt,float64,19118,0,0.0,1246
+sales,BillDisc %,float64,19118,0,0.0,254
+sales,BillDiscAmt,float64,19118,0,0.0,779
+sales,Discounted_Amt,float64,19118,0,0.0,3110
+sales,NetAmt,int64,19118,0,0.0,1597
+sales,PaidAmt,int64,19118,0,0.0,1505
+sales,GSTPER,int64,19118,0,0.0,4
+sales,CGSTAMT,float64,19118,0,0.0,4502
+sales,SGSTAMT,float64,19118,0,0.0,4502
+sales,HSNCODE,float64,19118,805,4.21,17
+sales,Design,str,19118,1776,9.29,1383
+sales,branchid,int64,19118,0,0.0,1
+sales,Supplier,str,19118,1749,9.15,471
+sales,Color,str,19118,16916,88.48,17
+sales,ItemSize,str,19118,18425,96.38,11
+sales,finalproduct,str,19118,0,0.0,63
+sales,Category4,float64,19118,19118,100.0,0
+sales,BillTime,str,19118,0,0.0,9288
+sales,EmpId,int64,19118,0,0.0,35
+sales,autoNo,int64,19118,0,0.0,10901
+sales,DetAuto,int64,19118,0,0.0,19118
+sales,Departments,str,19118,0,0.0,8
+sales,Section,str,19118,1749,9.15,13
+sales,Item,str,19118,1805,9.44,16
+sales,onlinecode,str,19118,13265,69.38,423
+sales,Itemname,str,19118,4352,22.76,1
+sales,Pur.Rate,float64,19118,0,0.0,3131
+inventory_inward,Unnamed: 0,int64,14452,0,0.0,10522
+inventory_inward,Branch,str,14452,0,0.0,2
+inventory_inward,ForBranch,str,14452,0,0.0,3
+inventory_inward,Supplier,str,14452,0,0.0,366
+inventory_inward,Inward No,str,14452,0,0.0,3038
+inventory_inward,Inward Date,str,14452,0,0.0,728
+inventory_inward,Departments,str,14452,0,0.0,11
+inventory_inward,Section,str,14452,0,0.0,16
+inventory_inward,Item,str,14452,145,1.0,17
+inventory_inward,Category4,str,14452,14451,99.99,1
+inventory_inward,TType,float64,14452,14452,100.0,0
+inventory_inward,Category6,float64,14452,14452,100.0,0
+inventory_inward,Final Product,str,14452,0,0.0,31
+inventory_inward,Qty,int64,14452,0,0.0,41
+inventory_inward,Purchase Rate,float64,14452,0,0.0,3295
+inventory_inward,Disamt,float64,14452,0,0.0,407
+inventory_inward,AfterDisPurRate,float64,14452,0,0.0,3560
+inventory_inward,Sale Rate,int64,14452,0,0.0,2011
+inventory_inward,MRP,int64,14452,0,0.0,2012
+inventory_inward,Design,str,14452,1,0.01,3270
+inventory_inward,Color,str,14452,10512,72.74,44
+inventory_inward,Size,str,14452,13448,93.05,10
+inventory_inward,Barcode,object,14452,9,0.06,14443
+inventory_inward,InvNo,str,14452,27,0.19,2500
+inventory_inward,InvDate,str,14452,0,0.0,746
+inventory_inward,GSTPer,int64,14452,0,0.0,4
+inventory_inward,CGSTAMT,float64,14452,0,0.0,1070
+inventory_inward,SGSTAMT,float64,14452,0,0.0,1066
+inventory_inward,IGSTAMT,float64,14452,0,0.0,4276
+inventory_inward,HSNCode,float64,14452,6320,43.73,63
+inventory_inward,DiscAllow,str,14452,9506,65.78,1467
+inventory_inward,checkAtrname,str,14452,9506,65.78,1400
+inventory_inward,SSP Margin,float64,14452,0,0.0,1835
+inventory_inward,MRPMargin,float64,14452,0,0.0,2390
+inventory_inward,onlinecode,str,14452,9485,65.63,327
+inventory_inward,Attribute4,float64,14452,9505,65.77,2
+inventory_inward,Attribute5,str,14452,9505,65.77,1
+supplier_returns,Unnamed: 0,int64,1029,0,0.0,837
+supplier_returns,Branch,str,1029,0,0.0,2
+supplier_returns,Supplier,str,1029,0,0.0,269
+supplier_returns,City,str,1029,0,0.0,44
+supplier_returns,GRRNo,str,1029,0,0.0,1029
+supplier_returns,Date,str,1029,0,0.0,462
+supplier_returns,TotalQty,int64,1029,0,0.0,50
+supplier_returns,GrossAmt,float64,1029,0,0.0,800
+supplier_returns,Disc.Amt,float64,1029,0,0.0,27
+supplier_returns,CGSTAMT,float64,1029,0,0.0,105
+supplier_returns,SGSTAMT,float64,1029,0,0.0,105
+supplier_returns,IGSTAMT,float64,1029,0,0.0,796
+supplier_returns,NetAmt,float64,1029,0,0.0,933
+supplier_returns,Status,str,1029,0,0.0,2
+supplier_returns,CreatedBy,str,1029,0,0.0,1
+supplier_returns,DNCreated,str,1029,0,0.0,2
+supplier_returns,branchid,int64,1029,0,0.0,1
+supplier_returns,CreditNoteNo,float64,1029,1029,100.0,0
+supplier_returns,Transport Name,str,1029,952,92.52,2
+supplier_returns,LR No,float64,1029,1029,100.0,0
+supplier_returns,LR Date,datetime64[us],1029,0,0.0,462
+supplier_returns,PAMade,str,1029,0,0.0,1
+supplier_returns,CheckPrint,str,1029,0,0.0,1
+supplier_returns,Approve Status,str,1029,0,0.0,2
+supplier_returns,Remark,str,1029,7,0.68,49
+customer_returns_designer,Unnamed: 0,int64,149,0,0.0,149
+customer_returns_designer,Branch,str,149,0,0.0,1
+customer_returns_designer,RMemoNo,str,149,0,0.0,121
+customer_returns_designer,RMemoDate,str,149,0,0.0,92
+customer_returns_designer,Customer,str,149,0,0.0,100
+customer_returns_designer,AgainstBillNo,str,149,0,0.0,115
+customer_returns_designer,Final_Product,str,149,0,0.0,10
+customer_returns_designer,Barcode,int64,149,0,0.0,63
+customer_returns_designer,Item,str,149,0,0.0,6
+customer_returns_designer,Design,str,149,81,54.36,45
+customer_returns_designer,Color,str,149,81,54.36,1
+customer_returns_designer,Size,str,149,141,94.63,3
+customer_returns_designer,Category4,float64,149,149,100.0,0
+customer_returns_designer,DiscAllow,float64,149,149,100.0,0
+customer_returns_designer,checkAtrname,float64,149,149,100.0,0
+customer_returns_designer,onlinecode,float64,149,149,100.0,0
+customer_returns_designer,Attribute4,float64,149,149,100.0,0
+customer_returns_designer,Attribute5,float64,149,149,100.0,0
+customer_returns_designer,Rate,int64,149,0,0.0,111
+customer_returns_designer,Qty,int64,149,0,0.0,1
+customer_returns_designer,Amt,int64,149,0,0.0,111
+customer_returns_designer,GSTPER,int64,149,0,0.0,3
+customer_returns_designer,CGSTAMT,float64,149,0,0.0,126
+customer_returns_designer,SGSTAMT,float64,149,0,0.0,126
+customer_returns_designer,Salesman,str,149,0,0.0,12
+customer_returns_silk,Branch,str,283,0,0.0,1
+customer_returns_silk,RMemoNo,str,283,0,0.0,278
+customer_returns_silk,RMemoDate,str,283,0,0.0,220
+customer_returns_silk,Customer,str,283,0,0.0,226
+customer_returns_silk,ContactNo,int64,283,0,0.0,226
+customer_returns_silk,AgainstBillNo,str,283,0,0.0,271
+customer_returns_silk,BillDate,str,283,0,0.0,215
+customer_returns_silk,ReturnQty,int64,283,0,0.0,3
+customer_returns_silk,BillAmount,float64,283,0,0.0,232
+customer_returns_silk,ReturnAmt,int64,283,0,0.0,218
+customer_returns_silk,BalRedeem,int64,283,0,0.0,25
+customer_returns_silk,RedeemBillNo,str,283,16,5.65,267
+customer_returns_silk,RedeemDate,str,283,0,0.0,215
+customer_returns_silk,RedeemBillAmt,int64,283,0,0.0,208
+customer_returns_silk,MemoType,str,283,0,0.0,2
+customer_returns_silk,ReddemType,str,283,0,0.0,1
+customer_returns_silk,RedeemSt,str,283,0,0.0,2
+customer_returns_silk,Status,str,283,0,0.0,2
+customer_returns_silk,OpenStatus,str,283,0,0.0,1
+customer_returns_silk,Count,int64,283,0,0.0,3
+customer_returns_silk,CreatedBy,str,283,0,0.0,1
+customer_returns_silk,branchid,int64,283,0,0.0,1
+customer_returns_silk,auto,int64,283,0,0.0,278
+customer_returns_silk,Return Reason,str,283,27,9.54,1
+customer_returns_silk,RedeemedBy,str,283,16,5.65,1
+customer_returns_silk,Counter,str,283,0,0.0,9

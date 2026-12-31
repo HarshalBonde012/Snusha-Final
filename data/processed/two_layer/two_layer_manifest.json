@@ -1,0 +1,21 @@
+{
+  "pipeline_run_id": "manual_run_1",
+  "sources": {
+    "bootstrapped_from_sales_xlsx": true,
+    "tally_rows": 17072,
+    "tally_date_min": "2024-04-01",
+    "tally_date_max": "2026-07-28",
+    "erp_rows": 1410,
+    "erp_date_min": "2026-07-29",
+    "erp_date_max": "2026-12-10"
+  },
+  "identity_matching": {
+    "matched": 182,
+    "cold_start": 11,
+    "needs_review": 0
+  },
+  "candidates_evaluated": 5,
+  "forecast_rows": 412,
+  "best_tally_30d": "CatBoost Regressor",
+  "best_tally_30d_wape": 74.88
+}

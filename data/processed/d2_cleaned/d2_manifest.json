@@ -1,0 +1,12 @@
+{
+  "sales_rows": 18482,
+  "sales_charge_rows_flagged": 0,
+  "inward_rows": 14452,
+  "inward_charge_rows_flagged": 75,
+  "inward_transfer_rows_flagged": 216,
+  "supplier_return_rows": 1029,
+  "customer_return_rows": 432,
+  "products_master_count": 58,
+  "suppliers_master_count": 490,
+  "supplier_cities_mapped": 269
+}

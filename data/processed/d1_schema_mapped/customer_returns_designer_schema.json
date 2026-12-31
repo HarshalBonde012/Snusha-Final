@@ -1,0 +1,35 @@
+{
+  "dataset_name": "customer_returns_designer",
+  "source_file": "C:\\JSC\\snusha\\data\\raw\\customer_returns\\designer\\cs_designer.xlsx",
+  "rows": 149,
+  "columns": 24,
+  "mapping": {
+    "store": "Branch",
+    "memo_no": "RMemoNo",
+    "date": "RMemoDate",
+    "against_bill_no": "AgainstBillNo",
+    "product": "Final_Product",
+    "barcode": "Barcode",
+    "item": "Item",
+    "theme": "Design",
+    "color": "Color",
+    "qty": "Qty",
+    "amount": "Amt"
+  },
+  "unmapped_columns": [
+    "Customer",
+    "Size",
+    "Category4",
+    "DiscAllow",
+    "checkAtrname",
+    "onlinecode",
+    "Attribute4",
+    "Attribute5",
+    "Rate",
+    "GSTPER",
+    "CGSTAMT",
+    "SGSTAMT",
+    "Salesman"
+  ],
+  "approved": true
+}
