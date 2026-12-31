@@ -318,3 +318,6 @@ CHANGE-LOG RULE
 
 
 51. Restored the earlier Royal Minimal frontend styling after stepping back one more visual revision. This is a CSS-only rollback; dashboard functionality, data, APIs, ML workflows, backend and database remain unchanged.
+
+
+52. Restored the exact UrbanBite 2.0-inspired SNUSHA visual styling from commit 62f8c51f: Deep Espresso (#211C19), Warm Cream (#FBF8F3), Copper Gold (#C88F5B), Soft Beige (#F4EEE6), Playfair Display headings and DM Sans body. This restores the visual CSS only; SNUSHA dashboard structure and functionality remain unchanged.
