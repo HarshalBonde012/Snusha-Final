@@ -14,6 +14,7 @@ import {
   FileSpreadsheet,
   FileText,
   Layers,
+  ChevronDown,
 } from 'lucide-react';
 import { apiGet } from './api';
 import { OverviewTab } from './components/OverviewTab';
@@ -25,7 +26,8 @@ import { TwoLayerMLTab } from './components/TwoLayerMLTab';
 
 const PAGE_DESCRIPTIONS: Record<string, string> = {
   overview: 'A complete view of sales, inventory value, forecast performance and business priorities.',
-  'upload-center': 'Manage Excel data uploads, Tally exports and ERP data through the existing SNUSHA pipeline.',
+  'upload-center': 'Upload and manage the datasets used by the SNUSHA analytics pipeline.',
+  'tally-erp': 'Manage separate historical Tally and current ERP uploads for the Two-Layer ML workflow.',
   sales: 'Explore transaction-level sales, store performance, product movement and realised margins.',
   inward: 'Review goods received, supplier inward records and payment-related information.',
   stock: 'Understand available inventory, stock valuation, ageing and store-level distribution.',
@@ -56,6 +58,7 @@ export default function App() {
   const [tab, setTab] = useState('overview');
   const [dashboard, setDashboard] = useState<any>(null);
   const [health, setHealth] = useState<any>(null);
+  const [uploadMenuOpen, setUploadMenuOpen] = useState(false);
 
   const loadDashboard = () => {
     apiGet('/dashboard').then(setDashboard).catch(() => {});
@@ -113,9 +116,21 @@ export default function App() {
               <span style={{ width: 6, height: 6, borderRadius: '50%', background: 'currentColor', display: 'inline-block', marginRight: 5 }} />
               {health?.pipeline_ready ? 'Analytics ready' : 'Checking data'}
             </span>
-            <button className={`btn btn-sm ${tab === 'upload-center' ? 'btn-primary' : ''}`} onClick={() => setTab('upload-center')}>
-              <UploadCloud size={14} /> Upload Center
-            </button>
+            <div style={{ position: 'relative' }}>
+              <button className={`btn btn-sm ${tab === 'upload-center' || tab === 'tally-erp' ? 'btn-primary' : ''}`} onClick={() => setUploadMenuOpen((open) => !open)} aria-expanded={uploadMenuOpen}>
+                <UploadCloud size={14} /> Upload <ChevronDown size={13} />
+              </button>
+              {uploadMenuOpen && (
+                <div style={{ position: 'absolute', top: 'calc(100% + 8px)', right: 0, minWidth: 190, padding: 6, background: '#fff', border: '1px solid #e8e6e1', borderRadius: 10, boxShadow: '0 12px 28px rgba(30, 28, 24, 0.14)', zIndex: 30 }}>
+                  <button className="nav-item" style={{ width: '100%', justifyContent: 'flex-start' }} onClick={() => { setTab('upload-center'); setUploadMenuOpen(false); }}>
+                    <UploadCloud size={15} /> Uploads
+                  </button>
+                  <button className="nav-item" style={{ width: '100%', justifyContent: 'flex-start' }} onClick={() => { setTab('tally-erp'); setUploadMenuOpen(false); }}>
+                    <Layers size={15} /> Tally &amp; ERP
+                  </button>
+                </div>
+              )}
+            </div>
             <a className="btn btn-sm" href="/api/v1/reports/export/excel" download>
               <FileSpreadsheet size={14} /> Excel
             </a>
@@ -131,6 +146,7 @@ export default function App() {
         <main className="content">
           {tab === 'overview' && <OverviewTab data={dashboard} onNavigate={setTab} />}
           {tab === 'upload-center' && <PipelineTab onPipelineComplete={loadDashboard} />}
+          {tab === 'tally-erp' && <TwoLayerMLTab initialTab="uploads" />}
           {tab === 'sales' && <SalesTab />}
           {tab === 'inward' && <InwardPaymentsTab />}
           {tab === 'stock' && <StockTab />}
