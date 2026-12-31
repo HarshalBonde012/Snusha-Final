@@ -272,8 +272,4 @@ CHANGE-LOG RULE
 - Donut sectors remain free of CSS fade/scale effects; existing chart data and calculations are unchanged.
 - No backend, API, database, ML, or business-logic changes.
 
-40. Consistent rise-only chart motion (frontend)
-- Applied a vertical bottom-up growth animation to bar chart columns across dashboard pages, matching the Overview bar rise effect.
-- Applied left-to-right growth to the horizontal Top Products bars.
-- No opacity/fade-in is used by these bar animations; donut charts retain their Recharts arc animation.
-- Existing chart data, calculations, APIs, backend, ML logic, and database are unchanged.
+40. Standardized bar-chart motion to grow horizontally from left to right across dashboard pages, matching the Overview liquidation chart. Removed vertical bar-rise animation; no fade-in effect added. Donut and area chart animations remain native Recharts geometry animations. No backend, API, database, ML, or business-logic changes.
