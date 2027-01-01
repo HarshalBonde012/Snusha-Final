@@ -1,6 +1,7 @@
 import { BarChart } from "@/components/charts/bar-chart";
 import { Bar } from "@/components/charts/bar";
 import { BarXAxis } from "@/components/charts/bar-x-axis";
+import { BarYAxis } from "@/components/charts/bar-y-axis";
 import { Grid } from "@/components/charts/grid";
 import { ChartTooltip } from "@/components/charts/tooltip";
 import { LinearGradient } from "@/components/charts/gradients";
@@ -13,6 +14,7 @@ type NoGapBarChartProps = {
   gradientId: string;
   margin?: { top?: number; right?: number; bottom?: number; left?: number };
   valueFormatter?: (value: number) => string;
+  orientation?: "vertical" | "horizontal";
 };
 
 export default function NoGapBarChart({
@@ -21,6 +23,7 @@ export default function NoGapBarChart({
   dataKey,
   gradientId,
   margin = { top: 8, right: 8, bottom: 40, left: 8 },
+  orientation = "vertical",
 }: NoGapBarChartProps) {
   const chartData = data.filter((row) => Number.isFinite(Number(row[dataKey])));
   if (!chartData.length) {
@@ -28,13 +31,14 @@ export default function NoGapBarChart({
   }
 
   return (
-    <BarChart data={chartData} xDataKey={xDataKey} margin={margin} barGap={0}>
+    <BarChart data={chartData} xDataKey={xDataKey} margin={margin} barGap={0} orientation={orientation}>
       <LinearGradient from="var(--chart-3)" id={gradientId} to="transparent" />
-      <Grid horizontal />
+      <Grid horizontal={orientation === "vertical"} vertical={orientation === "horizontal"} />
       <Bar dataKey={dataKey} fill={`url(#${gradientId})`} lineCap="butt" stroke="var(--chart-3)" />
+      {orientation === "horizontal" ? <BarYAxis /> : null}
       <BarXAxis />
       <ChartTooltip showCrosshair={false} showDots={false} />
-      <BarLineIndicator data={chartData} valueKey={dataKey} xKey={xDataKey} />
+      {orientation === "vertical" ? <BarLineIndicator data={chartData} valueKey={dataKey} xKey={xDataKey} /> : null}
     </BarChart>
   );
 }
