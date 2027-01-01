@@ -49,9 +49,9 @@ export function SuppliersTab() {
               size={224}
               centerLabel="SUPPLIERS"
               data={[
-                { label: 'Continue', value: Number(data.summary?.continue_count || 0), color: '#6F8D68' },
-                { label: 'Review', value: Number(data.summary?.review_count || 0), color: '#C88F5B' },
-                { label: 'Stop', value: Number(data.summary?.stop_count || 0), color: '#B85E50' },
+                { label: 'Continue', value: Number(data.summary?.continue_count || 0), color: '#79C99A' },
+                { label: 'Review', value: Number(data.summary?.review_count || 0), color: '#F0C66A' },
+                { label: 'Stop', value: Number(data.summary?.stop_count || 0), color: '#F07868' },
               ]}
             />
           </div>
@@ -216,7 +216,7 @@ export function ProductsTab() {
   const topProducts = [...(data.rows || [])]
     .sort((a: any, b: any) => Number(b.total_sold_qty || 0) - Number(a.total_sold_qty || 0))
     .slice(0, 10);
-  const categoryColors = ["#75452F", "#A65F3B", "#C77B4A", "#D99A62", "#E8B982", "#B87955", "#F0D6B8"];
+  const categoryColors = ["#F2C96D", "#D58A42", "#A95F32", "#FFE2A0", "#C49A52", "#E6A86B", "#8F6B3C"];
 
   const saveEdit = async () => {
     if (!editing) return;
