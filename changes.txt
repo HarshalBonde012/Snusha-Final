@@ -2109,3 +2109,11 @@ tbody tr:hover{background:#FAF5EE!important}
 - Navigation opens in a separate scrollable Espresso drawer with grouped sections, active-page highlight and pipeline/version status.
 - Selecting a destination closes the drawer. The desktop sidebar remains unchanged above the phone breakpoint; tablet keeps its existing sidebar layout.
 - Frontend navigation only; no API, business logic or database changes.
+
+
+73. Optimized particle-line animation performance
+- Reduced particle count substantially (desktop capped at 260; mobile capped at 140).
+- Lowered canvas pixel ratio, especially on mobile, and shortened the assembly animation.
+- Removed per-particle shadow blur and sinusoidal size recalculation to reduce canvas draw cost.
+- Kept particle assembly, series colors, chart tooltip and hover highlight.
+- Frontend-only performance optimization.
