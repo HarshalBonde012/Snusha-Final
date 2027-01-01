@@ -2211,3 +2211,10 @@ tbody tr:hover{background:#FAF5EE!important}
 - Center values now count up with the same number animation used by dashboard KPI values.
 - Number formatting is preserved for the Sales total; Product Mix keeps its integer format.
 - No chart data, calculations, colours or geometry changed.
+
+
+87. Fixed desktop sidebar during page scrolling
+- Pinned the desktop sidebar to the viewport with independent vertical scrolling when navigation exceeds viewport height.
+- Offset the main content by the sidebar width to prevent overlap.
+- Preserved the existing responsive mobile/tablet sidebar flow with no fixed desktop offset.
+- Frontend-only layout change.
