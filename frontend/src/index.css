@@ -2475,3 +2475,19 @@ html,body{overflow-x:hidden}
   .content .card,.content .kpi-card,.content .data-viz-card{width:100%;max-width:100%;box-sizing:border-box}
   .content svg,.content canvas{max-width:100%}
 }
+
+
+/* Desktop viewport width correction: include horizontal padding inside the content width */
+*,*::before,*::after{box-sizing:border-box}
+.app-shell{width:100%;max-width:100%;min-width:0;overflow-x:clip}
+.app-shell>.main-area{width:calc(100% - 218px);max-width:calc(100% - 218px);min-width:0;flex:1 1 0}
+.app-shell>.main-area>.topbar,
+.app-shell>.main-area>.content{width:100%;max-width:100%;min-width:0;box-sizing:border-box}
+.app-shell>.main-area>.topbar{flex-wrap:wrap}
+.app-shell>.main-area>.topbar-title{flex:1 1 280px;min-width:220px}
+.app-shell>.main-area>.topbar-actions{flex:0 1 auto;min-width:0;max-width:100%;flex-wrap:wrap}
+.app-shell>.main-area>.content{margin:0;padding-left:clamp(16px,1.7vw,28px);padding-right:clamp(16px,1.7vw,28px)}
+@media(max-width:760px){
+  .app-shell>.main-area{width:100%;max-width:100%}
+  .app-shell>.main-area>.topbar{width:100%;max-width:100%}
+}
