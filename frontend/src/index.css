@@ -2434,3 +2434,13 @@ tbody tr:hover{background:#FAF5EE!important}
 .particle-chart-tooltip b{color:#211C19;font-weight:700;font-variant-numeric:tabular-nums}
 @media(max-width:760px){.particle-chart-root{height:260px!important}.particle-chart-xaxis span{font-size:9px}.particle-chart-tooltip{min-width:145px;padding:8px 10px}}
 @media(prefers-reduced-motion:reduce){.particle-chart-canvas{display:none!important}.particle-chart-series path{opacity:1!important;transition:none!important}}
+
+
+/* Keep particle animation compositing lightweight on phones and tablets */
+.particle-chart-canvas{will-change:opacity;contain:strict}
+@media(max-width:760px){
+  .particle-chart-canvas{image-rendering:auto}
+}
+@media(prefers-reduced-motion:reduce){
+  .particle-chart-canvas{display:none!important}
+}
