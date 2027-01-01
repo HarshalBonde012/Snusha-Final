@@ -3105,3 +3105,10 @@ label.transfer-filter-toggle:focus-within{outline:3px solid rgba(200,143,91,.24)
   border-color:transparent!important;
   box-shadow:0 3px 9px rgba(84,45,56,.18)!important;
 }
+
+
+/* Remove the extra tinted panel behind Forecast filters; let the page surface show through */
+.data-page .forecast-filter-card{
+  background:transparent!important;
+  box-shadow:none!important;
+}
