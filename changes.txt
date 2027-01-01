@@ -2183,3 +2183,10 @@ tbody tr:hover{background:#FAF5EE!important}
 - Unified donut inner and outer radii, ring thickness, segment spacing and rounded segment corners across Sales, Payments, Stock Age, Supplier Recommendation and Product Mix charts.
 - Preserved each chart's data and category-specific colors while applying the same geometry and visual treatment.
 - Frontend chart presentation only.
+
+
+83. Refined Top Products horizontal bar animation
+- Kept the chart in horizontal-bar layout (vertical category axis, numeric horizontal value axis).
+- Increased the bar growth animation duration to 1.8 seconds and changed easing to ease-in-out for a smoother left-to-right expansion.
+- No data, ordering, dimensions or colors changed.
+- Frontend-only.
