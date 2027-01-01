@@ -1,4 +1,4 @@
-import React, { createContext, useContext, useMemo, useState } from "react";
+import React, { createContext, useCallback, useContext, useMemo, useState } from "react";
 import { curveMonotoneX, line as d3Line } from "d3-shape";
 
 export type ChartPoint = Record<string, any>;
@@ -25,8 +25,8 @@ export function LineChart({ data, children, margin = { top: 28, right: 24, botto
     keys.forEach(key => { const values = data.map(row => Number(row[key])).filter(Number.isFinite); if (values.length) { let min = Math.min(...values), max = Math.max(...values); if (min === max) { min -= 1; max += 1; } const pad = (max - min) * .12; result[key] = [Math.max(0, min - pad), max + pad]; } });
     return result;
   }, [data]);
-  const x = (index: number) => resolved.left + (data.length <= 1 ? plotWidth / 2 : (index / (data.length - 1)) * plotWidth);
-  const y = (value: number, key: string) => { const d = domain[key] || [0, 1]; return resolved.top + plotHeight - ((value - d[0]) / (d[1] - d[0])) * plotHeight; };
+  const x = useCallback((index: number) => resolved.left + (data.length <= 1 ? plotWidth / 2 : (index / (data.length - 1)) * plotWidth), [resolved.left, data.length, plotWidth]);
+  const y = useCallback((value: number, key: string) => { const d = domain[key] || [0, 1]; return resolved.top + plotHeight - ((value - d[0]) / (d[1] - d[0])) * plotHeight; }, [domain, resolved.top, plotHeight]);
   const value = { data, width, height, margin: resolved, x, y, domain, hovered, setHovered };
   return <ChartContext.Provider value={value}><div ref={rootRef} className={`particle-chart-root ${className}`} style={{ height }} onMouseLeave={() => setHovered(null)} onMouseMove={event => { const rect = event.currentTarget.getBoundingClientRect(); const px = event.clientX - rect.left - resolved.left; const index = Math.max(0, Math.min(data.length - 1, Math.round((px / plotWidth) * Math.max(0, data.length - 1)))); setHovered(data.length ? index : null); }}><svg className="particle-chart-grid" viewBox={`0 0 ${width} ${height}`} preserveAspectRatio="none" aria-hidden="true">{[0,.25,.5,.75,1].map((v,i)=><line key={i} x1={resolved.left} x2={width-resolved.right} y1={resolved.top+v*plotHeight} y2={resolved.top+v*plotHeight} stroke="#E9E1D7" strokeDasharray="3 7" />)}</svg>{children}</div></ChartContext.Provider>;
 }
