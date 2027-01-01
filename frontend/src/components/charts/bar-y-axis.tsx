@@ -43,7 +43,7 @@ function BarYAxisLabel({
           color: isHovered
             ? "var(--foreground)"
             : "var(--chart-label, var(--color-zinc-500))",
-          maxWidth: 70,
+          maxWidth: 220,
           opacity: isHovered ? 1 : 0.7,
         }}
       >
