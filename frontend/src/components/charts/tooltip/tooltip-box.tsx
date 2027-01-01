@@ -544,7 +544,7 @@ function resolveTooltipTarget({
     left: flipped ? x - offset - width : x + offset,
     top: Math.max(
       offset,
-      Math.min(y - height / 2, containerHeight - height - offset)
+      Math.min(y - height / 2, containerHeight - height - offset - 28)
     ),
   };
 }
