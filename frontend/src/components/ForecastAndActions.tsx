@@ -66,7 +66,7 @@ export function ForecastTab() {
         </div>
       </div>
 
-      <div className="kpi-grid">
+      <div className="kpi-grid forecast-kpi-grid">
         <div className="kpi-card">
           <div className="kpi-label">Projected Units ({horizon})</div>
           <div className="kpi-value"><AnimatedNumber value={data?.total_units} format={fmtNum} /></div>
