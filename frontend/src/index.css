@@ -2719,3 +2719,27 @@ body{overflow-x:hidden!important}
     box-sizing: border-box !important;
   }
 }
+
+
+/* Make the Inward & Payments search field comfortably readable and easier to use. */
+.data-page-inward .filter-bar > input.input:first-child {
+  min-height: 48px !important;
+  height: 48px !important;
+  padding: 0 18px !important;
+  font-size: 14px !important;
+  line-height: 1.4 !important;
+  border-radius: 12px !important;
+  box-sizing: border-box !important;
+}
+.data-page-inward .filter-bar > input.input:first-child::placeholder {
+  font-size: 13px !important;
+  opacity: 1 !important;
+}
+@media (max-width: 700px) {
+  .data-page-inward .filter-bar > input.input:first-child {
+    min-height: 46px !important;
+    height: 46px !important;
+    width: 100% !important;
+    font-size: 14px !important;
+  }
+}
