@@ -3112,3 +3112,11 @@ label.transfer-filter-toggle:focus-within{outline:3px solid rgba(200,143,91,.24)
   background:transparent!important;
   box-shadow:none!important;
 }
+
+
+/* Forecast filter inner strip: remove its separate beige fill as well */
+.data-page .forecast-filter-card,
+.data-page .forecast-filter-card .forecast-filter-bar{
+  background:transparent!important;
+  box-shadow:none!important;
+}
