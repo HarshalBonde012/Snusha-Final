@@ -2140,3 +2140,10 @@ tbody tr:hover{background:#FAF5EE!important}
 - Applied minmax(0, 1fr) sizing to Overview KPI and chart grids to prevent grid children from expanding beyond the viewport.
 - Added tablet breakpoints for two-column KPIs and stacked charts; retained the dedicated phone navigation.
 - Frontend-only CSS.
+
+
+77. Fixed narrow viewport clipping caused by 320px minimum width
+- Removed the 320px minimum width from html and body so narrow browser windows can use their actual viewport width.
+- Added a compact single-column layout for narrow viewports, including stacked topbar actions and dashboard cards.
+- Kept mobile navigation and the existing warm theme.
+- Frontend CSS only.
