@@ -241,7 +241,26 @@ export function ProductsTab() {
         </div>
         <div className="card data-viz-card product-top-card">
           <div className="card-header"><div><h3 className="card-title">Top Products by Units Sold</h3><p className="card-sub">Best-selling products in the catalogue</p></div><span className="analytics-chip">TOP 10</span></div>
-          <div className="product-top-chart"><NoGapBarChart data={topProducts} xDataKey="product" dataKey="total_sold_qty" gradientId="topProductsNoGap" orientation="horizontal" margin={{left:176,right:22,top:8,bottom:8}} /></div>
+          <div className="product-ranking-list">
+            {topProducts.map((product: any, index: number) => {
+              const quantity = Number(product.total_sold_qty || 0);
+              const maximum = Math.max(...topProducts.map((item: any) => Number(item.total_sold_qty || 0)), 1);
+              return (
+                <div className="product-ranking-row" key={product.product}>
+                  <span className="product-ranking-number">{String(index + 1).padStart(2, '0')}</span>
+                  <div className="product-ranking-main">
+                    <div className="product-ranking-meta">
+                      <span className="product-ranking-name" title={product.product}>{product.product}</span>
+                      <strong>{fmtNum(quantity)} <small>units</small></strong>
+                    </div>
+                    <div className="product-ranking-track">
+                      <span style={{ width: `${Math.max(quantity > 0 ? 2 : 0, quantity / maximum * 100)}%` }} />
+                    </div>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
         </div>
       </div>
 
