@@ -2218,3 +2218,10 @@ tbody tr:hover{background:#FAF5EE!important}
 - Offset the main content by the sidebar width to prevent overlap.
 - Preserved the existing responsive mobile/tablet sidebar flow with no fixed desktop offset.
 - Frontend-only layout change.
+
+
+88. Unified Overview KPI accent colours
+- Replaced the six different purple, teal, blue, lilac, red and gold KPI accent variables with the same warm copper-gold accent.
+- Unified KPI icon colour, icon background/border and supporting arrow colour.
+- Preserved semantic supplier breakdown text and the aged-stock alert value state.
+- Frontend-only theme consistency update.
