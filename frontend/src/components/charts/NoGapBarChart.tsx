@@ -19,6 +19,14 @@ type NoGapBarChartProps = {
   barWidth?: number;
 };
 
+function formatCompactAxisValue(value: number): string {
+  const abs = Math.abs(value);
+  if (abs >= 10_000_000) return `${Number((value / 10_000_000).toFixed(1))}Cr`;
+  if (abs >= 100_000) return `${Number((value / 100_000).toFixed(1))}L`;
+  if (abs >= 1_000) return `${Number((value / 1_000).toFixed(1))}k`;
+  return new Intl.NumberFormat("en-IN", { maximumFractionDigits: 0 }).format(value);
+}
+
 const COPPER = "#A9754C";
 const COPPER_LIGHT = "#D9B58F";
 
@@ -31,6 +39,7 @@ export default function NoGapBarChart({
   orientation = "vertical",
   aspectRatio,
   barWidth,
+  valueFormatter,
 }: NoGapBarChartProps) {
   const chartData = data.filter((row) => {
     const value = Number(row[dataKey]);
@@ -72,7 +81,7 @@ export default function NoGapBarChart({
         <Grid horizontal={!horizontal} vertical={horizontal} />
         <Bar dataKey={dataKey} fill={`url(#${gradientId})`} lineCap="butt" stroke={COPPER} />
         {horizontal ? <BarYAxis /> : null}
-        <BarXAxis />
+        <BarXAxis formatValue={valueFormatter ?? formatCompactAxisValue} />
         <ChartTooltip showCrosshair={false} showDots={false} />
         {!horizontal ? <BarLineIndicator data={chartData} valueKey={dataKey} xKey={xDataKey} /> : null}
       </BarChart>
