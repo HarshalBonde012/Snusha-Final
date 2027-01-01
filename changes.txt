@@ -2263,3 +2263,13 @@ tbody tr:hover{background:#FAF5EE!important}
 - Options: Unknown, Paid, Unpaid, Partial Paid.
 - Applied matching warm cream and copper styling.
 - Frontend-only change.
+
+
+94. Styled inward payment statuses and dropdown
+- Paid status badges use a clear muted green treatment.
+- Unpaid status badges use a clear muted red treatment.
+- Partial Paid status badges use a clear muted yellow treatment.
+- Unknown status remains neutral.
+- Restyled the inward payment status select with warm cream surfaces, copper borders, rounded corners, and matching focus/hover states.
+- Kept the existing native select popup for reliable option visibility.
+- Frontend-only change.
