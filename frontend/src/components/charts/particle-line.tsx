@@ -12,14 +12,14 @@ export function ParticleLine({ dataKey, colors = DEFAULT_COLORS, density = 3, ef
   useEffect(() => {
     setRevealed(false);
     const canvas=canvasRef.current; const ctx=canvas?.getContext("2d"); if(!canvas||!ctx||!points.length){setRevealed(true);return;} if(window.matchMedia("(prefers-reduced-motion: reduce)").matches){setRevealed(true);return;}
-    const dpr=Math.min(window.devicePixelRatio||1,2); canvas.width=width*dpr; canvas.height=height*dpr; canvas.style.width=`${width}px`; canvas.style.height=`${height}px`; ctx.setTransform(dpr,0,0,dpr,0,0);
-    const count=Math.min(1800,Math.max(180,Math.floor(width*density*.42)));
+    const isSmallScreen=window.matchMedia("(max-width: 760px)").matches; const dpr=Math.min(window.devicePixelRatio||1, isSmallScreen ? 1 : 1.5); canvas.width=width*dpr; canvas.height=height*dpr; canvas.style.width=`${width}px`; canvas.style.height=`${height}px`; ctx.setTransform(dpr,0,0,dpr,0,0);
+    const count=Math.min(isSmallScreen ? 140 : 260,Math.max(isSmallScreen ? 45 : 80,Math.floor(width*density*.10)));
     const particles=Array.from({length:count},(_,i)=>{const t=Math.random();const target=points[Math.min(points.length-1,Math.floor(t*(points.length-1)))];return {tx:target.x,ty:target.y,sx:target.x+(Math.random()-.5)*spread*2,sy:target.y-spread*(.25+Math.random()),delay:Math.random()*.52,size:.7+Math.random()*1.7,color:colors[i%colors.length],seed:Math.random()*Math.PI*2};});
-    let raf=0,start=0;const duration=effect==="assemble"?1500:1200;
+    let raf=0,start=0;const duration=isSmallScreen ? 760 : (effect==="assemble"?950:800);
     const draw=(now:number)=>{if(!start)start=now;const p=Math.min(1,(now-start)/duration);ctx.clearRect(0,0,width,height);
       particles.forEach(part=>{const t=Math.max(0,Math.min(1,(p-part.delay)/(1-part.delay)));const ease=1-Math.pow(1-t,3);let px=part.sx+(part.tx-part.sx)*ease;let py=part.sy+(part.ty-part.sy)*ease+Math.sin(t*8+part.seed)*(1-t)*8;if(effect==="comet") {px=part.tx-(1-t)*35;py=part.ty+(1-t)*Math.sin(part.seed)*18;} if(effect==="stardust"){py=part.ty-(1-t)*25;}
-        const alpha=t<.05? t/.05 : Math.min(1,(1-t)*3+.18);ctx.globalAlpha=alpha;ctx.fillStyle=part.color;ctx.shadowColor=part.color;ctx.shadowBlur=5;ctx.beginPath();ctx.arc(px,py,part.size*(.65+.35*Math.sin(now*.006+part.seed)),0,Math.PI*2);ctx.fill();});
-      ctx.globalAlpha=1;ctx.shadowBlur=0;if(p<1)raf=requestAnimationFrame(draw);else {ctx.clearRect(0,0,width,height);setRevealed(true);}
+        const alpha=t<.05? t/.05 : Math.min(1,(1-t)*3+.18);ctx.globalAlpha=alpha;ctx.fillStyle=part.color;ctx.beginPath();ctx.arc(px,py,part.size,0,Math.PI*2);ctx.fill();});
+      ctx.globalAlpha=1;if(p<1)raf=requestAnimationFrame(draw);else {ctx.clearRect(0,0,width,height);setRevealed(true);}
     };raf=requestAnimationFrame(draw);return()=>cancelAnimationFrame(raf);
   },[data,dataKey,width,height,colors,density,effect,spread,points]);
   const colorStops=colors.map((color,i)=><stop key={i} offset={`${(i/(Math.max(1,colors.length-1)))*100}%`} stopColor={color}/> );
