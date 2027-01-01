@@ -2598,3 +2598,27 @@ body{overflow-x:hidden!important}
  .content>.overview-page>.overview-kpi-grid>.overview-kpi{animation-duration:.48s}
  .content .card:hover{transform:none}
 }
+
+
+/* Top Products: explicit left-to-right bar growth */
+@keyframes snusha-product-bar-grow-x {
+  from { transform: scaleX(0); opacity: .55; }
+  to { transform: scaleX(1); opacity: 1; }
+}
+.product-top-chart .recharts-bar-rectangle path {
+  transform-box: fill-box;
+  transform-origin: left center;
+  animation: snusha-product-bar-grow-x 1.35s cubic-bezier(.22,.75,.25,1) both;
+}
+.product-top-chart .recharts-bar-rectangle:nth-of-type(2) path { animation-delay: .07s; }
+.product-top-chart .recharts-bar-rectangle:nth-of-type(3) path { animation-delay: .14s; }
+.product-top-chart .recharts-bar-rectangle:nth-of-type(4) path { animation-delay: .21s; }
+.product-top-chart .recharts-bar-rectangle:nth-of-type(5) path { animation-delay: .28s; }
+.product-top-chart .recharts-bar-rectangle:nth-of-type(6) path { animation-delay: .35s; }
+.product-top-chart .recharts-bar-rectangle:nth-of-type(7) path { animation-delay: .42s; }
+.product-top-chart .recharts-bar-rectangle:nth-of-type(8) path { animation-delay: .49s; }
+.product-top-chart .recharts-bar-rectangle:nth-of-type(9) path { animation-delay: .56s; }
+.product-top-chart .recharts-bar-rectangle:nth-of-type(10) path { animation-delay: .63s; }
+@media (prefers-reduced-motion: reduce) {
+  .product-top-chart .recharts-bar-rectangle path { animation: none !important; }
+}
