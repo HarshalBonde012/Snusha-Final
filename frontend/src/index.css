@@ -4076,3 +4076,34 @@ html[data-theme="dark"] *::-webkit-scrollbar-track{background:#11110f}
 @media(prefers-reduced-motion:reduce){
   html[data-theme="dark"] *,html[data-theme="dark"] *::before,html[data-theme="dark"] *::after{transition-duration:.01ms!important;animation-duration:.01ms!important}
 }
+
+
+/* Dark-mode safety net for white inline panels and legacy page fragments */
+html[data-theme="dark"] .content [style*="background: rgb(255"],
+html[data-theme="dark"] .content [style*="background:rgb(255"],
+html[data-theme="dark"] .content [style*="background-color: rgb(255"],
+html[data-theme="dark"] .content [style*="background-color:rgb(255"],
+html[data-theme="dark"] .content [style*="background: #fff"],
+html[data-theme="dark"] .content [style*="background:#fff"],
+html[data-theme="dark"] .content [style*="background: white"],
+html[data-theme="dark"] .content [style*="background:white"]{
+  background:#171613!important;
+  color:#e9dfce!important;
+  border-color:rgba(210,166,91,.22)!important;
+}
+html[data-theme="dark"] .content [style*="background: rgb(248"],
+html[data-theme="dark"] .content [style*="background: #f"],
+html[data-theme="dark"] .content [style*="background:#f"]{
+  background-color:#1a1813!important;
+}
+html[data-theme="dark"] .content [style*="color: rgb(32"],
+html[data-theme="dark"] .content [style*="color: rgb(76"],
+html[data-theme="dark"] .content [style*="color: #202"],
+html[data-theme="dark"] .content [style*="color: #4c4d47"],
+html[data-theme="dark"] .content [style*="color: #858680"]{
+  color:#c9bead!important;
+}
+html[data-theme="dark"] .content [style*="border-bottom: 1px solid #f"],
+html[data-theme="dark"] .content [style*="border-top: 1px solid #f"]{
+  border-color:rgba(210,166,91,.16)!important;
+}
