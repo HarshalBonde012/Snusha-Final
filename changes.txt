@@ -2291,3 +2291,4 @@ tbody tr:hover{background:#FAF5EE!important}
 - Replaced the native checkbox presentation with a custom cream-and-copper checkbox control in the Inward tab.
 - Removed dependence on a page wrapper selector so the component styles apply at the actual rendered location.
 - Preserved the existing checked state and filter behavior; frontend-only.
+\n\n98. Standardized dashboard donuts with interactive tick-trail charts\n- Added a reusable local tick-trail donut component in the installed charts folder; no external chart package imports.\n- Replaced the Sales Category Mix, Payment Status Mix, Stock Age Profile, Supplier Recommendation Mix, and Product Mix donuts with the same radial tick style.\n- Added pointer-following tick growth, a settling trail, dimming of unrelated segments, a warm-theme center readout with animated values, and matching legends.\n- Retained each chart's existing data source and category-specific colors; no backend, API, or database changes.\n
