@@ -913,16 +913,16 @@ select option:checked{background:#eeeafb;color:#5e50ad;font-weight:750}
 
 
 /* Top 10 products chart — aligned category labels and consistent bar rhythm */
-.product-top-card{min-width:0;overflow:hidden}
+.product-top-card{min-width:0;min-height:500px!important;overflow:visible!important}
 .product-top-card .card-header{align-items:center;gap:12px}
 .product-top-card .card-title{letter-spacing:-.35px}
 .product-top-card .analytics-chip{flex:none;white-space:nowrap}
-.product-top-chart{height:370px;min-width:0;width:100%;padding:7px 2px 2px}
+.product-top-chart{height:410px;min-height:410px;min-width:0;width:100%;padding:7px 2px 2px;overflow:visible}
 .product-top-chart .recharts-wrapper,.product-top-chart .recharts-surface{overflow:visible}
 .product-top-chart .recharts-cartesian-axis-tick text{font-variant-numeric:tabular-nums}
 .product-top-chart .recharts-tooltip-wrapper{z-index:5}
-@media(max-width:1050px){.product-top-chart{height:370px}}
-@media(max-width:650px){.product-top-chart{height:355px;padding:4px 0}.product-top-card .card-header{align-items:flex-start}}
+@media(max-width:1050px){.product-top-card{min-height:500px!important}.product-top-chart{height:410px;min-height:410px}}
+@media(max-width:650px){.product-top-card{min-height:470px!important}.product-top-chart{height:380px;min-height:380px;padding:4px 0}.product-top-card .card-header{align-items:flex-start}}
 
 
 /* Product mix — balanced premium category composition */
