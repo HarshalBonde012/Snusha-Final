@@ -55,6 +55,7 @@ export default function NoGapBarChart({
         overflow: "hidden",
       }}
     >
+      <style>{`.snusha-chart-frame > .snusha-no-gap-chart { height: 100% !important; min-height: 0 !important; max-height: 100% !important; aspect-ratio: auto !important; }`}</style>
       <BarChart
         data={chartData}
         xDataKey={xDataKey}
