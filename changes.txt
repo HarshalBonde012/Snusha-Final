@@ -2232,3 +2232,10 @@ tbody tr:hover{background:#FAF5EE!important}
 - Removed the conflicting 270px offset and flex sizing that caused main content to sit beneath the sidebar.
 - Set the desktop main column to the remaining viewport width and retained responsive tablet/mobile rules.
 - Frontend-only layout correction.
+
+
+90. Enlarged Inward & Payments search field
+- Increased the inward search input height, horizontal padding and text size for improved readability and usability.
+- Kept the warm cream and copper input styling consistent with the global theme.
+- Added a full-width mobile treatment.
+- Frontend-only change.
