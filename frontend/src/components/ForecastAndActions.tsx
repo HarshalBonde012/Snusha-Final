@@ -96,15 +96,21 @@ export function ForecastTab() {
             </div>
           </div>
           <div style={{ width: '100%', height: 280 }}>
-            <NoGapBarChart
-              data={data?.series || []}
-              xDataKey="period"
-              dataKey="forecast_revenue"
-              gradientId="forecastTimelineNoGap"
-              orientation="vertical"
-              barWidth={12}
-              margin={{ top: 8, right: 12, bottom: 42, left: 12 }}
-            />
+            <ResponsiveContainer width="100%" height="100%">
+              <AreaChart data={data?.series || []} margin={{ top: 12, right: 18, left: 8, bottom: 12 }}>
+                <defs>
+                  <linearGradient id="snushaForecastArea" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stopColor="#A9754C" stopOpacity={0.34} />
+                    <stop offset="95%" stopColor="#D9B58F" stopOpacity={0.04} />
+                  </linearGradient>
+                </defs>
+                <CartesianGrid strokeDasharray="3 3" stroke="#eae8e3" vertical={false} />
+                <XAxis dataKey="period" tick={{ fontSize: 10, fill: "#858680" }} tickLine={false} axisLine={{ stroke: "#e9e7e2" }} />
+                <YAxis tick={{ fontSize: 10, fill: "#858680" }} tickLine={false} axisLine={false} tickFormatter={(value) => `₹${(Number(value) / 1000).toFixed(0)}k`} width={54} />
+                <Tooltip formatter={(value: any) => fmtINR(value)} labelStyle={{ color: "#542D38" }} contentStyle={{ border: "1px solid #e9e0d6", borderRadius: 10, background: "#fffdf9", boxShadow: "0 8px 24px rgba(60,42,28,.10)" }} />
+                <Area type="monotone" dataKey="forecast_revenue" name="Forecast Revenue" stroke="#A9754C" strokeWidth={2.5} fill="url(#snushaForecastArea)" activeDot={{ r: 5, fill: "#A9754C", stroke: "#fff", strokeWidth: 2 }} />
+              </AreaChart>
+            </ResponsiveContainer>
           </div>
         </div>
 
