@@ -96,7 +96,15 @@ export function ForecastTab() {
             </div>
           </div>
           <div style={{ width: '100%', height: 280 }}>
-            <NoGapBarChart data={(data?.breakdown || []).slice(0, 8)} xDataKey={groupBy} dataKey="forecast_revenue" gradientId="forecastRevenueNoGap" orientation="horizontal" margin={{top:8,right:22,bottom:8,left:110}} />
+            <NoGapBarChart
+              data={data?.series || []}
+              xDataKey="period"
+              dataKey="forecast_revenue"
+              gradientId="forecastTimelineNoGap"
+              orientation="vertical"
+              barWidth={12}
+              margin={{ top: 8, right: 12, bottom: 42, left: 12 }}
+            />
           </div>
         </div>
 
@@ -108,14 +116,19 @@ export function ForecastTab() {
             </div>
           </div>
           <div style={{ width: '100%', height: 280 }}>
-            <NoGapBarChart
-              data={(data?.breakdown || []).slice(0, 8)}
-              xDataKey={groupBy}
-              dataKey="forecast_revenue"
-              gradientId="forecastBreakdownNoGap"
-              orientation="horizontal"
-              margin={{ top: 8, right: 22, bottom: 8, left: 110 }}
-            />
+            <ResponsiveContainer width="100%" height="100%">
+              <BarChart data={(data?.breakdown || []).slice(0, 8)} layout="vertical" barGap={0} barCategoryGap="14%">
+                <CartesianGrid strokeDasharray="3 3" stroke="#eae8e3" />
+                <XAxis type="number" fontSize={10.5} tickFormatter={(v) => `₹${(v / 1000).toFixed(0)}k`} />
+                <YAxis type="category" dataKey={groupBy} width={110} fontSize={10.5} />
+                <Tooltip formatter={(v: any) => fmtINR(v)} />
+                <Bar dataKey="forecast_revenue" name="Revenue" radius={[0, 10, 10, 0]} barSize={25} background={{ fill: "#F4EEE6", radius: 10 }} isAnimationActive={true} animationBegin={80} animationDuration={1050} animationEasing="ease-out">
+                  {(data?.breakdown || []).slice(0, 8).map((_: any, i: number) => (
+                    <Cell key={i} fill={["#75452F", "#A65F3B", "#C77B4A", "#D99A62", "#E8B982", "#B87955", "#F0D6B8", "#8D6244"][i % 8]} />
+                  ))}
+                </Bar>
+              </BarChart>
+            </ResponsiveContainer>
           </div>
         </div>
       </div>
