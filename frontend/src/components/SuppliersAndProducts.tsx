@@ -70,8 +70,6 @@ export function SuppliersTab() {
               { band: '70–100', count: (data.rows || []).filter((r: any) => Number(r.supplier_score) >= 70).length },
             ]} xDataKey="band" dataKey="count" gradientId="supplierScoreNoGap" margin={{top:8,right:8,bottom:40,left:8}} />
           </div>
-            </ResponsiveContainer>
-          </div>
         </div>
       </div>
 
