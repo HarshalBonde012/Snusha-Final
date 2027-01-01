@@ -3123,3 +3123,27 @@ label.transfer-filter-toggle:focus-within{outline:3px solid rgba(200,143,91,.24)
   background:transparent!important;
   box-shadow:none!important;
 }
+
+
+/* Keep Forecast dropdown above the KPI cards and charts while open */
+.data-page .forecast-filter-card{
+  position:relative;
+  overflow:visible!important;
+  z-index:2;
+}
+.data-page .forecast-filter-card:has(.forecast-filter-select.is-open){
+  z-index:120!important;
+  transform:none!important;
+}
+.data-page .forecast-filter-bar,
+.data-page .forecast-filter-select{
+  overflow:visible!important;
+}
+.data-page .forecast-filter-select.is-open{
+  position:relative;
+  z-index:130!important;
+}
+.data-page .forecast-filter-select .premium-select-menu{
+  position:absolute;
+  z-index:140!important;
+}
