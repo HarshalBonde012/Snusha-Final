@@ -101,7 +101,7 @@ export function ForecastTab() {
                 <XAxis dataKey="period" fontSize={10.5} />
                 <YAxis fontSize={11} tickFormatter={(v) => `₹${(v / 1000).toFixed(0)}k`} />
                 <Tooltip formatter={(v: any) => fmtINR(v)} />
-                <Area type="monotone" dataKey="forecast_revenue" name="Forecast Revenue" stroke="#A9754C" fill="#EAD8C4" strokeWidth={2} isAnimationActive={true} animationBegin={0} animationDuration={1400} animationEasing="ease-out" />
+                <Area type="monotone" dataKey="forecast_revenue" name="Forecast Revenue" stroke="#A9754C" fill="#EAD8C4" strokeWidth={2.5} isAnimationActive={true} animationBegin={120} animationDuration={1150} animationEasing="ease-out" />
               </AreaChart>
             </ResponsiveContainer>
           </div>
@@ -121,7 +121,7 @@ export function ForecastTab() {
                 <XAxis type="number" fontSize={10.5} tickFormatter={(v) => `₹${(v / 1000).toFixed(0)}k`} />
                 <YAxis type="category" dataKey={groupBy} width={110} fontSize={10.5} />
                 <Tooltip formatter={(v: any) => fmtINR(v)} />
-                <Bar key={JSON.stringify(data?.breakdown || [])} dataKey="forecast_revenue" name="Revenue" radius={[0, 6, 6, 0]} isAnimationActive={true} animationBegin={0} animationDuration={1400} animationEasing="ease-out">{(data?.breakdown||[]).map((_:any,i:number)=><Cell key={i} fill={["#75452F","#A65F3B","#C77B4A","#D99A62","#E8B982","#B87955","#F0D6B8","#8D6244","#C18B68","#6F4C37"][i%10]}/>)}</Bar>
+                <Bar key={JSON.stringify(data?.breakdown || [])} dataKey="forecast_revenue" name="Revenue" radius={[0, 10, 10, 0]} barSize={25} background={{ fill: "#F4EEE6", radius: 10 }} isAnimationActive={true} animationBegin={120} animationDuration={1150} animationEasing="ease-out">{(data?.breakdown||[]).map((_:any,i:number)=><Cell key={i} fill={["#75452F","#A65F3B","#C77B4A","#D99A62","#E8B982","#B87955","#F0D6B8","#8D6244","#C18B68","#6F4C37"][i%10]}/>)}</Bar>
               </BarChart>
             </ResponsiveContainer>
           </div>
