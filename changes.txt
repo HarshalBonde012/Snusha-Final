@@ -2239,3 +2239,10 @@ tbody tr:hover{background:#FAF5EE!important}
 - Kept the warm cream and copper input styling consistent with the global theme.
 - Added a full-width mobile treatment.
 - Frontend-only change.
+
+
+91. Fixed clipped Inward & Payments search placeholder
+- Increased the search field's desktop flex basis and width so the full placeholder is visible.
+- Set a practical maximum width on desktop and full width on mobile.
+- Kept the existing warm theme styling and 48px control height.
+- Frontend-only change.
