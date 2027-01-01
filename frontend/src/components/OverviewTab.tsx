@@ -110,7 +110,7 @@ export function OverviewTab({ data, onNavigate }: { data: any; onNavigate: (tab:
                 layout="vertical"
                 margin={{ top: 10, right: 54, left: 4, bottom: 8 }}
                 barCategoryGap="28%"
-              >
+               barGap={0}>
                 <defs>
                   <linearGradient id="snushaLiquidationGradient1" x1="0" y1="0" x2="1" y2="0">
                     <stop offset="0%" stopColor="#75452F" stopOpacity={0.95} />
@@ -153,7 +153,7 @@ export function OverviewTab({ data, onNavigate }: { data: any; onNavigate: (tab:
                   background={{ fill: "#F4EEE6", radius: 10 }}
                   isAnimationActive={true}
                   animationBegin={120}
-                  animationDuration={1150}
+                  animationDuration={980}
                   animationEasing="ease-out"
                 >
                   {(data.liquidation_buckets || []).map((_: any, i: number) => (
