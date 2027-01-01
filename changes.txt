@@ -2190,3 +2190,10 @@ tbody tr:hover{background:#FAF5EE!important}
 - Increased the bar growth animation duration to 1.8 seconds and changed easing to ease-in-out for a smoother left-to-right expansion.
 - No data, ordering, dimensions or colors changed.
 - Frontend-only.
+
+
+84. Fixed Top Products bars animating vertically instead of horizontally
+- Removed the shared data-page CSS scaleY rise animation specifically from the Top Products chart.
+- Restored Recharts' native horizontal-bar width animation, which grows from the left baseline toward the right.
+- Kept the chart horizontal and retained its data, category colours, order and dimensions.
+- Frontend-only CSS fix.
