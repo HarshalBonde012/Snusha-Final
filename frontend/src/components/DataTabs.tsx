@@ -404,13 +404,13 @@ export function InwardPaymentsTab() {
                     <td>{fmtINR(r.amount_due)}</td>
                     <td>{r.supplier_score}</td>
                     <td>
-                      <span className={`badge ${r.payment_status === 'Paid' ? 'badge-green' : r.payment_status === 'Unpaid' ? 'badge-red' : 'badge-slate'}`}>
-                        {r.payment_status}
+                      <span className={`badge payment-status-badge payment-status-${String(r.payment_status || 'unknown').toLowerCase().replace(/\\s+/g, '-')}`}>
+                        {r.payment_status || 'Unknown'}
                       </span>
                     </td>
                     <td>
                       <select
-                        className="select inward-payment-status-select"
+                        className={`select inward-payment-status-select payment-status-select payment-status-select-${String(r.payment_status || "unknown").toLowerCase().replace(/\\s+/g, "-")}`}
                         aria-label={`Payment status for ${r.inward_no}`}
                         value={r.payment_status || 'Unknown'}
                         onChange={(e) => markStatus(r.inward_no, r.supplier, e.target.value)}
