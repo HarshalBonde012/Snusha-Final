@@ -4430,3 +4430,76 @@ input[type="checkbox"] { accent-color:#d2a16a; }
 .liquidation-tier-card.approval-required .liquidation-tier-value { color:#efb0a5; }
 .liquidation-tier-card.approval-required .liquidation-tier-description { color:#d1b4ad; }
 .liquidation-tier-card.approval-required:hover { border-color:#a65e52; }
+
+/* SNUSHA dark refinement: deeper charcoal surfaces and restrained glowing gold */
+html[data-theme="dark"]{
+  --bg:#050506;
+  --surface:#0d0d0f;
+  --surface-alt:#141416;
+  --sidebar:#080809;
+  --text:#f2f0eb;
+  --muted:#a6a19a;
+  --border:#292722;
+  --amber:#b58a4b;
+  --chart-line-secondary:#bd914f;
+  --chart-foreground-muted:#a6a19a;
+  --chart-grid:#292722;
+  --chart-3:#bd914f;
+  --shadow:0 10px 30px rgba(0,0,0,.48);
+}
+html[data-theme="dark"] body,
+html[data-theme="dark"] .app-shell,
+html[data-theme="dark"] .main-area{background:#050506!important}
+html[data-theme="dark"] .sidebar{
+  background:linear-gradient(180deg,#0b0b0c 0%,#060607 100%)!important;
+  border-right-color:#242321!important;
+}
+html[data-theme="dark"] .topbar{background:rgba(9,9,10,.96)!important;border-bottom-color:#242321!important}
+html[data-theme="dark"] .card,
+html[data-theme="dark"] .kpi-card,
+html[data-theme="dark"] .product-card,
+html[data-theme="dark"] .step-card{
+  background:linear-gradient(145deg,#121213 0%,#0c0c0d 100%)!important;
+  border-color:#292722!important;
+  box-shadow:0 8px 26px rgba(0,0,0,.34)!important;
+}
+html[data-theme="dark"] .card:hover,
+html[data-theme="dark"] .kpi-card:hover,
+html[data-theme="dark"] .product-card:hover{
+  border-color:#4b3b25!important;
+  box-shadow:0 10px 28px rgba(0,0,0,.42),0 0 12px rgba(181,138,75,.045)!important;
+}
+html[data-theme="dark"] .brand h1,
+html[data-theme="dark"] .mobile-nav-brand strong{
+  background:linear-gradient(110deg,#d4b77f,#a98243 52%,#d7bd8a)!important;
+  -webkit-background-clip:text!important;background-clip:text!important;
+}
+html[data-theme="dark"] .brand span,
+html[data-theme="dark"] .mobile-nav-brand span,
+html[data-theme="dark"] .topbar-eyebrow,
+html[data-theme="dark"] .kpi-label{color:#b69a6d!important}
+html[data-theme="dark"] .brand-badge,
+html[data-theme="dark"] .btn-primary,
+html[data-theme="dark"] .tab-btn.active{
+  color:#17130d!important;
+  background:linear-gradient(135deg,#d0ad70,#98713b)!important;
+  border-color:#a9854c!important;
+  box-shadow:0 3px 10px rgba(181,138,75,.10)!important;
+}
+html[data-theme="dark"] .nav-item.active{
+  border-color:#554329!important;
+  background:linear-gradient(100deg,#211b12,#15130f)!important;
+  box-shadow:inset 3px 0 #b58a4b,0 4px 14px rgba(0,0,0,.25)!important;
+}
+html[data-theme="dark"] .nav-item.active svg{color:#c4a16a!important}
+html[data-theme="dark"] .btn-primary:hover:not(:disabled),
+html[data-theme="dark"] .tab-btn.active:hover{
+  background:linear-gradient(135deg,#d9b97f,#a17a43)!important;
+  box-shadow:0 4px 13px rgba(181,138,75,.14)!important;
+}
+html[data-theme="dark"] .summary-banner{
+  background:linear-gradient(110deg,#151311,#1b1711)!important;
+  border-color:#3c3020!important;
+}
+html[data-theme="dark"] .summary-banner strong{color:#c5a16a!important}
+
