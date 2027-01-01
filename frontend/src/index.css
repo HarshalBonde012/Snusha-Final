@@ -3147,3 +3147,13 @@ label.transfer-filter-toggle:focus-within{outline:3px solid rgba(200,143,91,.24)
   position:absolute;
   z-index:140!important;
 }
+
+
+/* Forecast main filter bar: no hover animation or highlight on the outer strip */
+.data-page .forecast-filter-card:hover,
+.data-page .forecast-filter-card .forecast-filter-bar:hover{
+  transform:none!important;
+  box-shadow:none!important;
+  filter:none!important;
+  border-color:inherit!important;
+}
