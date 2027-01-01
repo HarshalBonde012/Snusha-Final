@@ -3198,3 +3198,24 @@ label.transfer-filter-toggle:focus-within{outline:3px solid rgba(200,143,91,.24)
 .premium-select-option{
   transition:none!important;
 }
+
+
+/* Dropdown hover: color feedback only; keep option typography and size unchanged */
+.premium-select-option,
+.premium-select-option:hover,
+.premium-select-option:focus-visible{
+  font-size:inherit!important;
+  line-height:inherit!important;
+  transform:none!important;
+  transition:background-color .16s ease,color .16s ease!important;
+}
+.premium-select-option:hover:not(:disabled){
+  background:#F3EAE1!important;
+  color:#542D38!important;
+  box-shadow:none!important;
+  text-decoration:none!important;
+}
+.premium-select-option.selected:hover{
+  background:#EDE0D4!important;
+  color:#542D38!important;
+}
