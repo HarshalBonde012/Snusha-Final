@@ -2491,3 +2491,36 @@ html,body{overflow-x:hidden}
   .app-shell>.main-area{width:100%;max-width:100%}
   .app-shell>.main-area>.topbar{width:100%;max-width:100%}
 }
+
+
+/* Root-cause layout correction: make the main column a true flex remainder */
+.app-shell{display:flex!important;width:100%!important;max-width:100vw!important;min-width:0!important}
+.app-shell>.sidebar{flex:0 0 218px!important;width:218px!important;min-width:218px!important}
+.app-shell>.main-area{display:flex!important;flex:1 1 0%!important;width:auto!important;max-width:none!important;min-width:0!important}
+.app-shell>.main-area>.topbar{width:100%!important;max-width:100%!important;min-width:0!important;box-sizing:border-box!important;gap:12px;padding-left:clamp(14px,1.7vw,27px)!important;padding-right:clamp(14px,1.7vw,27px)!important}
+.app-shell>.main-area>.topbar-title{flex:1 1 240px!important;min-width:0!important;max-width:100%!important}
+.app-shell>.main-area>.topbar-actions{flex:0 1 auto!important;min-width:0!important;max-width:100%!important;justify-content:flex-end;gap:6px}
+.app-shell>.main-area>.content{width:100%!important;max-width:none!important;min-width:0!important;margin:0!important;padding-left:clamp(14px,1.7vw,28px)!important;padding-right:clamp(14px,1.7vw,28px)!important}
+.app-shell>.main-area .overview-kpi-grid,
+.app-shell>.main-area .grid-2,
+.app-shell>.main-area .overview-chart-split{width:100%;max-width:100%;min-width:0}
+.app-shell>.main-area .overview-kpi-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.app-shell>.main-area .overview-chart-split{grid-template-columns:minmax(0,3fr) minmax(0,2fr)}
+.app-shell>.main-area .overview-kpi,
+.app-shell>.main-area .grid-2>.card,
+.app-shell>.main-area .overview-chart-split>.card{min-width:0;max-width:100%}
+.app-shell>.main-area .kpi-value{max-width:100%;font-size:clamp(17px,1.55vw,25px);letter-spacing:-.7px}
+@media(max-width:1250px) and (min-width:761px){
+ .app-shell>.main-area>.topbar{align-items:flex-start;flex-wrap:wrap}
+ .app-shell>.main-area>.topbar-title{flex-basis:100%}
+ .app-shell>.main-area>.topbar-actions{width:100%;justify-content:flex-start}
+ .app-shell>.main-area .overview-kpi-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .app-shell>.main-area .overview-chart-split{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:760px){
+ .app-shell>.sidebar{display:none!important}
+ .app-shell>.main-area{width:100%!important;max-width:100%!important}
+ .app-shell>.main-area .overview-kpi-grid{grid-template-columns:minmax(0,1fr)!important}
+ .app-shell>.main-area .overview-chart-split,
+ .app-shell>.main-area .grid-2{grid-template-columns:minmax(0,1fr)!important}
+}
