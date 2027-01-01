@@ -4381,3 +4381,52 @@ input[type="checkbox"] { accent-color:#d2a16a; }
     transition:background .2s ease,border-color .2s ease,box-shadow .2s ease,transform .2s ease,color .2s ease !important;
   }
 }
+
+
+/* Dark theme: liquidation margin schedule tier cards */
+.liquidation-tier-card {
+  min-width:0;
+  min-height:112px;
+  padding:14px 15px;
+  border:1px solid #443727;
+  border-radius:12px;
+  background:linear-gradient(145deg,#1b1915 0%,#12110f 100%);
+  color:#f1e8dc;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.025),0 8px 18px rgba(0,0,0,.22);
+  transition:border-color .2s ease,background .2s ease,transform .2s ease,box-shadow .2s ease;
+}
+.liquidation-tier-card:hover {
+  transform:translateY(-2px);
+  border-color:#927047;
+  background:linear-gradient(145deg,#211b14 0%,#15120e 100%);
+  box-shadow:0 10px 22px rgba(0,0,0,.32),0 0 16px rgba(201,154,97,.08);
+}
+.liquidation-tier-card .liquidation-tier-label {
+  color:#cbb99f;
+  font-size:12px;
+  font-weight:700;
+  line-height:1.45;
+  letter-spacing:.01em;
+}
+.liquidation-tier-card .liquidation-tier-value {
+  margin-top:7px;
+  color:#e2b879;
+  font-size:24px;
+  font-weight:800;
+  line-height:1.2;
+  font-variant-numeric:tabular-nums;
+}
+.liquidation-tier-card .liquidation-tier-description {
+  margin-top:8px;
+  color:#c0b5a7;
+  font-size:12px;
+  line-height:1.5;
+}
+.liquidation-tier-card.approval-required {
+  border-color:#75443c;
+  background:linear-gradient(145deg,#291a18 0%,#191211 100%);
+}
+.liquidation-tier-card.approval-required .liquidation-tier-label { color:#e2a69b; }
+.liquidation-tier-card.approval-required .liquidation-tier-value { color:#efb0a5; }
+.liquidation-tier-card.approval-required .liquidation-tier-description { color:#d1b4ad; }
+.liquidation-tier-card.approval-required:hover { border-color:#a65e52; }
