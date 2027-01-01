@@ -3,7 +3,7 @@ import { Bar } from "@/components/charts/bar";
 import { BarXAxis } from "@/components/charts/bar-x-axis";
 import { BarYAxis } from "@/components/charts/bar-y-axis";
 import { Grid } from "@/components/charts/grid";
-import { ChartTooltip } from "@/components/charts/tooltip";
+import { ChartTooltip } from "@/components/charts/tooltip/index";
 import { LinearGradient } from "@/components/charts/gradients";
 import { BarLineIndicator } from "@/components/charts/bar-line-indicator";
 
