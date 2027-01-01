@@ -16,6 +16,7 @@ type NoGapBarChartProps = {
   valueFormatter?: (value: number) => string;
   orientation?: "vertical" | "horizontal";
   aspectRatio?: string;
+  barWidth?: number;
 };
 
 const COPPER = "#A9754C";
@@ -29,6 +30,7 @@ export default function NoGapBarChart({
   margin,
   orientation = "vertical",
   aspectRatio,
+  barWidth,
 }: NoGapBarChartProps) {
   const chartData = data.filter((row) => {
     const value = Number(row[dataKey]);
@@ -61,7 +63,7 @@ export default function NoGapBarChart({
         xDataKey={xDataKey}
         margin={resolvedMargin}
         barGap={0}
-        barWidth={horizontal ? 22 : 46}
+        barWidth={barWidth ?? (horizontal ? 22 : 46)}
         orientation={orientation}
         aspectRatio={aspectRatio ?? "auto"}
         className="snusha-no-gap-chart"
