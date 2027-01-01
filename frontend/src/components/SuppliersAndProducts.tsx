@@ -35,7 +35,58 @@ export function SuppliersTab() {
 
   return (
     <div className="data-page data-page-suppliers">
-      <div className="grid-2 data-viz-grid" style={{marginBottom:16}}><div className="card data-viz-card"><div className="card-header"><div><h3 className="card-title">Supplier Recommendation Mix</h3><p className="card-sub">Supplier records only · Continue / Review / Stop</p></div></div><div className="dashboard-chart-stage" style={{height:286}}><TickTrailDonut size={224} centerLabel="SUPPLIERS" data={[{label:'Continue',value:Number(data.summary?.continue_count||0),color:'#6F8D68'},{label:'Review',value:Number(data.summary?.review_count||0),color:'#C88F5B'},{label:'Stop',value:Number(data.summary?.stop_count||0),color:'#B85E50'}]}/></div></div><div className="card data-viz-card"><div className="card-header"><div><h3 className="card-title">Supplier Score Distribution</h3><p className="card-sub">Score bands calculated from listed suppliers</p></div></div><div className="dashboard-chart-stage" style={{height:286}}><ResponsiveContainer key={JSON.stringify(data.rows)}><BarChart key={JSON.stringify(data.rows)} barGap={0} barCategoryGap="14%" data={[{band:'0–49',count:(data.rows||[]).filter((r:any)=>Number(r.supplier_score)<50).length},{band:'50–69',count:(data.rows||[]).filter((r:any)=>Number(r.supplier_score)>=50&&Number(r.supplier_score)<70).length},{band:'70–100',count:(data.rows||[]).filter((r:any)=>Number(r.supplier_score)>=70).length}]}><CartesianGrid vertical={false} strokeDasharray="3 6"/><XAxis dataKey="band"/><YAxis allowDecimals={false}/><Tooltip/><Bar key={JSON.stringify(data.rows)} dataKey="count" name="Suppliers" radius={[7,7,0,0]} isAnimationActive={true} animationBegin={0} animationDuration={980} animationEasing="ease-out">{[{band:"0–49"},{band:"50–69"},{band:"70–100"}].map((x:any,i:number)=><Cell key={x.band} fill={["#75452F","#A65F3B","#8D6244"][i]}/>)}</Bar></BarChart></ResponsiveContainer></div></div></div>
+      <div className="grid-2 data-viz-grid" style={{ marginBottom: 16 }}>
+        <div className="card data-viz-card">
+          <div className="card-header">
+            <div>
+              <h3 className="card-title">Supplier Recommendation Mix</h3>
+              <p className="card-sub">Supplier records only · Continue / Review / Stop</p>
+            </div>
+          </div>
+          <div className="dashboard-chart-stage" style={{ height: 286 }}>
+            <TickTrailDonut
+              size={224}
+              centerLabel="SUPPLIERS"
+              data={[
+                { label: 'Continue', value: Number(data.summary?.continue_count || 0), color: '#6F8D68' },
+                { label: 'Review', value: Number(data.summary?.review_count || 0), color: '#C88F5B' },
+                { label: 'Stop', value: Number(data.summary?.stop_count || 0), color: '#B85E50' },
+              ]}
+            />
+          </div>
+        </div>
+        <div className="card data-viz-card">
+          <div className="card-header">
+            <div>
+              <h3 className="card-title">Supplier Score Distribution</h3>
+              <p className="card-sub">Score bands calculated from listed suppliers</p>
+            </div>
+          </div>
+          <div className="dashboard-chart-stage" style={{ height: 286 }}>
+            <ResponsiveContainer width="100%" height="100%">
+              <BarChart
+                data={[
+                  { band: '0–49', count: (data.rows || []).filter((r: any) => Number(r.supplier_score) < 50).length },
+                  { band: '50–69', count: (data.rows || []).filter((r: any) => Number(r.supplier_score) >= 50 && Number(r.supplier_score) < 70).length },
+                  { band: '70–100', count: (data.rows || []).filter((r: any) => Number(r.supplier_score) >= 70).length },
+                ]}
+                barGap={0}
+                barCategoryGap="14%"
+              >
+                <CartesianGrid vertical={false} strokeDasharray="3 6" />
+                <XAxis dataKey="band" />
+                <YAxis allowDecimals={false} />
+                <Tooltip />
+                <Bar dataKey="count" name="Suppliers" radius={[7, 7, 0, 0]} isAnimationActive animationBegin={0} animationDuration={650} animationEasing="ease-out">
+                  {['#75452F', '#A65F3B', '#8D6244'].map((color, index) => (
+                    <Cell key={index} fill={color} />
+                  ))}
+                </Bar>
+              </BarChart>
+            </ResponsiveContainer>
+          </div>
+        </div>
+      </div>
 
       <div className="kpi-grid">
         <div className="kpi-card">
