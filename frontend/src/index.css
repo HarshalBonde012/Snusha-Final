@@ -4107,3 +4107,110 @@ html[data-theme="dark"] .content [style*="border-bottom: 1px solid #f"],
 html[data-theme="dark"] .content [style*="border-top: 1px solid #f"]{
   border-color:rgba(210,166,91,.16)!important;
 }
+
+
+/* Final refinement: deeper obsidian black + clearer royal-gold contrast */
+html[data-theme="dark"]{
+  --bg:#050505;
+  --surface:#0b0b09;
+  --surface-alt:#10100d;
+  --sidebar:#070706;
+  --text:#f3ead8;
+  --muted:#a99c86;
+  --border:rgba(205,158,65,.2);
+  --accent:#d6a747;
+  --accent-soft:#211a0d;
+  --chart-line-primary:#f0c66a;
+  --chart-line-secondary:#c9873e;
+  --chart-foreground-muted:#b8aa91;
+  --chart-grid:rgba(214,167,71,.16);
+  --chart-1:#f0c66a;
+  --chart-3:#c9873e;
+}
+html[data-theme="dark"],html[data-theme="dark"] body,html[data-theme="dark"] #root,
+html[data-theme="dark"] .app-shell,html[data-theme="dark"] .main-area,
+html[data-theme="dark"] .content{
+  background:#050505!important;
+}
+html[data-theme="dark"] .sidebar,
+html[data-theme="dark"] .mobile-nav-shell,
+html[data-theme="dark"] .mobile-nav-bar{
+  background:linear-gradient(180deg,#070706 0%,#0a0907 100%)!important;
+  border-color:rgba(214,167,71,.16)!important;
+}
+html[data-theme="dark"] .topbar{
+  background:rgba(7,7,6,.97)!important;
+  border-bottom-color:rgba(214,167,71,.16)!important;
+}
+html[data-theme="dark"] .card,
+html[data-theme="dark"] .kpi-card,
+html[data-theme="dark"] .product-card,
+html[data-theme="dark"] .step-card,
+html[data-theme="dark"] .data-viz-card,
+html[data-theme="dark"] .overview-forecast-card,
+html[data-theme="dark"] .table-wrap{
+  background:linear-gradient(145deg,#10100e 0%,#090908 100%)!important;
+  border-color:rgba(214,167,71,.2)!important;
+  box-shadow:0 8px 26px rgba(0,0,0,.38),inset 0 1px rgba(255,255,255,.018)!important;
+}
+html[data-theme="dark"] .tabs,
+html[data-theme="dark"] .filter-bar,
+html[data-theme="dark"] .forecast-filter-tabs,
+html[data-theme="dark"] .chat-messages{
+  background:#0b0b09!important;
+  border-color:rgba(214,167,71,.18)!important;
+}
+html[data-theme="dark"] .input,
+html[data-theme="dark"] .select,
+html[data-theme="dark"] input,
+html[data-theme="dark"] select,
+html[data-theme="dark"] textarea,
+html[data-theme="dark"] .premium-select-trigger{
+  background:#10100e!important;
+  border-color:rgba(214,167,71,.24)!important;
+  color:#eee3cf!important;
+}
+html[data-theme="dark"] .premium-select-menu,
+html[data-theme="dark"] .upload-menu{
+  background:#0d0d0b!important;
+  border-color:rgba(214,167,71,.28)!important;
+}
+html[data-theme="dark"] th{background:#17140e!important}
+html[data-theme="dark"] tbody tr,
+html[data-theme="dark"] tbody tr:nth-child(even){background:#090908!important}
+html[data-theme="dark"] tbody tr:hover{background:#19150d!important}
+html[data-theme="dark"] .overview-forecast-meta,
+html[data-theme="dark"] .overview-forecast-metric,
+html[data-theme="dark"] .overview-forecast-meta>div+div{
+  background:#10100d!important;border-color:rgba(214,167,71,.17)!important;
+}
+html[data-theme="dark"] .msg-bot{background:#10100d!important}
+html[data-theme="dark"] .empty-state{background:#0d0d0b!important}
+html[data-theme="dark"] .nav-item:hover,
+html[data-theme="dark"] .nav-item.active,
+html[data-theme="dark"] .mobile-nav-item.active{
+  background:rgba(214,167,71,.09)!important;
+  border-color:rgba(214,167,71,.25)!important;
+}
+html[data-theme="dark"] .kpi-card:after{
+  background:radial-gradient(circle,rgba(214,167,71,.12),rgba(214,167,71,.018) 68%,transparent 70%)!important;
+}
+html[data-theme="dark"] .recharts-cartesian-grid line,
+html[data-theme="dark"] .recharts-cartesian-grid path{stroke:rgba(214,167,71,.16)!important}
+html[data-theme="dark"] .recharts-text,
+html[data-theme="dark"] .recharts-cartesian-axis-tick-value,
+html[data-theme="dark"] .recharts-legend-item-text{fill:#c4b79f!important;color:#c4b79f!important}
+html[data-theme="dark"] .recharts-tooltip-wrapper .recharts-default-tooltip{
+  background:#11100c!important;border-color:rgba(231,184,87,.4)!important;
+}
+
+html[data-theme="dark"] .tick-trail-donut svg>circle{
+  stroke:#292216!important;
+}
+html[data-theme="dark"] .tick-trail-donut [aria-live="polite"] span{
+  color:#bcae94!important;
+}
+html[data-theme="dark"] .tick-trail-legend{color:#c4b79f!important}
+html[data-theme="dark"] .tick-trail-legend i{
+  box-shadow:0 0 0 2px rgba(240,198,106,.14)!important;
+}
