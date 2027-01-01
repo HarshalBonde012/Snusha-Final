@@ -1,5 +1,5 @@
 import React, { createContext, useCallback, useContext, useMemo, useState } from "react";
-import { curveMonotoneX, line as d3Line } from "d3-shape";
+import { area as d3Area, curveMonotoneX, line as d3Line } from "d3-shape";
 
 export type ChartPoint = Record<string, any>;
 export type ChartMargin = { top: number; right: number; bottom: number; left: number };
@@ -34,4 +34,8 @@ export function LineChart({ data, children, margin = { top: 28, right: 24, botto
 
 export function buildParticlePath(data: ChartPoint[], dataKey: string, x: (i:number)=>number, y: (v:number,k:string)=>number) {
   return d3Line<ChartPoint>().defined(d => Number.isFinite(Number(d[dataKey]))).x((d,i)=>x(i)).y(d=>y(Number(d[dataKey]),dataKey)).curve(curveMonotoneX)(data) || "";
+}
+
+export function buildParticleAreaPath(data: ChartPoint[], dataKey: string, x: (i:number)=>number, y: (v:number,k:string)=>number, baseline: number) {
+  return d3Area<ChartPoint>().defined(d => Number.isFinite(Number(d[dataKey]))).x((d,i)=>x(i)).y0(baseline).y1(d=>y(Number(d[dataKey]),dataKey)).curve(curveMonotoneX)(data) || "";
 }
