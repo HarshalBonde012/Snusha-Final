@@ -2169,3 +2169,11 @@ tbody tr:hover{background:#FAF5EE!important}
 - Kept the smooth ease-out bar growth animation so bars extend from left to right.
 - Restored the horizontal copper gradient.
 - No data or calculation changes.
+
+
+81. Increased particle density and smoothed chart assembly motion
+- Increased particle counts with responsive caps for desktop and mobile.
+- Extended assembly duration and reduced random stagger spread for a more cohesive reveal.
+- Switched particle travel to a smooth cubic ease-in-out curve and softened path oscillation.
+- Kept the existing chart data, line paths, colors and layout unchanged.
+- Frontend-only chart animation update.
