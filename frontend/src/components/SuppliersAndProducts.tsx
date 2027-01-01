@@ -5,6 +5,7 @@ import PremiumSelect from './PremiumSelect';
 import { Image as ImageIcon, MapPin, Building2, Edit3, Check, X } from 'lucide-react';
 import { apiGet, apiPatch, fmtINR, fmtNum } from '../api';
 import { Bar, BarChart, CartesianGrid, Cell, Legend, Pie, PieChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
+import NoGapBarChart from './charts/NoGapBarChart';
 
 export function SuppliersTab() {
   const [data, setData] = useState<any>({ rows: [], summary: {} });
@@ -63,26 +64,12 @@ export function SuppliersTab() {
             </div>
           </div>
           <div className="dashboard-chart-stage" style={{ height: 286 }}>
-            <ResponsiveContainer width="100%" height="100%">
-              <BarChart
-                data={[
-                  { band: '0–49', count: (data.rows || []).filter((r: any) => Number(r.supplier_score) < 50).length },
-                  { band: '50–69', count: (data.rows || []).filter((r: any) => Number(r.supplier_score) >= 50 && Number(r.supplier_score) < 70).length },
-                  { band: '70–100', count: (data.rows || []).filter((r: any) => Number(r.supplier_score) >= 70).length },
-                ]}
-                barGap={0}
-                barCategoryGap="14%"
-              >
-                <CartesianGrid vertical={false} strokeDasharray="3 6" />
-                <XAxis dataKey="band" />
-                <YAxis allowDecimals={false} />
-                <Tooltip />
-                <Bar dataKey="count" name="Suppliers" radius={[7, 7, 0, 0]} isAnimationActive animationBegin={0} animationDuration={650} animationEasing="ease-out">
-                  {['#75452F', '#A65F3B', '#8D6244'].map((color, index) => (
-                    <Cell key={index} fill={color} />
-                  ))}
-                </Bar>
-              </BarChart>
+            <NoGapBarChart data={[
+              { band: '0–49', count: (data.rows || []).filter((r: any) => Number(r.supplier_score) < 50).length },
+              { band: '50–69', count: (data.rows || []).filter((r: any) => Number(r.supplier_score) >= 50 && Number(r.supplier_score) < 70).length },
+              { band: '70–100', count: (data.rows || []).filter((r: any) => Number(r.supplier_score) >= 70).length },
+            ]} xDataKey="band" dataKey="count" gradientId="supplierScoreNoGap" margin={{top:8,right:8,bottom:40,left:8}} />
+          </div>
             </ResponsiveContainer>
           </div>
         </div>
@@ -256,7 +243,7 @@ export function ProductsTab() {
         </div>
         <div className="card data-viz-card product-top-card">
           <div className="card-header"><div><h3 className="card-title">Top Products by Units Sold</h3><p className="card-sub">Best-selling products in the catalogue</p></div><span className="analytics-chip">TOP 10</span></div>
-          <div className="product-top-chart"><ResponsiveContainer key={JSON.stringify(topProducts)}><BarChart key={JSON.stringify(topProducts)} data={topProducts} layout="vertical" margin={{left:4,right:22,top:8,bottom:8}} barCategoryGap="19%" barGap={0}><CartesianGrid horizontal={false} stroke="#E9E1D7" strokeDasharray="3 5"/><XAxis type="number" tick={{fontSize:10,fill:"#897B6F"}} axisLine={false} tickLine={false} tickMargin={9} allowDecimals={false}/><YAxis type="category" dataKey="product" width={176} interval={0} tick={<ProductNameTick/>} axisLine={false} tickLine={false} tickMargin={10}/><Tooltip formatter={(value:any)=>[`${Number(value||0).toLocaleString("en-IN")} units`,"Units sold"]} contentStyle={{borderRadius:12,border:"1px solid #E5D8CA",boxShadow:"0 10px 26px rgba(33,28,25,.12)",fontSize:11}} cursor={{fill:"rgba(169,117,76,.055)"}}/><Bar key={JSON.stringify(topProducts)} dataKey="total_sold_qty" name="Units sold" radius={[0,8,8,0]} maxBarSize={23} background={{fill:"#f1f2f7",radius:8}} isAnimationActive={true} animationBegin={0} animationDuration={980} animationEasing="ease-out">{topProducts.map((p:any,i:number)=><Cell key={p.product} fill={categoryColors[i % categoryColors.length]}/>)}</Bar></BarChart></ResponsiveContainer></div>
+          <div className="product-top-chart"><NoGapBarChart data={topProducts} xDataKey="product" dataKey="total_sold_qty" gradientId="topProductsNoGap" orientation="horizontal" margin={{left:176,right:22,top:8,bottom:8}} /></div>
         </div>
       </div>
 
