@@ -2162,3 +2162,10 @@ tbody tr:hover{background:#FAF5EE!important}
 - Added a stagger-ready Recharts grow animation configuration with a smooth ease-out duration.
 - Reoriented the copper gradient vertically and moved value labels above the columns.
 - Frontend chart presentation only; data and calculations unchanged.
+
+
+80. Restored horizontal Overview liquidation bars
+- Restored the original horizontal age-tier chart layout, category labels and right-side value labels.
+- Kept the smooth ease-out bar growth animation so bars extend from left to right.
+- Restored the horizontal copper gradient.
+- No data or calculation changes.
