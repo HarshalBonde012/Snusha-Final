@@ -2246,3 +2246,13 @@ tbody tr:hover{background:#FAF5EE!important}
 - Set a practical maximum width on desktop and full width on mobile.
 - Kept the existing warm theme styling and 48px control height.
 - Frontend-only change.
+
+
+92. Added Partial Paid payment tracking
+- Added Partial Paid as a supported payment status in the existing payment-status endpoint.
+- Added a Partial Paid count to the payment summary.
+- Added Partial Paid to each inward payment status dropdown.
+- Added a dedicated Marked Partial Paid KPI.
+- Paid and Unpaid KPI counts now reflect status changes immediately and refresh from the backend summary.
+- Existing status updates continue to use the current endpoint and payment-status storage; no database schema change.
+- Frontend and small backend validation/summary changes.
