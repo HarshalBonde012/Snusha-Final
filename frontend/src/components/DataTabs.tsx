@@ -394,17 +394,17 @@ export function InwardPaymentsTab() {
                       </span>
                     </td>
                     <td>
-                      <PremiumSelect
-                        className="select"
-                        style={{ padding: '4px 8px', fontSize: 12 }}
-                        value={r.payment_status}
+                      <select
+                        className="select inward-payment-status-select"
+                        aria-label={`Payment status for ${r.inward_no}`}
+                        value={r.payment_status || 'Unknown'}
                         onChange={(e) => markStatus(r.inward_no, r.supplier, e.target.value)}
                       >
                         <option value="Unknown">Unknown</option>
+                        <option value="Paid">Paid</option>
                         <option value="Unpaid">Unpaid</option>
                         <option value="Partial Paid">Partial Paid</option>
-                        <option value="Paid">Paid</option>
-                      </PremiumSelect>
+                      </select>
                     </td>
                   </tr>
                 ))}
