@@ -254,7 +254,7 @@ export function ProductsTab() {
                       <strong>{fmtNum(quantity)} <small>units</small></strong>
                     </div>
                     <div className="product-ranking-track">
-                      <span style={{ width: `${Math.max(quantity > 0 ? 2 : 0, quantity / maximum * 100)}%` }} />
+                      <span style={{ width: `${Math.max(quantity > 0 ? 2 : 0, quantity / maximum * 100)}%`, animationDelay: `${index * 75}ms` }} />
                     </div>
                   </div>
                 </div>
