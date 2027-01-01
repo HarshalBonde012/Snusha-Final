@@ -24,6 +24,8 @@ import { Sparkles, TrendingUp, AlertTriangle, ArrowLeftRight, PackageCheck, Indi
 import { fmtINR, fmtNum } from '../api';
 
 const COLORS = ['#75452F', '#A65F3B', '#C77B4A', '#D99A62', '#E8B982', '#B87955'];
+const REVENUE_PARTICLE_COLORS = ['#75452F', '#A65F3B', '#C77B4A', '#D99A62'];
+const PROFIT_PARTICLE_COLORS = ['#8A7768', '#B9A18A', '#D7C4B0', '#E9DCCB'];
 
 export function OverviewTab({ data, onNavigate }: { data: any; onNavigate: (tab: string) => void }) {
   if (!data) return <div className="empty-state">Loading dashboard analytics...</div>;
@@ -84,8 +86,8 @@ export function OverviewTab({ data, onNavigate }: { data: any; onNavigate: (tab:
           </div>
           <div className="overview-chart-area">
             <ParticleLineChart data={data.monthly_trend || []} margin={{ top: 28, right: 24, bottom: 36, left: 24 }} height={300} className="overview-particle-line-chart">
-              <ParticleLine dataKey="gross_profit" colors={["#8A7768", "#B9A18A", "#D7C4B0", "#E9DCCB"]} density={2.2} effect="assemble" spread={92} stroke="#A98C73" strokeWidth={2} />
-              <ParticleLine dataKey="revenue" colors={["#75452F", "#A65F3B", "#C77B4A", "#D99A62"]} density={2.8} effect="assemble" spread={110} stroke="#A65F3B" strokeWidth={2.8} />
+              <ParticleLine dataKey="gross_profit" colors={PROFIT_PARTICLE_COLORS} density={2.2} effect="assemble" spread={92} stroke="#A98C73" strokeWidth={2} />
+              <ParticleLine dataKey="revenue" colors={REVENUE_PARTICLE_COLORS} density={2.8} effect="assemble" spread={110} stroke="#A65F3B" strokeWidth={2.8} />
               <ParticleXAxis />
               <ParticleChartTooltip names={{ revenue: "Revenue", gross_profit: "Gross Profit" }} formatValue={(value) => fmtINR(value)} />
             </ParticleLineChart>
