@@ -101,7 +101,7 @@ export function ForecastTab() {
                 <XAxis dataKey="period" fontSize={10.5} />
                 <YAxis fontSize={11} tickFormatter={(v) => `₹${(v / 1000).toFixed(0)}k`} />
                 <Tooltip formatter={(v: any) => fmtINR(v)} />
-                {(data?.series || []).length > 0 ? <Area type="monotone" dataKey="forecast_revenue" name="Forecast Revenue" stroke="#A9754C" fill="#EAD8C4" strokeWidth={2.5} isAnimationActive={true} animationBegin={80} animationDuration={1800} animationEasing="ease-in-out" /> : null}
+                {(data?.series || []).length > 0 ? <Area type="monotone" dataKey="forecast_revenue" name="Forecast Revenue" stroke="#A9754C" fill="#EAD8C4" strokeWidth={2.5} isAnimationActive={true} animationBegin={80} animationDuration={1050} animationEasing="ease-out" /> : null}
               </AreaChart>
             </ResponsiveContainer>
           </div>
@@ -116,12 +116,12 @@ export function ForecastTab() {
           </div>
           <div style={{ width: '100%', height: 280 }}>
             <ResponsiveContainer width="100%" height="100%">
-              <BarChart key={`${horizon}-${groupBy}-${storeFilter}-${(data?.breakdown || []).length}`} data={(data?.breakdown || []).slice(0, 8)} layout="vertical">
+              <BarChart key={`${horizon}-${groupBy}-${storeFilter}-${(data?.breakdown || []).length}`} data={(data?.breakdown || []).slice(0, 8)} layout="vertical" barGap={0} barCategoryGap="14%">
                 <CartesianGrid strokeDasharray="3 3" stroke="#eae8e3" />
                 <XAxis type="number" fontSize={10.5} tickFormatter={(v) => `₹${(v / 1000).toFixed(0)}k`} />
                 <YAxis type="category" dataKey={groupBy} width={110} fontSize={10.5} />
                 <Tooltip formatter={(v: any) => fmtINR(v)} />
-                <Bar key={JSON.stringify(data?.breakdown || [])} dataKey="forecast_revenue" name="Revenue" radius={[0, 10, 10, 0]} barSize={25} background={{ fill: "#F4EEE6", radius: 10 }} isAnimationActive={true} animationBegin={80} animationDuration={1800} animationEasing="ease-in-out">{(data?.breakdown||[]).map((_:any,i:number)=><Cell key={i} fill={["#75452F","#A65F3B","#C77B4A","#D99A62","#E8B982","#B87955","#F0D6B8","#8D6244","#C18B68","#6F4C37"][i%10]}/>)}</Bar>
+                <Bar key={JSON.stringify(data?.breakdown || [])} dataKey="forecast_revenue" name="Revenue" radius={[0, 10, 10, 0]} barSize={25} background={{ fill: "#F4EEE6", radius: 10 }} isAnimationActive={true} animationBegin={80} animationDuration={1050} animationEasing="ease-out">{(data?.breakdown||[]).map((_:any,i:number)=><Cell key={i} fill={["#75452F","#A65F3B","#C77B4A","#D99A62","#E8B982","#B87955","#F0D6B8","#8D6244","#C18B68","#6F4C37"][i%10]}/>)}</Bar>
               </BarChart>
             </ResponsiveContainer>
           </div>
