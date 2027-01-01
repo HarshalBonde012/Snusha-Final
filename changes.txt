@@ -2225,3 +2225,10 @@ tbody tr:hover{background:#FAF5EE!important}
 - Unified KPI icon colour, icon background/border and supporting arrow colour.
 - Preserved semantic supplier breakdown text and the aged-stock alert value state.
 - Frontend-only theme consistency update.
+
+
+89. Corrected desktop fixed-sidebar content offset
+- Matched the fixed sidebar width to the actual 218px navigation rail.
+- Removed the conflicting 270px offset and flex sizing that caused main content to sit beneath the sidebar.
+- Set the desktop main column to the remaining viewport width and retained responsive tablet/mobile rules.
+- Frontend-only layout correction.
