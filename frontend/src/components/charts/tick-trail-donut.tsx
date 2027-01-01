@@ -42,7 +42,7 @@ export default function TickTrailDonut({ data, size=220, centerLabel="TOTAL", va
         const angle=(i/ticks)*Math.PI*2-Math.PI/2;
         const isHot=hoveredTick===i;
         const isNear=hoveredTick!==null&&Math.min((i-hoveredTick+ticks)%ticks,(hoveredTick-i+ticks)%ticks)<=5;
-        const fade=hoveredSlice!==null&&slice!==hoveredSlice?.3:1;
+        const fade=hoveredSlice!==null&&slice!==hoveredSlice ? .3 : 1;
         const start=inner-(isHot?3:isNear?1:0);
         const end=outer+(isHot?12:isNear?5:0);
         return <line key={i} x1={cx+Math.cos(angle)*start} y1={cy+Math.sin(angle)*start} x2={cx+Math.cos(angle)*end} y2={cy+Math.sin(angle)*end} stroke={data[slice].color} strokeWidth={isHot?3.4:2.65} strokeLinecap="round" opacity={fade} style={{transition:"x1 260ms cubic-bezier(.2,.8,.2,1),y1 260ms cubic-bezier(.2,.8,.2,1),x2 260ms cubic-bezier(.2,.8,.2,1),y2 260ms cubic-bezier(.2,.8,.2,1),opacity 240ms ease,stroke-width 240ms ease",animation:"tickTrailEnter 650ms cubic-bezier(.2,.8,.2,1) both",animationDelay:`${i*3}ms`}}/>;
