@@ -2197,3 +2197,10 @@ tbody tr:hover{background:#FAF5EE!important}
 - Restored Recharts' native horizontal-bar width animation, which grows from the left baseline toward the right.
 - Kept the chart horizontal and retained its data, category colours, order and dimensions.
 - Frontend-only CSS fix.
+
+
+85. Added explicit visible horizontal rise animation to Top Products
+- Replaced the unreliable native animation trigger with a dedicated SVG bar-path scaleX animation.
+- Each horizontal bar now grows from its left edge to the right, with a gentle stagger between rows.
+- Animation uses a smooth cubic easing curve and respects reduced-motion preferences.
+- No data, ranking, colours or chart orientation changes.
