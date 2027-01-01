@@ -10,8 +10,8 @@
 }
 *{box-sizing:border-box}
 html,body,#root{min-height:100%;margin:0}
-html{min-width:320px;background:var(--bg)}
-body{min-width:320px;font-family:'DM Sans',Inter,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:var(--bg);color:var(--text);-webkit-font-smoothing:antialiased}
+html{width:100%;min-width:0;background:var(--bg)}
+body{width:100%;min-width:0;overflow-x:hidden;font-family:'DM Sans',Inter,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:var(--bg);color:var(--text);-webkit-font-smoothing:antialiased}
 button,input,select,textarea{font:inherit}
 button,a{-webkit-tap-highlight-color:transparent}
 button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
@@ -2523,4 +2523,25 @@ html,body{overflow-x:hidden}
  .app-shell>.main-area .overview-kpi-grid{grid-template-columns:minmax(0,1fr)!important}
  .app-shell>.main-area .overview-chart-split,
  .app-shell>.main-area .grid-2{grid-template-columns:minmax(0,1fr)!important}
+}
+
+
+/* Small viewport support: never impose a 320px minimum on narrow browser windows */
+@media(max-width:760px){
+  html,body,#root,.app-shell,.app-shell>.main-area{width:100%!important;min-width:0!important;max-width:100%!important}
+  .app-shell{display:block!important}
+  .app-shell>.sidebar{display:none!important}
+  .mobile-nav-shell{display:block!important;width:100%!important;max-width:100%!important}
+  .app-shell>.main-area>.topbar{display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:10px!important;width:100%!important;min-width:0!important;padding:12px!important}
+  .app-shell>.main-area>.topbar-title{width:100%!important;min-width:0!important;flex:0 0 auto!important}
+  .app-shell>.main-area>.topbar-actions{display:flex!important;width:100%!important;min-width:0!important;max-width:100%!important;justify-content:flex-start!important;align-items:center!important;flex-wrap:wrap!important}
+  .app-shell>.main-area>.topbar-actions>*{max-width:100%!important;flex:0 1 auto!important}
+  .app-shell>.main-area>.content{width:100%!important;min-width:0!important;max-width:100%!important;padding:14px 10px 32px!important}
+  .app-shell>.main-area .kpi-grid,
+  .app-shell>.main-area .overview-kpi-grid,
+  .app-shell>.main-area .grid-2,
+  .app-shell>.main-area .overview-chart-split{display:grid!important;grid-template-columns:minmax(0,1fr)!important;width:100%!important;min-width:0!important}
+  .app-shell>.main-area .card,
+  .app-shell>.main-area .kpi-card{width:100%!important;min-width:0!important;max-width:100%!important}
+  .app-shell>.main-area .topbar-export-group{display:flex;flex-wrap:wrap;min-width:0;max-width:100%}
 }
