@@ -3157,3 +3157,14 @@ label.transfer-filter-toggle:focus-within{outline:3px solid rgba(200,143,91,.24)
   filter:none!important;
   border-color:inherit!important;
 }
+
+
+/* Final override: the Forecast main filter card must not react to pointer hover */
+.content .data-page .forecast-filter-card,
+.content .data-page .forecast-filter-card:hover{
+  transform:none!important;
+  transition:none!important;
+  border-color:rgba(55,43,33,.13)!important;
+  box-shadow:var(--snusha-soft-shadow)!important;
+  filter:none!important;
+}
