@@ -3168,3 +3168,15 @@ label.transfer-filter-toggle:focus-within{outline:3px solid rgba(200,143,91,.24)
   box-shadow:var(--snusha-soft-shadow)!important;
   filter:none!important;
 }
+
+
+/* Correct scope: ForecastAndActions renders the filter card directly, not inside .data-page */
+.content .forecast-filter-card,
+.content .forecast-filter-card:hover,
+.forecast-filter-card:hover{
+  transform:none!important;
+  transition:none!important;
+  border-color:#E8DED3!important;
+  box-shadow:0 4px 16px rgba(84,45,56,.045)!important;
+  filter:none!important;
+}
