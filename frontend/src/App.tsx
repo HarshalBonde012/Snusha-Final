@@ -92,7 +92,11 @@ export default function App() {
     <div className="app-shell">
       <aside className="sidebar">
         <div className="brand">
-          <img src="/snusha-logo.svg" alt="SNUSHA Retail Intelligence" />
+          <div className="brand-badge">S</div>
+          <div>
+            <h1>SNUSHA</h1>
+            <span>Retail Intelligence</span>
+          </div>
         </div>
 
         <div className="sidebar-nav">
@@ -125,7 +129,8 @@ export default function App() {
       <div className="mobile-nav-shell">
         <div className="mobile-nav-bar">
           <div className="mobile-nav-brand">
-            <img src="/snusha-logo.svg" alt="SNUSHA Retail Intelligence" />
+            <div className="brand-badge">S</div>
+            <div><strong>SNUSHA</strong><span>RETAIL INTELLIGENCE</span></div>
           </div>
           <div className="mobile-nav-current">{current.label}</div>
           <button className="mobile-menu-toggle" onClick={() => setMobileMenuOpen((open) => !open)} aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'} aria-expanded={mobileMenuOpen}>
