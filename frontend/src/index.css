@@ -3219,3 +3219,11 @@ label.transfer-filter-toggle:focus-within{outline:3px solid rgba(200,143,91,.24)
   background:#EDE0D4!important;
   color:#542D38!important;
 }
+
+
+/* Forecast controls row: remove its own background fill */
+.forecast-filter-bar,
+.forecast-filter-bar:hover{
+  background:transparent!important;
+  box-shadow:none!important;
+}
