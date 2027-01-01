@@ -15,6 +15,7 @@ type NoGapBarChartProps = {
   margin?: { top?: number; right?: number; bottom?: number; left?: number };
   valueFormatter?: (value: number) => string;
   orientation?: "vertical" | "horizontal";
+  aspectRatio?: string;
 };
 
 export default function NoGapBarChart({
@@ -22,16 +23,32 @@ export default function NoGapBarChart({
   xDataKey,
   dataKey,
   gradientId,
-  margin = { top: 8, right: 8, bottom: 40, left: 8 },
+  margin,
   orientation = "vertical",
+  aspectRatio,
 }: NoGapBarChartProps) {
   const chartData = data.filter((row) => Number.isFinite(Number(row[dataKey])));
   if (!chartData.length) {
     return <div className="empty-state">There is no data available for this chart.</div>;
   }
 
+  // Keep charts compact inside dashboard cards. Horizontal charts retain extra
+  // height for category labels; vertical charts use a wider, shorter canvas.
+  const resolvedAspectRatio = aspectRatio ?? (orientation === "horizontal" ? "2.1 / 1" : "3 / 1");
+  const resolvedMargin = margin ?? (orientation === "horizontal"
+    ? { top: 8, right: 16, bottom: 8, left: 132 }
+    : { top: 8, right: 12, bottom: 34, left: 12 });
+
   return (
-    <BarChart data={chartData} xDataKey={xDataKey} margin={margin} barGap={0} orientation={orientation}>
+    <BarChart
+      data={chartData}
+      xDataKey={xDataKey}
+      margin={resolvedMargin}
+      barGap={0}
+      orientation={orientation}
+      aspectRatio={resolvedAspectRatio}
+      className="snusha-no-gap-chart"
+    >
       <LinearGradient from="var(--chart-3)" id={gradientId} to="transparent" />
       <Grid horizontal={orientation === "vertical"} vertical={orientation === "horizontal"} />
       <Bar dataKey={dataKey} fill={`url(#${gradientId})`} lineCap="butt" stroke="var(--chart-3)" />
