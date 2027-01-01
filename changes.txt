@@ -2177,3 +2177,9 @@ tbody tr:hover{background:#FAF5EE!important}
 - Switched particle travel to a smooth cubic ease-in-out curve and softened path oscillation.
 - Kept the existing chart data, line paths, colors and layout unchanged.
 - Frontend-only chart animation update.
+
+
+82. Standardized donut chart styling across all dashboard pages
+- Unified donut inner and outer radii, ring thickness, segment spacing and rounded segment corners across Sales, Payments, Stock Age, Supplier Recommendation and Product Mix charts.
+- Preserved each chart's data and category-specific colors while applying the same geometry and visual treatment.
+- Frontend chart presentation only.
