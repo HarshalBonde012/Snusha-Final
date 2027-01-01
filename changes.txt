@@ -2286,3 +2286,8 @@ tbody tr:hover{background:#FAF5EE!important}
 - Increased the chart presentation height and breathing room across Payment, Stock, Supplier and Inward analytics so charts no longer look compressed or flat.
 - Standardized donut ring proportions and improved card hierarchy, spacing, chart readability and responsive sizing.
 - Frontend-only visual changes; no data, API, backend or database changes.
+
+97. Corrected inter-store transfer checkbox theme application
+- Replaced the native checkbox presentation with a custom cream-and-copper checkbox control in the Inward tab.
+- Removed dependence on a page wrapper selector so the component styles apply at the actual rendered location.
+- Preserved the existing checked state and filter behavior; frontend-only.
