@@ -211,7 +211,7 @@ export function SalesTab() {
               <Tooltip formatter={(v:any)=>fmtNum(v)+" units"} contentStyle={{border:"1px solid #E5D8CA",borderRadius:13,boxShadow:"0 10px 26px rgba(33,28,25,.10)",fontSize:11}}/>
               <Legend verticalAlign="bottom" height={30} iconType="circle" iconSize={7} wrapperStyle={{fontSize:10,color:"#897B6F"}}/>
             </PieChart></ResponsiveContainer>
-            <div className="sales-donut-center"><strong>{fmtNum(salesChartData.reduce((n:any,row:any)=>n+Number(row.units||0),0))}</strong><span>TOTAL UNITS</span></div>
+            <div className="sales-donut-center"><strong><AnimatedNumber value={salesChartData.reduce((n:any,row:any)=>n+Number(row.units||0),0)} format={fmtNum}/></strong><span>TOTAL UNITS</span></div>
           </div>
           <div className="sales-chart-foot"><span><i className="sales-foot-dot copper-dot"/> Quantity distribution</span><strong>{salesChartData.length} categories</strong></div>
         </div>
