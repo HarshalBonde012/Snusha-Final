@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import AnimatedNumber from './AnimatedNumber';
+import NoGapBarChart from './charts/NoGapBarChart';
 import PremiumSelect from './PremiumSelect';
 import {
   Area,
@@ -95,15 +96,7 @@ export function ForecastTab() {
             </div>
           </div>
           <div style={{ width: '100%', height: 280 }}>
-            <ResponsiveContainer width="100%" height="100%">
-              <AreaChart key={`${horizon}-${groupBy}-${storeFilter}-${(data?.series || []).length}`} data={data?.series || []}>
-                <CartesianGrid strokeDasharray="3 3" stroke="#eae8e3" />
-                <XAxis dataKey="period" fontSize={10.5} />
-                <YAxis fontSize={11} tickFormatter={(v) => `₹${(v / 1000).toFixed(0)}k`} />
-                <Tooltip formatter={(v: any) => fmtINR(v)} />
-                {(data?.series || []).length > 0 ? <Area type="monotone" dataKey="forecast_revenue" name="Forecast Revenue" stroke="#A9754C" fill="#EAD8C4" strokeWidth={2.5} isAnimationActive={true} animationBegin={80} animationDuration={1050} animationEasing="ease-out" /> : null}
-              </AreaChart>
-            </ResponsiveContainer>
+            <NoGapBarChart data={(data?.breakdown || []).slice(0, 8)} xDataKey={groupBy} dataKey="forecast_revenue" gradientId="forecastRevenueNoGap" orientation="horizontal" margin={{top:8,right:22,bottom:8,left:110}} />
           </div>
         </div>
 
