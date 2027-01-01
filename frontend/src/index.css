@@ -2658,3 +2658,22 @@ body{overflow-x:hidden!important}
     margin-left: 0 !important;
   }
 }
+
+
+/* Overview KPI cards use one consistent warm copper-gold accent system. */
+.overview-kpi.revenue-kpi,
+.overview-kpi.margin-kpi,
+.overview-kpi.stock-kpi,
+.overview-kpi.forecast-kpi,
+.overview-kpi.aged-kpi,
+.overview-kpi.suppliers-kpi {
+  --kpi-accent: #A9754C !important;
+  --kpi-glow: rgba(200,143,91,.14) !important;
+}
+.overview-kpi .overview-kpi-icon {
+  color: #A9754C !important;
+  border-color: rgba(200,143,91,.24) !important;
+  background: #F7EFE5 !important;
+}
+.overview-kpi .kpi-value { color: #211C19 !important; }
+.overview-kpi .overview-kpi-foot svg { color: #A9754C !important; }
