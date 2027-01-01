@@ -1,4 +1,8 @@
 import React from 'react';
+import { LineChart as ParticleLineChart } from './charts/line-chart';
+import { ParticleLine } from './charts/particle-line';
+import { XAxis as ParticleXAxis } from './charts/x-axis';
+import { ChartTooltip as ParticleChartTooltip } from './charts/tooltip';
 import AnimatedNumber from './AnimatedNumber';
 import {
   Area,
@@ -79,33 +83,12 @@ export function OverviewTab({ data, onNavigate }: { data: any; onNavigate: (tab:
             <div className="overview-chart-head-meta"><span className="overview-chart-status"><span /> LIVE DATA</span><span className="overview-chart-head-icon"><TrendingUp size={17} /></span></div>
           </div>
           <div className="overview-chart-area">
-            <ResponsiveContainer key={JSON.stringify(data.monthly_trend || [])}>
-              <ComposedChart key={JSON.stringify(data.monthly_trend || [])} data={data.monthly_trend || []} margin={{ top: 18, right: 14, left: 2, bottom: 2 }}>
-                <defs>
-                  <linearGradient id="snushaRevenueSoftGradient" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0%" stopColor="#A9754C" stopOpacity={0.38} />
-                    <stop offset="72%" stopColor="#D9AD83" stopOpacity={0.13} />
-                    <stop offset="100%" stopColor="#F4EEE6" stopOpacity={0.015} />
-                  </linearGradient>
-                  <linearGradient id="snushaProfitSoftGradient" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0%" stopColor="#c8c7c1" stopOpacity={0.23} />
-                    <stop offset="100%" stopColor="#eeede9" stopOpacity={0.015} />
-                  </linearGradient>
-                </defs>
-                <CartesianGrid vertical={false} strokeDasharray="3 7" stroke="#E9E1D7" />
-                <XAxis dataKey="month" fontSize={10.5} tickLine={false} axisLine={false} tick={{ fill: "#897B6F" }} tickMargin={10} />
-                <YAxis width={62} fontSize={10.5} tickLine={false} axisLine={false} tick={{ fill: "#897B6F" }} tickMargin={8} tickFormatter={(v) => v >= 10000000 ? `₹${(v / 10000000).toFixed(v % 10000000 === 0 ? 0 : 1)}Cr` : `₹${(v / 100000).toFixed(0)}L`} />
-                <Tooltip
-                  formatter={(v: any, name: any) => [fmtINR(v), name]}
-                  contentStyle={{ borderRadius: 14, border: "1px solid #E5D8CA", background: "rgba(255,255,255,.97)", boxShadow: "0 10px 28px rgba(33,28,25,.08)", fontSize: 12, padding: "10px 13px" }}
-                  labelStyle={{ color: "#897B6F", fontWeight: 600, marginBottom: 5 }}
-                  cursor={{ stroke: "#D9CEC1", strokeDasharray: "3 5" }}
-                />
-                <Area type="monotone" dataKey="revenue" name="Revenue" stroke="#A9754C" strokeWidth={3.2} strokeLinecap="round" fill="url(#snushaRevenueSoftGradient)" dot={false} activeDot={{ r: 6, stroke: "#A9754C", strokeWidth: 3, fill: "#fff" }} isAnimationActive={true} animationBegin={0} animationDuration={1400} animationEasing="ease-out" />
-                <Area type="monotone" dataKey="gross_profit" name="Gross Profit" stroke="#8D6244" strokeWidth={2.4} strokeLinecap="round" fill="url(#snushaProfitSoftGradient)" dot={false} activeDot={{ r: 5, stroke: "#8D6244", strokeWidth: 2.5, fill: "#fff" }} isAnimationActive={true} animationBegin={0} animationDuration={1400} animationEasing="ease-out" />
-                <Legend iconType="circle" iconSize={7} wrapperStyle={{ paddingTop: 12, fontSize: 11, color: "#897B6F" }} />
-              </ComposedChart>
-            </ResponsiveContainer>
+            <ParticleLineChart data={data.monthly_trend || []} margin={{ top: 28, right: 24, bottom: 36, left: 24 }} height={300} className="overview-particle-line-chart">
+              <ParticleLine dataKey="gross_profit" colors={["#8A7768", "#B9A18A", "#D7C4B0", "#E9DCCB"]} density={2.2} effect="assemble" spread={92} stroke="#A98C73" strokeWidth={2} />
+              <ParticleLine dataKey="revenue" colors={["#75452F", "#A65F3B", "#C77B4A", "#D99A62"]} density={2.8} effect="assemble" spread={110} stroke="#A65F3B" strokeWidth={2.8} />
+              <ParticleXAxis />
+              <ParticleChartTooltip names={{ revenue: "Revenue", gross_profit: "Gross Profit" }} formatValue={(value) => fmtINR(value)} />
+            </ParticleLineChart>
           </div>
         </div>
 
