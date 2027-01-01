@@ -28,7 +28,7 @@ export default function NoGapBarChart({
   }
 
   return (
-    <BarChart data={chartData} xDataKey={xDataKey} margin={margin} barGap={0} aspectRatio="auto">
+    <BarChart data={chartData} xDataKey={xDataKey} margin={margin} barGap={0}>
       <LinearGradient from="var(--chart-3)" id={gradientId} to="transparent" />
       <Grid horizontal />
       <Bar dataKey={dataKey} fill={`url(#${gradientId})`} lineCap="butt" stroke="var(--chart-3)" />
