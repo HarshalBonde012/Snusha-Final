@@ -87,8 +87,8 @@ export function OverviewTab({ data, onNavigate }: { data: any; onNavigate: (tab:
           </div>
           <div className="overview-chart-area">
             <ParticleLineChart data={data.monthly_trend || []} margin={{ top: 28, right: 24, bottom: 36, left: 24 }} height={300} className="overview-particle-line-chart">
-              <ParticleLine dataKey="gross_profit" colors={PROFIT_PARTICLE_COLORS} density={2.2} effect="assemble" spread={92} stroke="#A98C73" strokeWidth={2} />
-              <ParticleLine dataKey="revenue" colors={REVENUE_PARTICLE_COLORS} density={2.8} effect="assemble" spread={110} stroke="#A65F3B" strokeWidth={2.8} />
+              <ParticleLine dataKey="gross_profit" colors={PROFIT_PARTICLE_COLORS} density={2.2} effect="assemble" spread={92} stroke="#A98C73" strokeWidth={2} showTooltip={false} />
+              <ParticleLine dataKey="revenue" colors={REVENUE_PARTICLE_COLORS} density={2.8} effect="assemble" spread={110} stroke="#A65F3B" strokeWidth={2.8} showTooltip={false} />
               <ParticleXAxis />
               <ParticleChartTooltip names={{ revenue: "Revenue", gross_profit: "Gross Profit" }} formatValue={(value) => fmtINR(value)} />
             </ParticleLineChart>
