@@ -2155,3 +2155,10 @@ tbody tr:hover{background:#FAF5EE!important}
 - Added subtle staggered KPI entrance, refined card/button/navigation hover transitions and reduced-motion fallbacks.
 - Kept animations transform/opacity based to avoid adding heavy rendering work.
 - Frontend-only CSS.
+
+
+79. Updated Overview stock-value bars to rise vertically
+- Changed the liquidation age-tier chart from horizontal bars to vertical columns so the bars visibly rise from the baseline.
+- Added a stagger-ready Recharts grow animation configuration with a smooth ease-out duration.
+- Reoriented the copper gradient vertically and moved value labels above the columns.
+- Frontend chart presentation only; data and calculations unchanged.
