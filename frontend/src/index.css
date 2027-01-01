@@ -2622,3 +2622,39 @@ body{overflow-x:hidden!important}
 @media (prefers-reduced-motion: reduce) {
   .product-top-chart .recharts-bar-rectangle path { animation: none !important; }
 }
+
+
+/* Keep the desktop navigation pinned while the main page scrolls. */
+@media (min-width: 901px) {
+  .sidebar {
+    position: fixed !important;
+    inset: 0 auto 0 0 !important;
+    width: 270px !important;
+    min-width: 270px !important;
+    height: 100vh !important;
+    height: 100dvh !important;
+    max-height: 100vh !important;
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+    overscroll-behavior: contain;
+  }
+  .main-area {
+    width: calc(100% - 270px) !important;
+    min-width: 0 !important;
+    margin-left: 270px !important;
+  }
+}
+@media (max-width: 900px) {
+  .sidebar {
+    position: relative !important;
+    inset: auto !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    height: auto !important;
+    max-height: none !important;
+  }
+  .main-area {
+    width: 100% !important;
+    margin-left: 0 !important;
+  }
+}
