@@ -279,8 +279,9 @@ export function InwardPaymentsTab() {
   const [search, setSearch] = useState('');
   const [onlyTransfers, setOnlyTransfers] = useState(false);
   const paymentRows = Array.isArray(payData.rows) ? payData.rows : [];
-  const paidCount = payData.summary?.paid_count ?? paymentRows.filter((row: any) => String(row.payment_status || '').toLowerCase() === 'paid').length;
-  const unpaidCount = payData.summary?.unpaid_count ?? paymentRows.filter((row: any) => String(row.payment_status || '').toLowerCase() === 'unpaid').length;
+  const paidCount = Number(payData.summary?.paid_count ?? paymentRows.filter((row: any) => String(row.payment_status || '').toLowerCase() === 'paid').length);
+  const unpaidCount = Number(payData.summary?.unpaid_count ?? paymentRows.filter((row: any) => String(row.payment_status || '').toLowerCase() === 'unpaid').length);
+  const partialPaidCount = Number(payData.summary?.partial_paid_count ?? paymentRows.filter((row: any) => String(row.payment_status || '').toLowerCase() === 'partial paid').length);
 
   const loadPayments = () => {
     const q = new URLSearchParams({ limit: '150' });
@@ -306,6 +307,16 @@ export function InwardPaymentsTab() {
       supplier_name,
       status,
       paid_date: status === 'Paid' ? new Date().toISOString().slice(0, 10) : null,
+    });
+    setPayData((current: any) => {
+      const rows = (current.rows || []).map((row: any) =>
+        row.inward_no === inward_no ? { ...row, payment_status: status } : row
+      );
+      const summary = { ...(current.summary || {}) };
+      summary.paid_count = rows.filter((row: any) => String(row.payment_status || '').toLowerCase() === 'paid').length;
+      summary.unpaid_count = rows.filter((row: any) => String(row.payment_status || '').toLowerCase() === 'unpaid').length;
+      summary.partial_paid_count = rows.filter((row: any) => String(row.payment_status || '').toLowerCase() === 'partial paid').length;
+      return { ...current, rows, summary };
     });
     loadPayments();
   };
@@ -349,7 +360,11 @@ export function InwardPaymentsTab() {
             </div>
             <div className="kpi-card">
               <div className="kpi-label">Marked Paid / Unpaid</div>
-              <div className="kpi-value"><AnimatedNumber value={payData.summary?.paid_count || 0} /> / <AnimatedNumber value={payData.summary?.unpaid_count || 0} /></div>
+              <div className="kpi-value"><AnimatedNumber value={paidCount} /> / <AnimatedNumber value={unpaidCount} /></div>
+            </div>
+            <div className="kpi-card">
+              <div className="kpi-label">Marked Partial Paid</div>
+              <div className="kpi-value"><AnimatedNumber value={partialPaidCount} /></div>
             </div>
           </div>
           <div className="filter-bar">
@@ -359,7 +374,7 @@ export function InwardPaymentsTab() {
             <table>
               <thead>
                 <tr>
-                  <th>Inward No</th><th>Supplier</th><th>City</th><th>Inward Date</th><th>Credit Days</th><th>Est. Due Date</th><th>Amount Due</th><th>Score</th><th>Status</th><th>Mark Paid</th>
+                  <th>Inward No</th><th>Supplier</th><th>City</th><th>Inward Date</th><th>Credit Days</th><th>Est. Due Date</th><th>Amount Due</th><th>Score</th><th>Status</th><th>Payment Status</th>
                 </tr>
               </thead>
               <tbody>
@@ -387,6 +402,7 @@ export function InwardPaymentsTab() {
                       >
                         <option value="Unknown">Unknown</option>
                         <option value="Unpaid">Unpaid</option>
+                        <option value="Partial Paid">Partial Paid</option>
                         <option value="Paid">Paid</option>
                       </PremiumSelect>
                     </td>
