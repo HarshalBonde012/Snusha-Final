@@ -2,6 +2,13 @@
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap');
 
 :root {
+  --chart-line-primary: #8d59ad;
+  --chart-line-secondary: #c58a2b;
+  --chart-foreground-muted: #858680;
+  --chart-grid: #eceae6;
+  --chart-1: #8d59ad;
+  --chart-3: #8d59ad;
+
   color-scheme: light;
   --bg:#f5f4f1; --surface:#ffffff; --surface-alt:#faf9f7; --sidebar:#f2f1ee;
   --text:#20211f; --muted:#858680; --border:#e9e7e2;
