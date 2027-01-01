@@ -2273,3 +2273,9 @@ tbody tr:hover{background:#FAF5EE!important}
 - Restyled the inward payment status select with warm cream surfaces, copper borders, rounded corners, and matching focus/hover states.
 - Kept the existing native select popup for reliable option visibility.
 - Frontend-only change.
+
+
+95. Fixed Partial Paid status colour class mapping
+- Corrected the status label-to-CSS-class normalization so "Partial Paid" maps to the expected "partial-paid" class.
+- This allows the existing warm yellow badge and dropdown text styles to apply.
+- Frontend-only fix.
