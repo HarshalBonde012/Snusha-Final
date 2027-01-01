@@ -2256,3 +2256,10 @@ tbody tr:hover{background:#FAF5EE!important}
 - Paid and Unpaid KPI counts now reflect status changes immediately and refresh from the backend summary.
 - Existing status updates continue to use the current endpoint and payment-status storage; no database schema change.
 - Frontend and small backend validation/summary changes.
+
+
+93. Fixed Inward payment status option visibility
+- Replaced the clipped custom dropdown in the inward payment table with a native select so all status options open reliably above the table overflow container.
+- Options: Unknown, Paid, Unpaid, Partial Paid.
+- Applied matching warm cream and copper styling.
+- Frontend-only change.
