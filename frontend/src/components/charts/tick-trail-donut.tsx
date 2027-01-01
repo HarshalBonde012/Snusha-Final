@@ -1,4 +1,5 @@
 import React, { useMemo, useState } from "react";
+import AnimatedNumber from "../AnimatedNumber";
 
 export type TickDonutDatum = { label: string; value: number; color: string };
 type Props = { data: TickDonutDatum[]; size?: number; centerLabel?: string; valueFormatter?: (value:number)=>string; showLegend?: boolean; className?: string };
@@ -34,7 +35,7 @@ export default function TickTrailDonut({ data, size=220, centerLabel="TOTAL", va
   const displayLabel=hoveredSlice>=0&&hoveredSlice!==null?data[hoveredSlice]?.label:centerLabel;
   const displayColor=hoveredSlice>=0&&hoveredSlice!==null?data[hoveredSlice]?.color:"#75452F";
   return <div className={`tick-trail-donut ${className}`} style={{width:"100%",display:"flex",flexDirection:"column",alignItems:"center",minWidth:0}}>
-    <svg viewBox={`0 0 ${size} ${size}`} role="img" aria-label={`Donut chart, total ${valueFormatter(total)}`} onPointerMove={handleMove} onPointerLeave={()=>{setHoveredTick(null);setHoveredSlice(null);}} style={{width:size,maxWidth:"100%",height:"auto",overflow:"visible",touchAction:"pan-y"}}>
+    <div style={{position:"relative",width:size,maxWidth:"100%",lineHeight:0}}><svg viewBox={`0 0 ${size} ${size}`} role="img" aria-label={`Donut chart, total ${valueFormatter(total)}`} onPointerMove={handleMove} onPointerLeave={()=>{setHoveredTick(null);setHoveredSlice(null);}} style={{width:size,maxWidth:"100%",height:"auto",overflow:"visible",touchAction:"pan-y"}}>
       <circle cx={cx} cy={cy} r={(inner+outer)/2} fill="none" stroke="#F1E8DE" strokeWidth={outer-inner}/>
       {Array.from({length:ticks},(_,i)=>{
         const slice=tickSlice(i);
@@ -47,8 +48,7 @@ export default function TickTrailDonut({ data, size=220, centerLabel="TOTAL", va
         const end=outer+(isHot?12:isNear?5:0);
         return <line key={i} x1={cx+Math.cos(angle)*start} y1={cy+Math.sin(angle)*start} x2={cx+Math.cos(angle)*end} y2={cy+Math.sin(angle)*end} stroke={data[slice].color} strokeWidth={isHot?3.4:2.65} strokeLinecap="round" opacity={fade} style={{transition:"x1 260ms cubic-bezier(.2,.8,.2,1),y1 260ms cubic-bezier(.2,.8,.2,1),x2 260ms cubic-bezier(.2,.8,.2,1),y2 260ms cubic-bezier(.2,.8,.2,1),opacity 240ms ease,stroke-width 240ms ease",animation:"tickTrailEnter 650ms cubic-bezier(.2,.8,.2,1) both",animationDelay:`${i*3}ms`}}/>;
       })}
-      <text x={cx} y={cy-2} textAnchor="middle" style={{fontFamily:"'Playfair Display',serif",fontSize:size*.105,fontWeight:700,fill:displayColor,fontVariantNumeric:"tabular-nums",transition:"fill 180ms ease"}}>{valueFormatter(displayValue)}</text>
-      <text x={cx} y={cy+size*.075} textAnchor="middle" style={{fontFamily:"'DM Sans',sans-serif",fontSize:size*.039,fontWeight:700,letterSpacing:"1.2px",fill:"#927F6D"}}>{displayLabel.toUpperCase()}</text>
+
     </svg>
     {showLegend&&data.length>0&&<div className="tick-trail-legend">{data.map((item,index)=><span key={item.label} className={hoveredSlice!==null&&hoveredSlice!==index?"is-muted":""} onPointerEnter={()=>setHoveredSlice(index)} onPointerLeave={()=>setHoveredSlice(null)}><i style={{background:item.color}}/>{item.label}</span>)}</div>}
     <style>{`@keyframes tickTrailEnter{from{opacity:0;stroke-dasharray:0 30}to{opacity:1;stroke-dasharray:30 0}}.tick-trail-legend{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:8px 14px;margin-top:2px;color:#88796B;font:500 10px 'DM Sans',sans-serif}.tick-trail-legend span{display:inline-flex;align-items:center;gap:5px;white-space:nowrap;cursor:default;transition:opacity .2s ease}.tick-trail-legend span.is-muted{opacity:.38}.tick-trail-legend i{width:7px;height:7px;border-radius:50%;display:inline-block;box-shadow:0 0 0 2px rgba(117,69,47,.07)}@media(prefers-reduced-motion:reduce){.tick-trail-donut line{animation:none!important;transition:none!important}}`}</style>
