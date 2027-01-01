@@ -2279,3 +2279,10 @@ tbody tr:hover{background:#FAF5EE!important}
 - Corrected the status label-to-CSS-class normalization so "Partial Paid" maps to the expected "partial-paid" class.
 - This allows the existing warm yellow badge and dropdown text styles to apply.
 - Frontend-only fix.
+
+
+96. Improved transfer filter checkbox and chart-card presentation
+- Replaced the plain browser checkbox with a custom accessible warm-theme toggle using cream surfaces, copper borders, and a clear checked state.
+- Increased the chart presentation height and breathing room across Payment, Stock, Supplier and Inward analytics so charts no longer look compressed or flat.
+- Standardized donut ring proportions and improved card hierarchy, spacing, chart readability and responsive sizing.
+- Frontend-only visual changes; no data, API, backend or database changes.
