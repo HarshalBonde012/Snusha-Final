@@ -2124,3 +2124,11 @@ tbody tr:hover{background:#FAF5EE!important}
 - Prevented flex children and export actions from forcing horizontal overflow.
 - Kept intentional table horizontal scrolling inside table containers.
 - Frontend CSS only.
+
+
+75. Corrected desktop right-edge clipping
+- Applied consistent border-box sizing so content width includes horizontal padding.
+- Constrained the desktop main area to the viewport width remaining after the sidebar.
+- Allowed topbar actions to wrap instead of extending beyond the viewport.
+- Kept phone navigation and mobile main-area sizing intact.
+- Frontend CSS only.
