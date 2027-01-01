@@ -48,10 +48,15 @@ function formatValueLabel(
   if (formatValue) {
     return formatValue(value);
   }
-  if (formatLargeNumbers && value >= 1000) {
-    return `${Number((value / 1000).toFixed(1))}k`;
+  if (formatLargeNumbers) {
+    const abs = Math.abs(value);
+    const compact = (amount: number, suffix: string) =>
+      `${Number(amount.toFixed(1)).toLocaleString("en-IN")}${suffix}`;
+    if (abs >= 10_000_000) return compact(value / 10_000_000, "Cr");
+    if (abs >= 100_000) return compact(value / 100_000, "L");
+    if (abs >= 1_000) return compact(value / 1_000, "k");
   }
-  return String(value);
+  return new Intl.NumberFormat("en-IN", { maximumFractionDigits: 1 }).format(value);
 }
 
 interface BarXAxisLabelProps {
