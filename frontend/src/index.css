@@ -3227,3 +3227,8 @@ label.transfer-filter-toggle:focus-within{outline:3px solid rgba(200,143,91,.24)
   background:transparent!important;
   box-shadow:none!important;
 }
+
+/* Custom coded SNUSHA brand mark */
+.brand{padding-top:4px!important;padding-bottom:16px!important}
+.brand img{display:block;width:100%;max-width:158px;height:auto;object-fit:contain}
+.mobile-nav-brand img{display:block;width:145px;max-width:42vw;height:auto;object-fit:contain}
