@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 112" role="img" aria-labelledby="title desc">
+<title id="title">SNUSHA Retail Intelligence</title><desc id="desc">SNUSHA wordmark with a shopping bag and rising retail analytics bars.</desc>
+<defs>
+ <linearGradient id="wine" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#75414A"/><stop offset=".55" stop-color="#542D38"/><stop offset="1" stop-color="#321B23"/></linearGradient>
+ <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#E7C18D"/><stop offset=".5" stop-color="#C49A6C"/><stop offset="1" stop-color="#A87543"/></linearGradient>
+</defs>
+<g transform="translate(8 8)">
+ <path d="M23 34V24a18 18 0 0 1 36 0v10" fill="none" stroke="url(#gold)" stroke-width="5" stroke-linecap="round"/>
+ <path d="M14 32h54l7 57H7z" fill="url(#wine)" stroke="#C49A6C" stroke-width="1.5"/>
+ <path d="M20 77c12-18 20-30 34-28 7 1 10 8 5 14-5 6-16 9-23 14 13-4 26-8 34-2" fill="none" stroke="#E9C994" stroke-width="4" stroke-linecap="round"/>
+ <rect x="23" y="68" width="5" height="12" rx="1" fill="url(#gold)"/><rect x="33" y="61" width="5" height="19" rx="1" fill="url(#gold)"/><rect x="43" y="54" width="5" height="26" rx="1" fill="url(#gold)"/>
+</g>
+<g transform="translate(104 0)">
+ <text x="0" y="58" fill="#542D38" font-family="Arial, Helvetica, sans-serif" font-size="48" font-weight="800" letter-spacing="2">SNUSHA</text>
+ <path d="M2 72H390" stroke="url(#gold)" stroke-width="2"/>
+ <text x="3" y="94" fill="#80634D" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="600" letter-spacing="4.1">RETAIL INTELLIGENCE</text>
+</g></svg>
