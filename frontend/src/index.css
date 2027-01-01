@@ -1081,6 +1081,13 @@ select option:checked{background:#eeeafb;color:#5e50ad;font-weight:750}
   transform-origin: center bottom;
   animation: snusha-data-chart-rise 1.4s cubic-bezier(.2,.75,.25,1) both;
 }
+/* Top Products uses Recharts horizontal width-growth animation; disable the shared vertical rise keyframe here. */
+.product-top-chart .recharts-bar-rectangle {
+  animation: none !important;
+  transform: none !important;
+  transform-origin: left center !important;
+}
+
 /* Overview charts do not use horizontal growth animation. */
 .overview-chart-split .recharts-bar-rectangle,
 .overview-chart-split .recharts-area-area {
