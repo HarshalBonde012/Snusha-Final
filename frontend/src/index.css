@@ -2982,3 +2982,51 @@ label.transfer-filter-toggle:focus-within{outline:3px solid rgba(200,143,91,.24)
 @media(prefers-reduced-motion:reduce){
   .recharts-bar-rectangle path{transition:none!important}
 }
+
+
+/* Forecast KPI cards — SNUSHA Warm Ivory / Deep Wine theme */
+.forecast-kpi-grid{
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:14px;
+  align-items:stretch;
+}
+.forecast-kpi-grid .kpi-card{
+  min-height:126px;
+  padding:18px 19px;
+  border:1px solid #E9DED2;
+  border-radius:15px;
+  background:linear-gradient(145deg,#FFFEFC 0%,#F8F3EE 100%);
+  box-shadow:0 5px 18px rgba(84,45,56,.045),inset 0 1px 0 rgba(255,255,255,.9);
+}
+.forecast-kpi-grid .kpi-card:before{
+  content:"";
+  position:absolute;
+  left:0;
+  top:16px;
+  bottom:16px;
+  width:3px;
+  border-radius:0 4px 4px 0;
+  background:linear-gradient(180deg,#C49A7A,#8E6656);
+}
+.forecast-kpi-grid .kpi-card:after{
+  width:132px;
+  height:132px;
+  right:-62px;
+  top:-76px;
+  background:radial-gradient(circle,rgba(196,154,122,.18),rgba(196,154,122,.035) 67%,transparent 70%);
+}
+.forecast-kpi-grid .kpi-card:hover{
+  transform:translateY(-2px);
+  border-color:#D9C2AE;
+  box-shadow:0 10px 24px rgba(84,45,56,.085);
+}
+.forecast-kpi-grid .kpi-label{color:#8A6B58;font-size:9px;letter-spacing:.85px}
+.forecast-kpi-grid .kpi-value{color:#542D38;font-size:clamp(19px,1.55vw,25px);letter-spacing:-.65px}
+.forecast-kpi-grid .kpi-note{color:#8B8179;font-size:10px}
+@media(max-width:1100px){
+  .forecast-kpi-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:480px){
+  .forecast-kpi-grid{grid-template-columns:1fr;gap:10px}
+  .forecast-kpi-grid .kpi-card{min-height:108px;padding:14px 16px}
+}
