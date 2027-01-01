@@ -2789,3 +2789,41 @@ body{overflow-x:hidden!important}
   background: #FFFEFC !important;
   font-size: 13px !important;
 }
+
+
+/* Warm-theme payment status colors: clear semantic badges with a coordinated select control. */
+.data-page .payment-status-badge {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  min-width: 76px;
+  padding: 5px 10px !important;
+  border: 1px solid transparent !important;
+  border-radius: 999px !important;
+  font: 700 10px 'DM Sans', sans-serif !important;
+  letter-spacing: .01em;
+  white-space: nowrap;
+}
+.data-page .payment-status-paid { color: #24764F !important; background: #E7F3EA !important; border-color: #C7E3D0 !important; }
+.data-page .payment-status-unpaid { color: #B5443F !important; background: #FBEAE7 !important; border-color: #F0C9C2 !important; }
+.data-page .payment-status-partial-paid { color: #946318 !important; background: #FBF1D9 !important; border-color: #EEDBAA !important; }
+.data-page .payment-status-unknown { color: #786B5D !important; background: #F2EEE8 !important; border-color: #E2D8CC !important; }
+.data-page .inward-payment-status-select.payment-status-select {
+  min-width: 148px !important;
+  width: 148px !important;
+  min-height: 42px !important;
+  padding: 0 32px 0 13px !important;
+  border: 1px solid #D9C5B1 !important;
+  border-radius: 11px !important;
+  background-color: #FFFEFC !important;
+  color: #342A23 !important;
+  box-shadow: 0 2px 7px rgba(63,43,28,.045), inset 0 1px 0 rgba(255,255,255,.9) !important;
+  font: 600 12px 'DM Sans', sans-serif !important;
+  transition: border-color .18s ease, box-shadow .18s ease, background-color .18s ease !important;
+}
+.data-page .inward-payment-status-select.payment-status-select:hover { border-color: #C88F5B !important; background-color: #FBF8F3 !important; }
+.data-page .inward-payment-status-select.payment-status-select:focus { outline: none !important; border-color: #C88F5B !important; box-shadow: 0 0 0 3px rgba(200,143,91,.16) !important; }
+.data-page .inward-payment-status-select.payment-status-select-paid { color: #24764F !important; }
+.data-page .inward-payment-status-select.payment-status-select-unpaid { color: #B5443F !important; }
+.data-page .inward-payment-status-select.payment-status-select-partial-paid { color: #946318 !important; }
+.data-page .inward-payment-status-select option { padding: 9px 12px; color: #342A23 !important; background: #FFFEFC !important; font: 500 12px 'DM Sans', sans-serif !important; }
