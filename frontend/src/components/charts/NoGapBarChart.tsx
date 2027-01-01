@@ -18,6 +18,9 @@ type NoGapBarChartProps = {
   aspectRatio?: string;
 };
 
+const COPPER = "#A9754C";
+const COPPER_LIGHT = "#D9B58F";
+
 export default function NoGapBarChart({
   data,
   xDataKey,
@@ -27,35 +30,49 @@ export default function NoGapBarChart({
   orientation = "vertical",
   aspectRatio,
 }: NoGapBarChartProps) {
-  const chartData = data.filter((row) => Number.isFinite(Number(row[dataKey])));
+  const chartData = data.filter((row) => {
+    const value = Number(row[dataKey]);
+    return Number.isFinite(value) && value > 0;
+  });
+
   if (!chartData.length) {
     return <div className="empty-state">There is no data available for this chart.</div>;
   }
 
-  // Keep charts compact inside dashboard cards. Horizontal charts retain extra
-  // height for category labels; vertical charts use a wider, shorter canvas.
-  const resolvedAspectRatio = aspectRatio ?? (orientation === "horizontal" ? "2.1 / 1" : "3 / 1");
-  const resolvedMargin = margin ?? (orientation === "horizontal"
-    ? { top: 8, right: 16, bottom: 8, left: 132 }
+  const horizontal = orientation === "horizontal";
+  const resolvedMargin = margin ?? (horizontal
+    ? { top: 8, right: 18, bottom: 8, left: 132 }
     : { top: 8, right: 12, bottom: 34, left: 12 });
 
   return (
-    <BarChart
-      data={chartData}
-      xDataKey={xDataKey}
-      margin={resolvedMargin}
-      barGap={0}
-      orientation={orientation}
-      aspectRatio={resolvedAspectRatio}
-      className="snusha-no-gap-chart"
+    <div
+      className={`snusha-chart-frame ${horizontal ? "is-horizontal" : "is-vertical"}`}
+      style={{
+        width: "100%",
+        height: "100%",
+        minHeight: horizontal ? 210 : 170,
+        maxHeight: horizontal ? 300 : 230,
+        overflow: "hidden",
+      }}
     >
-      <LinearGradient from="var(--chart-3)" id={gradientId} to="transparent" />
-      <Grid horizontal={orientation === "vertical"} vertical={orientation === "horizontal"} />
-      <Bar dataKey={dataKey} fill={`url(#${gradientId})`} lineCap="butt" stroke="var(--chart-3)" />
-      {orientation === "horizontal" ? <BarYAxis /> : null}
-      <BarXAxis />
-      <ChartTooltip showCrosshair={false} showDots={false} />
-      {orientation === "vertical" ? <BarLineIndicator data={chartData} valueKey={dataKey} xKey={xDataKey} /> : null}
-    </BarChart>
+      <BarChart
+        data={chartData}
+        xDataKey={xDataKey}
+        margin={resolvedMargin}
+        barGap={0}
+        barWidth={horizontal ? 22 : 46}
+        orientation={orientation}
+        aspectRatio={aspectRatio ?? "auto"}
+        className="snusha-no-gap-chart"
+      >
+        <LinearGradient from={COPPER} id={gradientId} to={COPPER_LIGHT} />
+        <Grid horizontal={!horizontal} vertical={horizontal} />
+        <Bar dataKey={dataKey} fill={`url(#${gradientId})`} lineCap="butt" stroke={COPPER} />
+        {horizontal ? <BarYAxis /> : null}
+        <BarXAxis />
+        <ChartTooltip showCrosshair={false} showDots={false} />
+        {!horizontal ? <BarLineIndicator data={chartData} valueKey={dataKey} xKey={xDataKey} /> : null}
+      </BarChart>
+    </div>
   );
 }
