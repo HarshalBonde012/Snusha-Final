@@ -2416,3 +2416,21 @@ tbody tr:hover{background:#FAF5EE!important}
   .mobile-nav-status{margin:18px 8px 0;padding:13px 5px 0;border-top:1px solid rgba(255,255,255,.12);color:#B8A99B;font-size:10px}
   .app-shell>.main-area{width:100%!important;min-width:0!important}
 }
+
+
+/* Local particle-line chart styling — warm SNUSHA theme */
+.particle-chart-root{position:relative;width:100%;min-width:0;overflow:hidden;isolation:isolate;background:transparent;touch-action:pan-y}
+.particle-chart-grid,.particle-chart-series,.particle-chart-canvas{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.particle-chart-grid{z-index:0;pointer-events:none}
+.particle-chart-series{z-index:1;pointer-events:none}
+.particle-chart-canvas{z-index:2;transition:opacity .55s ease;pointer-events:none}
+.particle-chart-xaxis{position:absolute;height:24px;z-index:3;pointer-events:none}
+.particle-chart-xaxis span{position:absolute;transform:translateX(-50%);max-width:74px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#897B6F;font:500 10px 'DM Sans',sans-serif}
+.particle-chart-tooltip{position:absolute;z-index:5;min-width:160px;max-width:210px;padding:10px 12px;border:1px solid #E5D8CA;border-radius:10px;background:rgba(255,253,249,.97);box-shadow:0 10px 28px rgba(33,28,25,.11);backdrop-filter:blur(10px);pointer-events:none;color:#211C19;font-family:'DM Sans',sans-serif}
+.particle-chart-tooltip>strong{display:block;margin-bottom:7px;color:#897B6F;font-size:10px;font-weight:700}
+.particle-chart-tooltip>div{display:grid;grid-template-columns:8px minmax(0,1fr) auto;align-items:center;gap:7px;margin-top:5px;font-size:10px}
+.particle-chart-tooltip i{width:7px;height:7px;border-radius:50%}
+.particle-chart-tooltip span{color:#76685D}
+.particle-chart-tooltip b{color:#211C19;font-weight:700;font-variant-numeric:tabular-nums}
+@media(max-width:760px){.particle-chart-root{height:260px!important}.particle-chart-xaxis span{font-size:9px}.particle-chart-tooltip{min-width:145px;padding:8px 10px}}
+@media(prefers-reduced-motion:reduce){.particle-chart-canvas{display:none!important}.particle-chart-series path{opacity:1!important;transition:none!important}}
