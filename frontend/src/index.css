@@ -2949,3 +2949,28 @@ label.transfer-filter-toggle.is-active .transfer-filter-check:after{
 }
 label.transfer-filter-toggle:focus-within{outline:3px solid rgba(200,143,91,.24)!important;outline-offset:3px!important}
 @media(max-width:560px){label.transfer-filter-toggle{width:100%!important;justify-content:flex-start!important}}
+
+
+/* Unified warm-metal bar chart treatment */
+.recharts-bar-rectangle path{
+  filter:drop-shadow(0 2px 3px rgba(92,55,34,.13));
+  transition:filter .22s ease,opacity .22s ease;
+}
+.recharts-bar-rectangle:hover path{
+  filter:drop-shadow(0 4px 7px rgba(92,55,34,.22));
+  opacity:.96;
+}
+.recharts-cartesian-grid-horizontal line,
+.recharts-cartesian-grid-vertical line{
+  stroke:#e9dfd4;
+  stroke-dasharray:3 6;
+}
+.recharts-tooltip-wrapper .recharts-default-tooltip{
+  border:1px solid #e4d4c4!important;
+  border-radius:12px!important;
+  background:rgba(255,252,247,.98)!important;
+  box-shadow:0 12px 30px rgba(55,36,25,.13)!important;
+}
+@media(prefers-reduced-motion:reduce){
+  .recharts-bar-rectangle path{transition:none!important}
+}
