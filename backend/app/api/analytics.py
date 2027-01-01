@@ -326,6 +326,7 @@ def get_payments(
         "due_30_amount": round(float(df[df["due_bucket"] == "Due ≤ 30 days"]["amount_due"].sum()), 2),
         "paid_count": int((df["payment_status"] == "Paid").sum()),
         "unpaid_count": int((df["payment_status"] == "Unpaid").sum()),
+        "partial_paid_count": int((df["payment_status"] == "Partial Paid").sum()),
         "unknown_count": int((df["payment_status"] == "Unknown").sum()),
     }
     if status:
@@ -343,8 +344,8 @@ def get_payments(
 
 @router.post("/payments/status")
 def update_payment_status(payload: PaymentStatusUpdateRequest, db: Session = Depends(get_db)):
-    if payload.status not in ("Paid", "Unpaid", "Unknown"):
-        raise HTTPException(status_code=400, detail="Status must be Paid, Unpaid, or Unknown")
+    if payload.status not in ("Paid", "Unpaid", "Partial Paid", "Unknown"):
+        raise HTTPException(status_code=400, detail="Status must be Paid, Unpaid, Partial Paid, or Unknown")
     row = db.query(PaymentStatus).filter(PaymentStatus.inward_no == payload.inward_no).first()
     if not row:
         row = PaymentStatus(inward_no=payload.inward_no, supplier_name=payload.supplier_name)
