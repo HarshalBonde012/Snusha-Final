@@ -302,23 +302,38 @@ export function InwardPaymentsTab() {
   }, [subTab, search, onlyTransfers]);
 
   const markStatus = async (inward_no: string, supplier_name: string, status: string) => {
-    await apiPost('/payments/status', {
-      inward_no,
-      supplier_name,
-      status,
-      paid_date: status === 'Paid' ? new Date().toISOString().slice(0, 10) : null,
-    });
-    setPayData((current: any) => {
+    const normalizedStatus = String(status || 'Unknown').trim();
+    if (!['Unknown', 'Paid', 'Unpaid', 'Partial Paid'].includes(normalizedStatus)) {
+      throw new Error('Invalid payment status selected.');
+    }
+
+    // Update the visible row immediately, then persist the exact selected value.
+    const previous = payData;
+    const updateRows = (current: any) => {
       const rows = (current.rows || []).map((row: any) =>
-        row.inward_no === inward_no ? { ...row, payment_status: status } : row
+        row.inward_no === inward_no ? { ...row, payment_status: normalizedStatus } : row
       );
       const summary = { ...(current.summary || {}) };
-      summary.paid_count = rows.filter((row: any) => String(row.payment_status || '').toLowerCase() === 'paid').length;
-      summary.unpaid_count = rows.filter((row: any) => String(row.payment_status || '').toLowerCase() === 'unpaid').length;
-      summary.partial_paid_count = rows.filter((row: any) => String(row.payment_status || '').toLowerCase() === 'partial paid').length;
+      summary.paid_count = rows.filter((row: any) => String(row.payment_status || '').trim().toLowerCase() === 'paid').length;
+      summary.unpaid_count = rows.filter((row: any) => String(row.payment_status || '').trim().toLowerCase() === 'unpaid').length;
+      summary.partial_paid_count = rows.filter((row: any) => String(row.payment_status || '').trim().toLowerCase() === 'partial paid').length;
       return { ...current, rows, summary };
-    });
-    loadPayments();
+    };
+    setPayData(updateRows);
+
+    try {
+      await apiPost('/payments/status', {
+        inward_no,
+        supplier_name,
+        status: normalizedStatus,
+        paid_date: normalizedStatus === 'Paid' ? new Date().toISOString().slice(0, 10) : null,
+      });
+      await loadPayments();
+    } catch (error) {
+      setPayData(previous);
+      console.error('Failed to save payment status:', error);
+      window.alert('Payment status could not be saved. Please restart the backend and try again.');
+    }
   };
 
   return (
