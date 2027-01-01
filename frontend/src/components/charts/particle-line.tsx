@@ -13,6 +13,7 @@ type Props = {
   showArea?: boolean;
   showPoints?: boolean;
   showGuides?: boolean;
+  showTooltip?: boolean;
 };
 const formatCompactINR = (value: number) => {
   if (value >= 100000) return `₹${(value / 100000).toFixed(1)}L`;
@@ -32,6 +33,7 @@ export function ParticleLine({
   showArea = true,
   showPoints = true,
   showGuides = true,
+  showTooltip = true,
 }: Props) {
   const { data, width, height, margin, x, y, domain, hovered, setHovered } = useParticleChart();
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -134,7 +136,7 @@ export function ParticleLine({
         <circle cx={active.x} cy={active.y} r="4.5" fill="#FFFDF9" stroke="#A9754C" strokeWidth="2.5" />
       </>}
     </svg>
-    {active && <div className="particle-chart-tooltip" style={{ left: tooltipLeft, top: tooltipTop }}>
+    {active && showTooltip && <div className="particle-chart-tooltip" style={{ left: tooltipLeft, top: tooltipTop }}>
       <strong>{String(active.row.period ?? active.row.date ?? "Forecast")}</strong>
       <div><i style={{ background: "#A9754C" }} /><span>Forecast revenue</span><b>{formatINR(Number(active.row[dataKey]) || 0)}</b></div>
     </div>}
