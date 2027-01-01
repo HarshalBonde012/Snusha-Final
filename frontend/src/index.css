@@ -4229,3 +4229,18 @@ html[data-theme="dark"] .tick-trail-legend i{
 .product-ranking-track span{display:block;height:100%;min-width:0;border-radius:inherit;background:linear-gradient(90deg,#96613c 0%,#c18b55 58%,#efd09b 100%);box-shadow:0 0 12px rgba(205,158,93,.18)}
 .product-analytics-grid>.product-top-card{min-height:0}
 @media(max-width:650px){.product-ranking-list{gap:13px}.product-ranking-row{grid-template-columns:24px minmax(0,1fr);gap:7px}.product-ranking-name{font-size:10.5px}.product-ranking-meta{align-items:flex-start}.product-ranking-meta strong{font-size:10px}}
+
+
+/* Staggered rise animation for the Top Products ranking bars. */
+@keyframes snusha-ranking-bar-rise{
+  from{transform:scaleX(0);opacity:.35}
+  to{transform:scaleX(1);opacity:1}
+}
+.product-ranking-track span{
+  transform:scaleX(0);
+  transform-origin:left center;
+  animation:snusha-ranking-bar-rise .85s cubic-bezier(.2,.75,.25,1) both;
+}
+@media(prefers-reduced-motion:reduce){
+  .product-ranking-track span{animation:none;transform:scaleX(1);opacity:1}
+}
