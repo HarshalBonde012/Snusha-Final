@@ -31,7 +31,7 @@ class SupplierUpdateRequest(BaseModel):
 class PaymentStatusUpdateRequest(BaseModel):
     inward_no: str
     supplier_name: str
-    status: str  # Paid | Unpaid | Unknown
+    status: str  # Paid | Unpaid | Partial Paid | Unknown
     paid_date: Optional[str] = None
     notes: Optional[str] = ""
 
