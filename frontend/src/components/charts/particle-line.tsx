@@ -11,7 +11,7 @@ export function ParticleLine({ dataKey, colors = DEFAULT_COLORS, density = 3, ef
   const path = useMemo(()=>buildParticlePath(data,dataKey,x,y),[data,dataKey,width,height]);
   useEffect(() => {
     setRevealed(false);
-    const canvas=canvasRef.current; const ctx=canvas?.getContext("2d"); if(!canvas||!ctx||!points.length)return;
+    const canvas=canvasRef.current; const ctx=canvas?.getContext("2d"); if(!canvas||!ctx||!points.length){setRevealed(true);return;} if(window.matchMedia("(prefers-reduced-motion: reduce)").matches){setRevealed(true);return;}
     const dpr=Math.min(window.devicePixelRatio||1,2); canvas.width=width*dpr; canvas.height=height*dpr; canvas.style.width=`${width}px`; canvas.style.height=`${height}px`; ctx.setTransform(dpr,0,0,dpr,0,0);
     const count=Math.min(1800,Math.max(180,Math.floor(width*density*.42)));
     const particles=Array.from({length:count},(_,i)=>{const t=Math.random();const target=points[Math.min(points.length-1,Math.floor(t*(points.length-1)))];return {tx:target.x,ty:target.y,sx:target.x+(Math.random()-.5)*spread*2,sy:target.y-spread*(.25+Math.random()),delay:Math.random()*.52,size:.7+Math.random()*1.7,color:colors[i%colors.length],seed:Math.random()*Math.PI*2};});
