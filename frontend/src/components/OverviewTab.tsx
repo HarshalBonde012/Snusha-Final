@@ -4,6 +4,7 @@ import { ParticleLine } from './charts/particle-line';
 import { XAxis as ParticleXAxis } from './charts/x-axis';
 import { ChartTooltip as ParticleChartTooltip } from './charts/tooltip';
 import AnimatedNumber from './AnimatedNumber';
+import NoGapBarChart from './charts/NoGapBarChart';
 import {
   Area,
   Bar,
@@ -103,66 +104,7 @@ export function OverviewTab({ data, onNavigate }: { data: any; onNavigate: (tab:
             <div className="overview-liquidation-head-actions"><span className="overview-chart-status risk"><span /> AGE ANALYSIS</span><button className="btn btn-sm" onClick={() => onNavigate('actions')}>Open Liquidation <ArrowUpRight size={13} /></button></div>
           </div>
           <div className="liquidation-chart-area">
-            <ResponsiveContainer key={JSON.stringify(data.liquidation_buckets || [])}>
-              <BarChart
-                key={JSON.stringify(data.liquidation_buckets || [])}
-                data={data.liquidation_buckets || []}
-                layout="vertical"
-                margin={{ top: 10, right: 54, left: 4, bottom: 8 }}
-                barCategoryGap="28%"
-               barGap={0}>
-                <defs>
-                  <linearGradient id="snushaLiquidationGradient1" x1="0" y1="0" x2="1" y2="0">
-                    <stop offset="0%" stopColor="#75452F" stopOpacity={0.95} />
-                    <stop offset="100%" stopColor="#E8B982" stopOpacity={0.9} />
-                  </linearGradient>
-                  <linearGradient id="snushaLiquidationGradient2" x1="0" y1="0" x2="1" y2="0">
-                    <stop offset="0%" stopColor="#A65F3B" stopOpacity={0.95} />
-                    <stop offset="100%" stopColor="#D99A62" stopOpacity={0.9} />
-                  </linearGradient>
-                  <linearGradient id="snushaLiquidationGradient3" x1="0" y1="0" x2="1" y2="0">
-                    <stop offset="0%" stopColor="#8D6244" stopOpacity={0.95} />
-                    <stop offset="100%" stopColor="#E8CDAA" stopOpacity={0.9} />
-                  </linearGradient>
-                  <linearGradient id="snushaLiquidationGradient4" x1="0" y1="0" x2="1" y2="0">
-                    <stop offset="0%" stopColor="#C77B4A" stopOpacity={0.95} />
-                    <stop offset="100%" stopColor="#F0D6B8" stopOpacity={0.9} />
-                  </linearGradient>
-                </defs>
-                <CartesianGrid horizontal={false} strokeDasharray="3 7" stroke="#E9E1D7" />
-                <XAxis type="number" hide />
-                <YAxis
-                  type="category"
-                  dataKey="age_bucket"
-                  width={112}
-                  axisLine={false}
-                  tickLine={false}
-                  tick={{ fill: "#897B6F", fontSize: 10.5, fontWeight: 600 }}
-                />
-                <Tooltip
-                  formatter={(v: any) => [fmtINR(v), "Stock Value"]}
-                  contentStyle={{ borderRadius: 14, border: "1px solid #E5D8CA", background: "rgba(255,255,255,.97)", boxShadow: "0 10px 28px rgba(33,28,25,.08)", fontSize: 12 }}
-                  labelStyle={{ color: "#897B6F", fontWeight: 600, marginBottom: 4 }}
-                  cursor={{ fill: "rgba(169,117,76,.08)" }}
-                />
-                <Bar
-                  dataKey="stock_value"
-                  name="Stock Value"
-                  radius={[0, 10, 10, 0]}
-                  barSize={25}
-                  background={{ fill: "#F4EEE6", radius: 10 }}
-                  isAnimationActive={true}
-                  animationBegin={120}
-                  animationDuration={980}
-                  animationEasing="ease-out"
-                >
-                  {(data.liquidation_buckets || []).map((_: any, i: number) => (
-                    <Cell key={i} fill={["url(#snushaLiquidationGradient1)", "url(#snushaLiquidationGradient2)", "url(#snushaLiquidationGradient3)", "url(#snushaLiquidationGradient4)"][i % 4]} />
-                  ))}
-                  <LabelList dataKey="stock_value" position="right" formatter={(value: any) => fmtINR(value)} style={{ fill: "#5F5044", fontSize: 10, fontWeight: 700 }} />
-                </Bar>
-              </BarChart>
-            </ResponsiveContainer>
+            <NoGapBarChart data={data.liquidation_buckets || []} xDataKey="age_bucket" dataKey="stock_value" gradientId="liquidationStockNoGap" orientation="horizontal" margin={{ top: 10, right: 54, left: 112, bottom: 8 }} />
           </div>
         </div>
       </div>
