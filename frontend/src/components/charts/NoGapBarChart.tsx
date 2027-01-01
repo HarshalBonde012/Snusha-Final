@@ -21,6 +21,7 @@ type NoGapBarChartProps = {
 
 const COPPER = "#A9754C";
 const COPPER_LIGHT = "#D9B58F";
+const clamp = (value: number, min: number, max: number) => Math.min(max, Math.max(min, value));
 
 export default function NoGapBarChart({
   data,
@@ -42,22 +43,45 @@ export default function NoGapBarChart({
   }
 
   const horizontal = orientation === "horizontal";
-  const resolvedMargin = margin ?? (horizontal
-    ? { top: 8, right: 18, bottom: 8, left: 132 }
-    : { top: 8, right: 12, bottom: 34, left: 12 });
+  const longestLabel = chartData.reduce((longest, row) => {
+    const label = String(row[xDataKey] ?? "");
+    return Math.max(longest, label.length);
+  }, 0);
+
+  // Give long product/store names their own axis space instead of clipping them.
+  const labelGutter = horizontal ? clamp(Math.ceil(longestLabel * 6.4) + 28, 132, 238) : 20;
+  const resolvedMargin = horizontal
+    ? {
+        top: Math.max(margin?.top ?? 12, 12),
+        right: Math.max(margin?.right ?? 28, 28),
+        bottom: Math.max(margin?.bottom ?? 18, 18),
+        left: Math.max(margin?.left ?? 0, labelGutter),
+      }
+    : {
+        top: Math.max(margin?.top ?? 12, 12),
+        right: Math.max(margin?.right ?? 24, 24),
+        bottom: Math.max(margin?.bottom ?? 58, 58),
+        left: Math.max(margin?.left ?? 20, 20),
+      };
+
+  // Horizontal charts grow with the number of rows, keeping bars evenly spaced.
+  const chartHeight = horizontal
+    ? Math.max(280, chartData.length * Math.max(34, (barWidth ?? 22) + 14) + 78)
+    : 260;
 
   return (
     <div
       className={`snusha-chart-frame ${horizontal ? "is-horizontal" : "is-vertical"}`}
       style={{
         width: "100%",
-        height: "100%",
-        minHeight: horizontal ? 210 : 170,
-        maxHeight: horizontal ? 300 : 230,
-        overflow: "hidden",
+        minWidth: 0,
+        height: chartHeight,
+        minHeight: chartHeight,
+        overflow: "visible",
+        position: "relative",
       }}
     >
-      <style>{`.snusha-chart-frame > .snusha-no-gap-chart { height: 100% !important; min-height: 0 !important; max-height: 100% !important; aspect-ratio: auto !important; }`}</style>
+      <style>{`.snusha-chart-frame > .snusha-no-gap-chart { width: 100% !important; height: 100% !important; min-width: 0 !important; min-height: 0 !important; max-height: none !important; aspect-ratio: auto !important; overflow: visible !important; } .snusha-chart-frame svg { overflow: visible; } .snusha-chart-frame .recharts-cartesian-axis-tick-value, .snusha-chart-frame text { fill: #C9BBA9; } .snusha-chart-frame .recharts-cartesian-grid line { stroke: rgba(201, 170, 132, .22); }`}</style>
       <BarChart
         data={chartData}
         xDataKey={xDataKey}
