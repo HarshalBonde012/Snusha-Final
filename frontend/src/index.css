@@ -3096,3 +3096,12 @@ label.transfer-filter-toggle:focus-within{outline:3px solid rgba(200,143,91,.24)
   .forecast-filter-tabs .tab-btn{padding:8px 6px}
   .forecast-filter-select{flex:1 1 145px;min-width:0}
 }
+
+
+/* Ensure forecast active range uses the Deep Wine theme inside data-page scope */
+.data-page .forecast-filter-tabs .tab-btn.active{
+  color:#FFFDF9!important;
+  background:linear-gradient(135deg,#542D38,#704453)!important;
+  border-color:transparent!important;
+  box-shadow:0 3px 9px rgba(84,45,56,.18)!important;
+}
