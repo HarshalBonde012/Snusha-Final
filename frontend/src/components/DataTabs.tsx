@@ -433,9 +433,10 @@ export function InwardPaymentsTab() {
         <div className="card">
           <div className="filter-bar">
             <input className="input" placeholder="Search inward no, supplier, product..." value={search} onChange={(e) => setSearch(e.target.value)} />
-            <label style={{ fontSize: 13, display: 'flex', alignItems: 'center', gap: 6 }}>
+            <label className={`transfer-filter-toggle ${onlyTransfers ? 'is-active' : ''}`}>
               <input type="checkbox" checked={onlyTransfers} onChange={(e) => setOnlyTransfers(e.target.checked)} />
-              Show inter-store transfers only
+              <span className="transfer-filter-check" aria-hidden="true" />
+              <span className="transfer-filter-label">Show inter-store transfers only</span>
             </label>
           </div>
           <div className="table-wrap">
