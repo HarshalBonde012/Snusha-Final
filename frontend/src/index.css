@@ -3180,3 +3180,21 @@ label.transfer-filter-toggle:focus-within{outline:3px solid rgba(200,143,91,.24)
   box-shadow:0 4px 16px rgba(84,45,56,.045)!important;
   filter:none!important;
 }
+
+
+/* Remove hover animation/highlight from option text in every custom dropdown.
+   Keep the selected option's persistent selected styling unchanged. */
+.premium-select-option:hover:not(:disabled){
+  background:transparent!important;
+  color:inherit!important;
+  transform:none!important;
+  box-shadow:none!important;
+  text-decoration:none!important;
+}
+.premium-select-option.selected:hover{
+  background:#F0E3D4!important;
+  color:#704A2D!important;
+}
+.premium-select-option{
+  transition:none!important;
+}
