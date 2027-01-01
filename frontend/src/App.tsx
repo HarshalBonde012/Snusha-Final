@@ -15,6 +15,8 @@ import {
   FileText,
   Layers,
   ChevronDown,
+  Menu,
+  X,
 } from 'lucide-react';
 import { apiGet } from './api';
 import { OverviewTab } from './components/OverviewTab';
@@ -65,6 +67,7 @@ export default function App() {
   const [dashboard, setDashboard] = useState<any>(null);
   const [health, setHealth] = useState<any>(null);
   const [uploadMenuOpen, setUploadMenuOpen] = useState(false);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   const loadDashboard = () => {
     apiGet('/dashboard').then(setDashboard).catch(() => {});
@@ -82,6 +85,7 @@ export default function App() {
   }, [tab]);
 
   const current = NAV.find((n) => n.id === tab) || NAV[0];
+  const navigateTo = (id: string) => { setTab(id); setMobileMenuOpen(false); setUploadMenuOpen(false); };
   let lastSection = '';
 
   return (
@@ -121,6 +125,38 @@ export default function App() {
           <div style={{ marginTop: 4, fontSize: 11, color: '#897B6F' }}>v{health?.version || '1.0.0'} · 2 Stores Active</div>
         </div>
       </aside>
+
+      <div className="mobile-nav-shell">
+        <div className="mobile-nav-bar">
+          <div className="mobile-nav-brand">
+            <div className="brand-badge">S</div>
+            <div><strong>SNUSHA</strong><span>RETAIL INTELLIGENCE</span></div>
+          </div>
+          <div className="mobile-nav-current">{current.label}</div>
+          <button className="mobile-menu-toggle" onClick={() => setMobileMenuOpen((open) => !open)} aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'} aria-expanded={mobileMenuOpen}>
+            {mobileMenuOpen ? <X size={21} /> : <Menu size={21} />}
+          </button>
+        </div>
+        {mobileMenuOpen && (
+          <div className="mobile-nav-backdrop" onClick={() => setMobileMenuOpen(false)}>
+            <nav className="mobile-nav-drawer" aria-label="Mobile navigation" onClick={(event) => event.stopPropagation()}>
+              {NAV.map((item, index) => {
+                const Icon = item.icon;
+                const showSection = index === 0 || NAV[index - 1].section !== item.section;
+                return (
+                  <React.Fragment key={item.id}>
+                    {showSection && <div className="mobile-nav-section">{item.section}</div>}
+                    <button className={'mobile-nav-item' + (tab === item.id ? ' active' : '')} onClick={() => navigateTo(item.id)}>
+                      <Icon size={17} /><span>{item.label}</span>{tab === item.id && <span className="mobile-nav-active-dot" />}
+                    </button>
+                  </React.Fragment>
+                );
+              })}
+              <div className="mobile-nav-status">{health?.pipeline_ready ? 'Pipeline D0–D4 Ready' : 'API Connected'} · v{health?.version || '1.0.0'}</div>
+            </nav>
+          </div>
+        )}
+      </div>
 
       <div className="main-area">
         <header className="topbar">
