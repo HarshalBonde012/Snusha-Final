@@ -2444,3 +2444,34 @@ tbody tr:hover{background:#FAF5EE!important}
 @media(prefers-reduced-motion:reduce){
   .particle-chart-canvas{display:none!important}
 }
+
+
+/* Final viewport containment: prevent mobile/tablet content from clipping on the right */
+html,body,#root{max-width:100%;min-width:0}
+html,body{overflow-x:hidden}
+#root{overflow-x:clip}
+.app-shell,.main-area,.content{box-sizing:border-box;min-width:0;max-width:100%}
+.main-area{flex:1 1 0}
+.content{overflow-x:clip}
+.content>*{box-sizing:border-box;min-width:0;max-width:100%}
+@media(max-width:1100px){
+  .app-shell{width:100%;max-width:100%;overflow-x:clip}
+  .app-shell>.main-area{width:100%;max-width:100%;min-width:0}
+  .topbar,.topbar-actions,.topbar-title{box-sizing:border-box;min-width:0;max-width:100%}
+  .topbar-actions>*{min-width:0;max-width:100%}
+  .topbar-export-group{min-width:0;max-width:100%;flex-wrap:wrap}
+  .content{width:100%;max-width:100%;padding-left:clamp(10px,2vw,18px);padding-right:clamp(10px,2vw,18px)}
+  .card,.kpi-card,.data-viz-card,.chart-card{min-width:0;max-width:100%}
+  .recharts-responsive-container,.recharts-wrapper,.recharts-surface{max-width:100%!important}
+  .particle-chart-root{width:100%!important;max-width:100%;min-width:0}
+  .particle-chart-grid,.particle-chart-series,.particle-chart-canvas{max-width:100%}
+}
+@media(max-width:760px){
+  .mobile-nav-shell,.mobile-nav-bar{width:100%;max-width:100%;box-sizing:border-box}
+  .topbar{width:100%;max-width:100%;box-sizing:border-box}
+  .topbar-actions{display:flex;flex-wrap:wrap;align-items:center}
+  .topbar-actions>*{flex:0 1 auto}
+  .content{padding-left:10px!important;padding-right:10px!important}
+  .content .card,.content .kpi-card,.content .data-viz-card{width:100%;max-width:100%;box-sizing:border-box}
+  .content svg,.content canvas{max-width:100%}
+}
