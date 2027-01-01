@@ -21,8 +21,9 @@ export function LineChart({ data, children, margin = { top: 28, right: 24, botto
   const plotHeight = Math.max(1, height - resolved.top - resolved.bottom);
   const domain = useMemo(() => {
     const result: Record<string, [number, number]> = {};
-    const keys = new Set(data.flatMap(row => Object.keys(row)).filter(key => data.some(row => typeof row[key] === "number" && Number.isFinite(row[key]))));
-    keys.forEach(key => { const values = data.map(row => Number(row[key])).filter(Number.isFinite); if (values.length) { let min = Math.min(...values), max = Math.max(...values); if (min === max) { min -= 1; max += 1; } const pad = (max - min) * .12; result[key] = [Math.max(0, min - pad), max + pad]; } });
+    const keys = [...new Set(data.flatMap(row => Object.keys(row)).filter(key => data.some(row => typeof row[key] === "number" && Number.isFinite(row[key]))))];
+    const values = keys.flatMap(key => data.map(row => Number(row[key])).filter(Number.isFinite));
+    if (values.length) { let min = Math.min(...values), max = Math.max(...values); if (min === max) { min -= 1; max += 1; } const pad = (max - min) * .12; const shared: [number, number] = [Math.max(0, min - pad), max + pad]; keys.forEach(key => { result[key] = shared; }); }
     return result;
   }, [data]);
   const x = useCallback((index: number) => resolved.left + (data.length <= 1 ? plotWidth / 2 : (index / (data.length - 1)) * plotWidth), [resolved.left, data.length, plotWidth]);
