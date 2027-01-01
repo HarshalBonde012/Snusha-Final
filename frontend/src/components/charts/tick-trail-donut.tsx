@@ -9,7 +9,7 @@ export default function TickTrailDonut({ data, size=220, centerLabel="TOTAL", va
   const [hoveredSlice,setHoveredSlice] = useState<number|null>(null);
   const total = useMemo(()=>data.reduce((sum,item)=>sum+Math.max(0,Number(item.value)||0),0),[data]);
   const ticks = 120;
-  const palette = ["#75452F", "#A65F3B", "#C77B4A", "#D99A62", "#E8B982", "#B87955", "#F0D6B8"];
+  const palette = ["#F2C96D", "#D58A42", "#A95F32", "#FFE2A0", "#C49A52", "#E6A86B", "#8F6B3C"];
   const safeData = data.map((item, index) => ({ ...item, color: item.color || palette[index % palette.length] }));
   const cx=size/2, cy=size/2, inner=size*.30, outer=size*.415;
   const segments = useMemo(()=>{
@@ -38,7 +38,7 @@ export default function TickTrailDonut({ data, size=220, centerLabel="TOTAL", va
   const displayColor=hoveredSlice>=0&&hoveredSlice!==null?safeData[hoveredSlice]?.color:"#75452F";
   return <div className={`tick-trail-donut ${className}`} style={{width:"100%",display:"flex",flexDirection:"column",alignItems:"center",minWidth:0}}>
     <div style={{position:"relative",width:size,maxWidth:"100%",lineHeight:0}}><svg viewBox={`0 0 ${size} ${size}`} role="img" aria-label={`Donut chart, total ${valueFormatter(total)}`} onPointerMove={handleMove} onPointerLeave={()=>{setHoveredTick(null);setHoveredSlice(null);}} style={{width:size,maxWidth:"100%",height:"auto",overflow:"visible",touchAction:"pan-y"}}>
-      <circle cx={cx} cy={cy} r={(inner+outer)/2} fill="none" stroke="#EADFD2" strokeWidth={outer-inner}/>
+      <circle cx={cx} cy={cy} r={(inner+outer)/2} fill="none" stroke="var(--donut-track, #EADFD2)" strokeWidth={outer-inner}/>
       {Array.from({length:ticks},(_,i)=>{
         const slice=tickSlice(i);
         if(slice<0)return null;
@@ -51,7 +51,7 @@ export default function TickTrailDonut({ data, size=220, centerLabel="TOTAL", va
         return <line key={i} x1={cx+Math.cos(angle)*start} y1={cy+Math.sin(angle)*start} x2={cx+Math.cos(angle)*end} y2={cy+Math.sin(angle)*end} stroke={safeData[slice].color} strokeWidth={isHot?4.2:3.15} strokeLinecap="round" opacity={fade} style={{transition:"x1 260ms cubic-bezier(.2,.8,.2,1),y1 260ms cubic-bezier(.2,.8,.2,1),x2 260ms cubic-bezier(.2,.8,.2,1),y2 260ms cubic-bezier(.2,.8,.2,1),opacity 240ms ease,stroke-width 240ms ease",animation:"tickTrailEnter 520ms cubic-bezier(.2,.8,.2,1) both",animationDelay:`${i*1.8}ms`}}/>;
       })}
 
-    </svg><div aria-live="polite" style={{position:"absolute",left:"50%",top:"50%",transform:"translate(-50%,-50%)",display:"flex",flexDirection:"column",alignItems:"center",justifyContent:"center",width:"58%",lineHeight:1.15,pointerEvents:"none"}}><strong style={{fontFamily:"Playfair Display,serif",fontSize:size*.112,fontWeight:700,color:displayColor,fontVariantNumeric:"tabular-nums",whiteSpace:"nowrap",transition:"color 180ms ease"}}><AnimatedNumber value={displayValue} format={valueFormatter}/></strong><span style={{marginTop:6,fontFamily:"DM Sans,sans-serif",fontSize:size*.039,fontWeight:700,letterSpacing:"1.1px",color:"#806B59",textAlign:"center"}}>{displayLabel.toUpperCase()}</span></div></div>
+    </svg><div aria-live="polite" style={{position:"absolute",left:"50%",top:"50%",transform:"translate(-50%,-50%)",display:"flex",flexDirection:"column",alignItems:"center",justifyContent:"center",width:"58%",lineHeight:1.15,pointerEvents:"none"}}><strong style={{fontFamily:"Playfair Display,serif",fontSize:size*.112,fontWeight:700,color:displayColor,fontVariantNumeric:"tabular-nums",whiteSpace:"nowrap",transition:"color 180ms ease"}}><AnimatedNumber value={displayValue} format={valueFormatter}/></strong><span style={{marginTop:6,fontFamily:"DM Sans,sans-serif",fontSize:size*.039,fontWeight:700,letterSpacing:"1.1px",color:"var(--donut-label, #806B59)",textAlign:"center"}}>{displayLabel.toUpperCase()}</span></div></div>
     {showLegend&&data.length>0&&<div className="tick-trail-legend">{safeData.map((item,index)=><span key={item.label} className={hoveredSlice!==null&&hoveredSlice!==index?"is-muted":""} onPointerEnter={()=>setHoveredSlice(index)} onPointerLeave={()=>setHoveredSlice(null)}><i style={{background:item.color}}/>{item.label}</span>)}</div>}
     <style>{`@keyframes tickTrailEnter{from{opacity:0;stroke-dasharray:0 30}to{opacity:1;stroke-dasharray:30 0}}.tick-trail-legend{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:9px 16px;margin-top:8px;color:#88796B;font:500 10px 'DM Sans',sans-serif}.tick-trail-legend span{display:inline-flex;align-items:center;gap:5px;white-space:nowrap;cursor:default;transition:opacity .2s ease}.tick-trail-legend span.is-muted{opacity:.38}.tick-trail-legend i{width:8px;height:8px;border-radius:50%;display:inline-block;box-shadow:0 0 0 2px rgba(117,69,47,.07)}@media(prefers-reduced-motion:reduce){.tick-trail-donut line{animation:none!important;transition:none!important}}`}</style>
   </div>;
