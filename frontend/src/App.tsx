@@ -190,7 +190,7 @@ export default function App() {
                 <UploadCloud size={14} /> Upload <ChevronDown size={13} />
               </button>
               {uploadMenuOpen && (
-                <div style={{ position: 'absolute', top: 'calc(100% + 8px)', right: 0, minWidth: 190, padding: 6, background: '#fff', border: '1px solid #e8e6e1', borderRadius: 10, boxShadow: '0 12px 28px rgba(30, 28, 24, 0.14)', zIndex: 30 }}>
+                <div className="upload-menu" style={{ position: 'absolute', top: 'calc(100% + 8px)', right: 0, minWidth: 190, padding: 6, borderRadius: 10, zIndex: 30 }}>
                   <button className="nav-item" style={{ width: '100%', justifyContent: 'flex-start' }} onClick={() => { setTab('upload-center'); setUploadMenuOpen(false); }}>
                     <UploadCloud size={15} /> Uploads
                   </button>
