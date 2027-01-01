@@ -17,8 +17,6 @@ import {
   ChevronDown,
   Menu,
   X,
-  Moon,
-  Sun,
 } from 'lucide-react';
 import { apiGet } from './api';
 import { OverviewTab } from './components/OverviewTab';
@@ -70,16 +68,6 @@ export default function App() {
   const [health, setHealth] = useState<any>(null);
   const [uploadMenuOpen, setUploadMenuOpen] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [theme, setTheme] = useState<'light' | 'dark'>(() => {
-    try { return window.localStorage.getItem('snusha-theme') === 'dark' ? 'dark' : 'light'; }
-    catch { return 'light'; }
-  });
-
-  useEffect(() => {
-    document.documentElement.setAttribute('data-theme', theme);
-    try { window.localStorage.setItem('snusha-theme', theme); } catch { /* Theme still works for this session. */ }
-  }, [theme]);
-
   const loadDashboard = () => {
     apiGet('/dashboard').then(setDashboard).catch(() => {});
     apiGet('/health').then(setHealth).catch(() => {});
@@ -177,10 +165,6 @@ export default function App() {
             <p>{PAGE_DESCRIPTIONS[tab]}</p>
           </div>
           <div className="topbar-actions">
-            <button className="btn btn-sm theme-toggle" onClick={() => setTheme((value) => value === 'light' ? 'dark' : 'light')} aria-label={theme === 'light' ? 'Switch to dark theme' : 'Switch to light theme'} title={theme === 'light' ? 'Dark theme' : 'Light theme'}>
-              {theme === 'light' ? <Moon size={15} /> : <Sun size={15} />}
-              <span>{theme === 'light' ? 'Dark' : 'Light'}</span>
-            </button>
             <span className={`badge topbar-health ${health?.pipeline_ready ? 'badge-green' : 'badge-amber'}`} title="Backend health status">
               <span style={{ width: 6, height: 6, borderRadius: '50%', background: 'currentColor', display: 'inline-block', marginRight: 5 }} />
               {health?.pipeline_ready ? 'Analytics ready' : 'Checking data'}
