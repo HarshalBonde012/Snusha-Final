@@ -2102,3 +2102,10 @@ tbody tr:hover{background:#FAF5EE!important}
 - Added phone-specific single-column chart/report/chat layouts, wrapping filters and tabs, responsive dropdown widths and contained chart canvases.
 - Added narrow-phone adjustments for KPI cards, table minimum widths and report column chips.
 - Kept data and application behavior unchanged; frontend CSS only.
+
+
+72. Added a dedicated mobile navbar and navigation drawer
+- Phone layout now uses a compact fixed/sticky top navigation bar with SNUSHA branding, current page label and an accessible hamburger/close control.
+- Navigation opens in a separate scrollable Espresso drawer with grouped sections, active-page highlight and pipeline/version status.
+- Selecting a destination closes the drawer. The desktop sidebar remains unchanged above the phone breakpoint; tablet keeps its existing sidebar layout.
+- Frontend navigation only; no API, business logic or database changes.
