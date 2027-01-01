@@ -2117,3 +2117,10 @@ tbody tr:hover{background:#FAF5EE!important}
 - Removed per-particle shadow blur and sinusoidal size recalculation to reduce canvas draw cost.
 - Kept particle assembly, series colors, chart tooltip and hover highlight.
 - Frontend-only performance optimization.
+
+
+74. Fixed right-edge viewport clipping on mobile and tablet
+- Constrained the app shell, main area, topbar, cards and chart canvases to the available viewport width.
+- Prevented flex children and export actions from forcing horizontal overflow.
+- Kept intentional table horizontal scrolling inside table containers.
+- Frontend CSS only.
