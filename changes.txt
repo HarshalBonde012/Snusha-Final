@@ -2132,3 +2132,11 @@ tbody tr:hover{background:#FAF5EE!important}
 - Allowed topbar actions to wrap instead of extending beyond the viewport.
 - Kept phone navigation and mobile main-area sizing intact.
 - Frontend CSS only.
+
+
+76. Fixed persistent desktop right-edge clipping at the layout root
+- Changed the main content column to consume the actual remaining flex width after the fixed 218px sidebar instead of combining a calculated width with flex sizing.
+- Constrained topbar title/actions and allowed toolbar wrapping when needed.
+- Applied minmax(0, 1fr) sizing to Overview KPI and chart grids to prevent grid children from expanding beyond the viewport.
+- Added tablet breakpoints for two-column KPIs and stacked charts; retained the dedicated phone navigation.
+- Frontend-only CSS.
