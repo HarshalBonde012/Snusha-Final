@@ -2204,3 +2204,10 @@ tbody tr:hover{background:#FAF5EE!important}
 - Each horizontal bar now grows from its left edge to the right, with a gentle stagger between rows.
 - Animation uses a smooth cubic easing curve and respects reduced-motion preferences.
 - No data, ranking, colours or chart orientation changes.
+
+
+86. Animated numeric totals in donut chart centers
+- Reused the shared AnimatedNumber component for the Sales Units donut total and Product Mix donut total.
+- Center values now count up with the same number animation used by dashboard KPI values.
+- Number formatting is preserved for the Sales total; Product Mix keeps its integer format.
+- No chart data, calculations, colours or geometry changed.
