@@ -222,10 +222,10 @@ export function ActionsTab() {
             </div>
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(175px, 1fr))', gap: 10 }}>
               {(liq.tiers || []).map((t: any) => (
-                <div key={t.age_bucket} style={{ padding: 12, borderRadius: 10, border: '1px solid #eae8e3', background: t.requires_approval ? '#fef2f2' : '#f7f6f3' }}>
-                  <div style={{ fontSize: 11.5, fontWeight: 700, color: t.requires_approval ? '#98634F' : '#4c4d47' }}>{t.age_bucket}</div>
-                  <div style={{ fontSize: 20, fontWeight: 800, marginTop: 4 }}>{t.target_margin_pct === 0 ? '≤0%' : `${t.target_margin_pct}%`}</div>
-                  <div style={{ fontSize: 11, color: '#858680', marginTop: 3 }}>{t.action}</div>
+                <div key={t.age_bucket} className={`liquidation-tier-card ${t.requires_approval ? 'approval-required' : ''}`}>
+                  <div className="liquidation-tier-label">{t.age_bucket}</div>
+                  <div className="liquidation-tier-value">{t.target_margin_pct === 0 ? '≤0%' : `${t.target_margin_pct}%`}</div>
+                  <div className="liquidation-tier-description">{t.action}</div>
                 </div>
               ))}
             </div>
