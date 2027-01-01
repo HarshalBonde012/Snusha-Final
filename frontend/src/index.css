@@ -3432,3 +3432,6 @@ html[data-theme="dark"] .theme-toggle{color:#f3d69e!important;border-color:#7352
 @media(prefers-reduced-motion:reduce){
   html[data-theme="dark"] *,html[data-theme="dark"] *::before,html[data-theme="dark"] *::after{transition:none!important;animation:none!important}
 }
+
+.upload-menu{background:#fff;border:1px solid #e8e6e1;box-shadow:0 12px 28px rgba(30,28,24,.14)}
+html[data-theme="dark"] .upload-menu{background:#21172a!important;border-color:#493452!important;box-shadow:0 14px 34px rgba(0,0,0,.45)!important}
