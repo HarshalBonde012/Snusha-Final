@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import PremiumSelect from './PremiumSelect';
-import { FileSpreadsheet, FileText, Save, Send, Trash2, Shield } from 'lucide-react';
+import { FileSpreadsheet, FileText, Save, Send, Trash2 } from 'lucide-react';
 import { apiDelete, apiGet, apiPost } from '../api';
 
 export function ReportsTab() {
@@ -168,7 +168,7 @@ export function ReportsTab() {
 }
 
 export function ChatTab() {
-  const [mode, setMode] = useState<'staff' | 'shopper'>('staff');
+  const mode = 'staff' as const;
   const [input, setInput] = useState('');
   const [messages, setMessages] = useState<any[]>([
     {
@@ -217,12 +217,7 @@ export function ChatTab() {
             <h3 className="card-title">AI Analytical Assistant</h3>
             <p className="card-sub">Read-only · Numbers verified from backend Parquet &amp; DB</p>
           </div>
-          <div className="tabs" style={{ marginBottom: 0 }}>
-            <button className={`tab-btn ${mode === 'staff' ? 'active' : ''}`} onClick={() => setMode('staff')}>Staff Mode</button>
-            <button className={`tab-btn ${mode === 'shopper' ? 'active' : ''}`} onClick={() => setMode('shopper')}>
-              <Shield size={12} style={{ marginRight: 4, verticalAlign: 'middle' }} />Shopper Mode
-            </button>
-          </div>
+
         </div>
 
         <div className="chip-row">
@@ -248,7 +243,7 @@ export function ChatTab() {
           <input
             className="input"
             style={{ flex: 1 }}
-            placeholder={mode === 'shopper' ? 'Ask about products, colours, themes...' : 'Ask about sales, stockouts, suppliers, liquidation...'}
+            placeholder="Ask about sales, stockouts, suppliers, liquidation..."
             value={input}
             onChange={(e) => setInput(e.target.value)}
             onKeyDown={(e) => e.key === 'Enter' && send()}
