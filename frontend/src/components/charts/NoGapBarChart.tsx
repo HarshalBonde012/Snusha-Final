@@ -105,7 +105,7 @@ export default function NoGapBarChart({
       >
         <LinearGradient from={COPPER} id={gradientId} to={COPPER_LIGHT} />
         <Grid horizontal={!horizontal} vertical={horizontal} />
-        <Bar dataKey={dataKey} fill={`url(#${gradientId})`} lineCap="butt" stroke={COPPER} />
+        <Bar dataKey={dataKey} fill={`url(#${gradientId})`} lineCap="butt" stroke={COPPER} showValue valueLabelPosition="top" valueLabelColor="#4B3022" valueLabelFormatter={formatCompactAxisValue} />
         {horizontal ? <BarYAxis /> : null}
         <BarXAxis formatValue={valueFormatter ?? formatCompactAxisValue} />
         <ChartTooltip showCrosshair={false} showDots={false} />
