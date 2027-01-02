@@ -126,9 +126,9 @@ export function ForecastTab() {
               <p className="card-sub">Top contributors — totals agree with product × store forecast</p>
             </div>
           </div>
-          <div style={{ width: '100%', height: 410 }}>
+          <div className="forecast-breakdown-scroll" style={{ width: '100%', maxHeight: 520, overflowY: 'auto', overflowX: 'hidden', overscrollBehavior: 'contain' }}>
             <NoGapBarChart
-              data={(data?.breakdown || []).slice(0, 8)}
+              data={data?.breakdown || []}
               xDataKey={groupBy}
               dataKey="forecast_revenue"
               gradientId="forecastCategoryNoGap"
