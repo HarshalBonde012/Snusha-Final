@@ -3629,3 +3629,25 @@ label.transfer-filter-toggle:focus-within{outline:3px solid rgba(200,143,91,.24)
   overscroll-behavior:contain;
   scrollbar-width:thin;
 }
+
+
+/* Pipeline upload screen: remove decorative beige strips behind the controls and step labels. */
+.pipeline-page .grid-2 > .card:first-child > .filter-bar{
+  background:transparent!important;
+  border:0!important;
+  box-shadow:none!important;
+  padding:0!important;
+}
+.pipeline-page .pipeline-steps .step-tag{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:0!important;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+}
+.pipeline-page .step-card.done{
+  background:#fff!important;
+  border-color:#e8e2da!important;
+}
