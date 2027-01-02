@@ -77,7 +77,7 @@ export default function NoGapBarChart({
 
   // Horizontal charts grow with the number of rows, keeping bars evenly spaced.
   const chartHeight = horizontal
-    ? Math.max(280, chartData.length * Math.max(34, (barWidth ?? 22) + 14) + 78)
+    ? Math.max(280, chartData.length * Math.max(42, (barWidth ?? 22) + 20) + 96)
     : 260;
 
   return (
@@ -90,6 +90,7 @@ export default function NoGapBarChart({
         minHeight: chartHeight,
         overflow: "visible",
         position: "relative",
+        boxSizing: "border-box",
       }}
     >
       <style>{`.snusha-chart-frame > .snusha-no-gap-chart { width: 100% !important; height: 100% !important; min-width: 0 !important; min-height: 0 !important; max-height: none !important; aspect-ratio: auto !important; overflow: visible !important; } .snusha-chart-frame svg { overflow: visible; } .snusha-chart-frame .recharts-cartesian-axis-tick-value, .snusha-chart-frame text { fill: #C9BBA9; } .snusha-chart-frame .recharts-cartesian-grid line { stroke: rgba(201, 170, 132, .22); }`}</style>
