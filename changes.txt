@@ -2295,3 +2295,5 @@ tbody tr:hover{background:#FAF5EE!important}
 56. Forecast page charts: matched Overview animation timing and easing for the demand timeline area and category breakdown bars; improved horizontal bar thickness, rounded ends, and warm track styling. Frontend-only; no API, ML, or database changes.
 57. Forecast chart visibility and animation fix: explicitly sized both Recharts ResponsiveContainers to 100% width/height, removed container remount keys, and made chart animation smoother with an 1800ms ease-in-out transition. Frontend-only.
 56. Fixed malformed JSX in `frontend/src/components/SuppliersAndProducts.tsx` that caused the Vite/Babel parser error in Supplier Score Distribution; moved the bar-gap settings onto the `BarChart` element. Frontend-only syntax correction; no data, API, backend, or business-logic changes.
+
+58. Pipeline upload screen background cleanup: removed the beige strip behind the Excel dataset selector and upload button, removed the filled background behind D0–D4 step labels, and made completed step cards use the same clean white surface with a subtle border. Frontend-only; no backend, API, database, ML, or business-logic changes.
