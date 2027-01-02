@@ -2262,7 +2262,7 @@ tbody tr:hover{background:#FAF5EE!important}
 - Replaced the clipped custom dropdown in the inward payment table with a native select so all status options open reliably above the table overflow container.
 - Options: Unknown, Paid, Unpaid, Partial Paid.
 - Applied matching warm cream and copper styling.
-- Frontend-only change.
+- Frontend-only change. 
 
 
 94. Styled inward payment statuses and dropdown
