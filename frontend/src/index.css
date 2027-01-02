@@ -3495,9 +3495,9 @@ label.transfer-filter-toggle:focus-within{outline:3px solid rgba(200,143,91,.24)
     width:15px!important;height:15px!important;flex:0 0 15px!important;
   }
 }
-/* Compact dataset menu: preserve the original dropdown appearance, just shorter. */
+/* Compact dataset menu: preserve its styling and reduce vertical height only. */
 .premium-select-menu-portal{
-  max-height:min(250px,calc(100dvh - 24px))!important;
+  max-height:min(220px,calc(100dvh - 24px))!important;
   border-radius:7px!important;
   padding:4px!important;
 }
@@ -3508,7 +3508,7 @@ label.transfer-filter-toggle:focus-within{outline:3px solid rgba(200,143,91,.24)
   padding:0 8px!important;
 }
 .premium-select-menu-portal .premium-select-options{
-  max-height:190px!important;
+  max-height:160px!important;
 }
 .premium-select-menu-portal .premium-select-option{
   min-height:30px!important;
