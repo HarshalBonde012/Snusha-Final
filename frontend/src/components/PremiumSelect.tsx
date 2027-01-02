@@ -26,14 +26,14 @@ export default function PremiumSelect({ value, onChange, className = '', childre
   useEffect(() => {
     if (!open) return;
     const updatePosition = () => {
-      const rect = rootRef.current?.getBoundingClientRect();
+      const rect = rootRef.current?.querySelector('.premium-select-trigger')?.getBoundingClientRect();
       if (!rect) return;
       const menuHeight = Math.min(240, Math.max(140, window.innerHeight - 32));
       const spaceBelow = window.innerHeight - rect.bottom;
       const placeAbove = spaceBelow < 190 && rect.top > spaceBelow;
       setMenuStyle({
         position: 'fixed',
-        left: Math.max(12, Math.min(rect.left, window.innerWidth - Math.min(Math.max(rect.width, 230), 260, window.innerWidth * 0.88) - 12)),
+        left: Math.max(12, Math.min(rect.left, window.innerWidth - rect.width - 12)),
         width: Math.min(rect.width, window.innerWidth - 24),
         top: placeAbove ? 'auto' : Math.min(rect.bottom + 7, window.innerHeight - menuHeight - 12),
         bottom: placeAbove ? window.innerHeight - rect.top + 7 : 'auto',
