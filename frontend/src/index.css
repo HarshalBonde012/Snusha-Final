@@ -3570,3 +3570,45 @@ label.transfer-filter-toggle:focus-within{outline:3px solid rgba(200,143,91,.24)
   padding:6px 8px!important;
   font-size:10.5px!important;
 }
+
+
+/* Increase desktop sidebar a little more while retaining the no-scroll layout. */
+@media(min-width:761px){
+  .app-shell>.sidebar{
+    flex-basis:240px!important;
+    width:240px!important;
+    min-width:240px!important;
+    padding-left:15px!important;
+    padding-right:15px!important;
+  }
+  .app-shell>.sidebar .brand{
+    padding-left:9px!important;
+    padding-right:9px!important;
+  }
+  .app-shell>.sidebar .brand-badge{
+    width:51px!important;
+    height:51px!important;
+    font-size:24px!important;
+  }
+  .app-shell>.sidebar .brand h1{font-size:18px!important}
+  .app-shell>.sidebar .brand span{font-size:8px!important}
+  .app-shell>.sidebar .nav-section{
+    font-size:9px!important;
+    padding-top:10px!important;
+    padding-bottom:5px!important;
+  }
+  .app-shell>.sidebar .sidebar-nav .nav-item{
+    flex-basis:37px!important;
+    height:37px!important;
+    min-height:37px!important;
+    font-size:12px!important;
+    padding-left:11px!important;
+    padding-right:11px!important;
+    gap:11px!important;
+  }
+  .app-shell>.sidebar .sidebar-nav .nav-item svg{
+    width:16px!important;
+    height:16px!important;
+    flex-basis:16px!important;
+  }
+}
