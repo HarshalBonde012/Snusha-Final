@@ -97,9 +97,9 @@ export function ForecastTab() {
               <p className="card-sub">Projected revenue across selected horizon</p>
             </div>
           </div>
-          <div style={{ width: '100%', height: 280 }}>
-            <div style={{ width: '100%', height: 280, position: 'relative', paddingBottom: 24 }}>
-              <LineChart data={(data?.series || []).map((point: any) => ({ ...point, forecast_revenue: Number(point.forecast_revenue) || 0 }))} height={244} margin={{ top: 24, right: 20, bottom: 26, left: 20 }} className="snusha-forecast-particle-line">
+          <div style={{ width: '100%', height: 320 }}>
+            <div style={{ width: '100%', height: 320, position: 'relative', paddingBottom: 24 }}>
+              <LineChart data={(data?.series || []).map((point: any) => ({ ...point, forecast_revenue: Number(point.forecast_revenue) || 0 }))} height={244} margin={{ top: 24, right: 28, bottom: 26, left: 58 }} className="snusha-forecast-particle-line">
                 <ParticleLine
                   dataKey="forecast_revenue"
                   effect="assemble"
@@ -126,7 +126,7 @@ export function ForecastTab() {
               <p className="card-sub">Top contributors — totals agree with product × store forecast</p>
             </div>
           </div>
-          <div style={{ width: '100%', height: 280 }}>
+          <div style={{ width: '100%', height: 410 }}>
             <NoGapBarChart
               data={(data?.breakdown || []).slice(0, 8)}
               xDataKey={groupBy}
@@ -134,7 +134,7 @@ export function ForecastTab() {
               gradientId="forecastCategoryNoGap"
               orientation="horizontal"
               barWidth={24}
-              margin={{ top: 10, right: 18, bottom: 30, left: 112 }}
+              margin={{ top: 10, right: 54, bottom: 42, left: 112 }}
             />
           </div>
         </div>
