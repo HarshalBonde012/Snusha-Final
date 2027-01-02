@@ -3618,3 +3618,14 @@ label.transfer-filter-toggle:focus-within{outline:3px solid rgba(200,143,91,.24)
 }
 
 
+/* Custom Report Builder dataset dropdown: keep the menu compact and scroll its options internally. */
+.custom-report-builder .premium-select-menu{
+  max-height:220px!important;
+  overflow:hidden!important;
+}
+.custom-report-builder .premium-select-options{
+  max-height:160px!important;
+  overflow-y:auto!important;
+  overscroll-behavior:contain;
+  scrollbar-width:thin;
+}
