@@ -28,13 +28,13 @@ export default function PremiumSelect({ value, onChange, className = '', childre
     const updatePosition = () => {
       const rect = rootRef.current?.getBoundingClientRect();
       if (!rect) return;
-      const menuHeight = Math.min(225, Math.max(135, window.innerHeight - 32));
+      const menuHeight = Math.min(330, Math.max(160, window.innerHeight - 32));
       const spaceBelow = window.innerHeight - rect.bottom;
       const placeAbove = spaceBelow < 190 && rect.top > spaceBelow;
       setMenuStyle({
         position: 'fixed',
-        left: Math.max(12, Math.min(rect.left, window.innerWidth - Math.min(Math.max(rect.width, 260), 300, window.innerWidth - 24) - 12)),
-        width: Math.min(Math.max(rect.width, 260), 300, window.innerWidth - 24),
+        left: Math.max(12, Math.min(rect.left, window.innerWidth - Math.min(Math.max(rect.width, 280), 340, window.innerWidth * 0.88) - 12)),
+        width: Math.min(Math.max(rect.width, 280), 340, window.innerWidth * 0.88),
         top: placeAbove ? 'auto' : Math.min(rect.bottom + 7, window.innerHeight - menuHeight - 12),
         bottom: placeAbove ? window.innerHeight - rect.top + 7 : 'auto',
         maxHeight: menuHeight,
