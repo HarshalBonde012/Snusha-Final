@@ -3306,3 +3306,42 @@ label.transfer-filter-toggle:focus-within{outline:3px solid rgba(200,143,91,.24)
 .liquidation-tier-card.approval-required .liquidation-tier-value{color:#a45f50}
 .liquidation-tier-card.approval-required .liquidation-tier-description{color:#80645e}
 .liquidation-tier-card.approval-required:hover{border-color:#d7a79d}
+
+
+/* Upload header dropdown — visible Warm Ivory surface */
+.topbar-actions{position:relative}
+.topbar-actions>div:has(>.upload-menu){z-index:160}
+.topbar-actions .upload-menu{
+  display:flex;
+  flex-direction:column;
+  gap:4px;
+  min-width:205px!important;
+  padding:8px!important;
+  border:1px solid #E5D7C8!important;
+  border-radius:13px!important;
+  background:#FFFEFC!important;
+  background-color:#FFFEFC!important;
+  box-shadow:0 14px 34px rgba(48,34,26,.18),0 3px 8px rgba(48,34,26,.08)!important;
+  backdrop-filter:none!important;
+  opacity:1!important;
+  isolation:isolate;
+}
+.topbar-actions .upload-menu .nav-item{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  min-height:42px;
+  padding:0 12px!important;
+  border:0!important;
+  border-radius:8px!important;
+  background:transparent!important;
+  color:#4B382E!important;
+  font-size:12px;
+  font-weight:650;
+  text-align:left;
+}
+.topbar-actions .upload-menu .nav-item svg{color:#A9754C;flex:none}
+.topbar-actions .upload-menu .nav-item:hover{
+  background:#F4EAE0!important;
+  color:#542D38!important;
+}
