@@ -3660,3 +3660,14 @@ label.transfer-filter-toggle:focus-within{outline:3px solid rgba(200,143,91,.24)
     padding-right:11px!important;
   }
 }
+
+
+/* Report Builder dataset menu: keep its original compact horizontal footprint. */
+.premium-select-menu-portal{
+  width:var(--report-select-width,260px)!important;
+  max-width:calc(100vw - 24px)!important;
+  max-height:240px!important;
+}
+.premium-select-menu-portal .premium-select-options{
+  max-height:185px!important;
+}
