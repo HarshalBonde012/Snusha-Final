@@ -3437,3 +3437,81 @@ label.transfer-filter-toggle:focus-within{outline:3px solid rgba(200,143,91,.24)
   max-height:260px!important;
   overflow-y:auto!important;
 }
+
+
+/* Desktop sidebar: show the complete navigation without an inner scrollbar. */
+@media(min-width:761px){
+  .app-shell>.sidebar{
+    height:100dvh!important;
+    max-height:100dvh!important;
+    min-height:0!important;
+    overflow:hidden!important;
+    padding:15px 13px 12px!important;
+    display:flex!important;
+    flex-direction:column!important;
+    flex:0 0 218px!important;
+    width:218px!important;
+    min-width:218px!important;
+  }
+  .app-shell>.sidebar .brand{
+    flex:0 0 auto!important;
+    margin-bottom:10px!important;
+    padding:7px 8px 12px!important;
+  }
+  .app-shell>.sidebar .brand-badge{
+    width:45px!important;height:45px!important;
+    font-size:22px!important;
+  }
+  .app-shell>.sidebar .brand h1{font-size:16px!important;line-height:1.05!important}
+  .app-shell>.sidebar .brand span{font-size:7px!important;line-height:1.2!important;letter-spacing:1.25px!important}
+  .app-shell>.sidebar .sidebar-nav{
+    flex:1 1 auto!important;
+    min-height:0!important;
+    overflow:visible!important;
+    display:flex!important;
+    flex-direction:column!important;
+    gap:1px!important;
+    padding:0!important;
+  }
+  .app-shell>.sidebar .nav-section{
+    flex:0 0 auto!important;
+    padding:8px 9px 3px!important;
+    margin:0!important;
+    font-size:8px!important;
+    line-height:1.1!important;
+    letter-spacing:1.5px!important;
+  }
+  .app-shell>.sidebar .sidebar-nav .nav-item{
+    flex:0 0 33px!important;
+    height:33px!important;
+    min-height:33px!important;
+    margin:0 1px!important;
+    padding:5px 9px!important;
+    gap:10px!important;
+    font-size:11px!important;
+    border-radius:7px!important;
+  }
+  .app-shell>.sidebar .sidebar-nav .nav-item svg{
+    width:15px!important;height:15px!important;flex:0 0 15px!important;
+  }
+}
+/* Compact dataset menu: preserve the original dropdown appearance, just shorter. */
+.premium-select-menu-portal{
+  max-height:min(250px,calc(100dvh - 24px))!important;
+  border-radius:7px!important;
+  padding:4px!important;
+}
+.premium-select-menu-portal .premium-select-search{
+  min-height:31px!important;
+  height:31px!important;
+  margin:1px 1px 4px!important;
+  padding:0 8px!important;
+}
+.premium-select-menu-portal .premium-select-options{
+  max-height:190px!important;
+}
+.premium-select-menu-portal .premium-select-option{
+  min-height:30px!important;
+  padding:6px 8px!important;
+  font-size:10.5px!important;
+}
