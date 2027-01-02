@@ -64,7 +64,7 @@ export function PipelineTab({ onPipelineComplete }: { onPipelineComplete: () => 
   ];
 
   return (
-    <div>
+    <div className="pipeline-page">
       {toast && <div className={`alert-toast ${toast.error ? 'alert-error' : ''}`}>{toast.msg}</div>}
 
       <div className="pipeline-steps">
