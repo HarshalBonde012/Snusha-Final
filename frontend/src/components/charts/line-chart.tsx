@@ -22,15 +22,13 @@ export function LineChart({ data, children, margin = { top: 28, right: 24, botto
   const domain = useMemo(() => {
     const result: Record<string, [number, number]> = {};
     const keys = [...new Set(data.flatMap(row => Object.keys(row)).filter(key => data.some(row => typeof row[key] === "number" && Number.isFinite(row[key]))))];
-    const values = keys.flatMap(key => data.map(row => Number(row[key])).filter(value => Number.isFinite(value) && value >= 0));
+    const values = keys.flatMap(key => data.map(row => Number(row[key])).filter(Number.isFinite));
     if (values.length) {
-      const max = Math.max(...values);
-      const rawStep = Math.max(max / 4, 1);
-      const magnitude = Math.pow(10, Math.floor(Math.log10(rawStep)));
-      const normalized = rawStep / magnitude;
-      const niceStep = (normalized <= 1 ? 1 : normalized <= 2 ? 2 : normalized <= 5 ? 5 : 10) * magnitude;
-      const niceMax = niceStep * 4;
-      const shared: [number, number] = [0, niceMax];
+      let min = Math.min(...values);
+      let max = Math.max(...values);
+      if (min === max) { min -= 1; max += 1; }
+      const pad = (max - min) * .12;
+      const shared: [number, number] = [Math.max(0, min - pad), max + pad];
       keys.forEach(key => { result[key] = shared; });
     }
     return result;
