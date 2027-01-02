@@ -13,6 +13,7 @@ type Props = {
   showArea?: boolean;
   showPoints?: boolean;
   showGuides?: boolean;
+  showYAxisLabels?: boolean;
   showTooltip?: boolean;
 };
 const formatCompactINR = (value: number) => {
@@ -33,6 +34,7 @@ export function ParticleLine({
   showArea = true,
   showPoints = true,
   showGuides = true,
+  showYAxisLabels = true,
   showTooltip = true,
 }: Props) {
   const { data, width, height, margin, x, y, domain, hovered, setHovered } = useParticleChart();
@@ -47,7 +49,7 @@ export function ParticleLine({
   const areaPath = useMemo(() => buildParticleAreaPath(data, dataKey, x, y, baseline), [data, dataKey, width, height, x, y, baseline]);
   const active = hovered !== null ? points.find(p => p.index === hovered) : null;
   const domainRange = domain[dataKey] || [0, 1];
-  const tickValues = [0, 1, 2, 3].map(i => domainRange[0] + ((domainRange[1] - domainRange[0]) * i) / 3);
+  const tickValues = [0, 1, 2, 3].map(i => domainRange[1] - ((domainRange[1] - domainRange[0]) * i) / 3);
 
   useEffect(() => {
     setRevealed(false);
@@ -121,10 +123,10 @@ export function ParticleLine({
       </defs>
       {showArea && <path d={areaPath} fill={`url(#${gradientId})`} opacity={revealed ? 1 : .25} />}
       {showGuides && tickValues.map((value, i) => {
-        const yy = y(value, dataKey);
+        const yy = margin.top + (i / (tickValues.length - 1)) * (height - margin.top - margin.bottom);
         return <g key={i}>
           <line x1={margin.left} x2={width - margin.right} y1={yy} y2={yy} stroke="#E9E1D7" strokeDasharray="3 7" opacity=".7" />
-          <text x={margin.left - 7} y={yy + 3} textAnchor="end" fill="#9A8978" fontSize="9">{formatCompactINR(value)}</text>
+          {showYAxisLabels && <text x={margin.left - 7} y={yy + 3} textAnchor="end" fill="#9A8978" fontSize="9">{formatCompactINR(value)}</text>}
         </g>;
       })}
       <path d={path} fill="none" stroke={stroke} strokeWidth={strokeWidth * 3.2} opacity=".13" filter={`url(#particle-${dataKey}-glow)`} />
