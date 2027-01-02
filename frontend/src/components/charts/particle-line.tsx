@@ -17,8 +17,9 @@ type Props = {
   showTooltip?: boolean;
 };
 const formatCompactINR = (value: number) => {
+  if (value >= 10000000) return `₹${(value / 10000000).toFixed(2)}Cr`;
   if (value >= 100000) return `₹${(value / 100000).toFixed(1)}L`;
-  if (value >= 1000) return `₹${(value / 1000).toFixed(0)}k`;
+  if (value >= 1000) return `₹${(value / 1000).toFixed(1)}k`;
   return `₹${Math.round(value).toLocaleString("en-IN")}`;
 };
 const formatINR = (value: number) => `₹${Math.round(value).toLocaleString("en-IN")}`;
@@ -49,7 +50,7 @@ export function ParticleLine({
   const areaPath = useMemo(() => buildParticleAreaPath(data, dataKey, x, y, baseline), [data, dataKey, width, height, x, y, baseline]);
   const active = hovered !== null ? points.find(p => p.index === hovered) : null;
   const domainRange = domain[dataKey] || [0, 1];
-  const tickValues = [0, 1, 2, 3].map(i => domainRange[1] - ((domainRange[1] - domainRange[0]) * i) / 3);
+  const tickValues = [0, 1, 2, 3, 4].map(i => domainRange[1] - ((domainRange[1] - domainRange[0]) * i) / 4);
 
   useEffect(() => {
     setRevealed(false);
