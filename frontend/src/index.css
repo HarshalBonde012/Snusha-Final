@@ -3345,3 +3345,78 @@ label.transfer-filter-toggle:focus-within{outline:3px solid rgba(200,143,91,.24)
   background:#F4EAE0!important;
   color:#542D38!important;
 }
+
+
+/* Sidebar navigation: keep Report Builder clear of the status footer.
+   The navigation list scrolls independently when the available height is short. */
+.sidebar{
+  height:100dvh!important;
+  min-height:0!important;
+  max-height:100dvh!important;
+  overflow:hidden!important;
+  display:flex!important;
+  flex-direction:column!important;
+}
+.sidebar .brand{flex:0 0 auto!important}
+.sidebar .sidebar-nav{
+  flex:1 1 auto!important;
+  min-height:0!important;
+  overflow-y:auto!important;
+  overflow-x:hidden!important;
+  padding-bottom:12px;
+  scrollbar-width:thin;
+  scrollbar-color:rgba(214,190,151,.35) transparent;
+}
+.sidebar .sidebar-nav .nav-item{flex:0 0 auto!important}
+.sidebar .sidebar-footer{
+  position:relative!important;
+  z-index:2!important;
+  flex:0 0 auto!important;
+  margin-top:0!important;
+  background:linear-gradient(180deg,#2b2033 0%,#261c2e 100%);
+  padding-top:12px!important;
+}
+@media(max-width:760px){
+  .sidebar{
+    height:auto!important;
+    min-height:0!important;
+    max-height:none!important;
+    overflow:visible!important;
+  }
+  .sidebar .sidebar-nav{
+    flex:0 0 auto!important;
+    overflow:visible!important;
+    padding-bottom:0;
+  }
+  .sidebar .sidebar-footer{display:none!important}
+}
+
+/* Keep open custom dropdowns above cards and prevent parent clipping. */
+.custom-report-builder,
+.report-builder,
+.report-builder-card{
+  position:relative;
+  isolation:isolate;
+}
+.custom-report-builder:has(.is-open),
+.report-builder:has(.is-open),
+.report-builder-card:has(.is-open){
+  z-index:150!important;
+  isolation:auto;
+  overflow:visible!important;
+}
+.custom-report-builder .is-open,
+.report-builder .is-open,
+.report-builder-card .is-open{
+  position:relative;
+  z-index:160!important;
+}
+.custom-report-builder [role="listbox"],
+.report-builder [role="listbox"],
+.report-builder-card [role="listbox"],
+.custom-report-builder .dropdown-menu,
+.report-builder .dropdown-menu,
+.report-builder-card .dropdown-menu{
+  position:absolute;
+  z-index:170!important;
+}
