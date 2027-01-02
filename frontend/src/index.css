@@ -3547,3 +3547,26 @@ label.transfer-filter-toggle:focus-within{outline:3px solid rgba(200,143,91,.24)
     padding-right:10px!important;
   }
 }
+
+
+/* Report dataset dropdown should stay a compact menu, not stretch across the page. */
+.premium-select-menu-portal{
+  width:auto;
+  max-width:300px!important;
+  max-height:225px!important;
+  border-radius:8px!important;
+  padding:5px!important;
+}
+.premium-select-menu-portal .premium-select-search{
+  height:32px!important;
+  min-height:32px!important;
+  margin:1px 1px 5px!important;
+}
+.premium-select-menu-portal .premium-select-options{
+  max-height:175px!important;
+}
+.premium-select-menu-portal .premium-select-option{
+  min-height:29px!important;
+  padding:6px 8px!important;
+  font-size:10.5px!important;
+}
